@@ -81,6 +81,12 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <figcaption style="margin-top: 14px; font-size: 16px; color: #5A5F68">On the freeway to Arlington. The rule-based driver is at the wheel. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</figcaption>
 </div>
 </figure>
+<figure id="drive" style="margin: 96px 0 0">
+<h2 style="margin: 0 0 16px; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 500">Reunion Tower to Irving, start to finish</h2>
+<p style="margin: 0 0 32px; max-width: 680px; color: #4A4F57">The camera driver covers 14.7 miles by itself, on city streets and freeways. The video plays at 16 times real speed.</p>
+<video controls muted playsinline preload="none" poster="images/drive.jpg" width="1280" height="760" aria-label="The simulated car drives by itself from Reunion Tower in Dallas to Irving, at 16 times real speed" style="display: block; width: 100%; height: auto; aspect-ratio: 1280 / 760; border-radius: 10px; background: #F3F4F5"><source src="video/reunion-tower-to-irving.mp4" type="video/mp4"></video>
+<figcaption style="margin-top: 14px; font-size: 16px; color: #5A5F68">22 simulated minutes, without a takeover. It ran one red light. This was the second try: the first ended in a crash where two freeway lanes join. The map and street names are hidden near the end for privacy. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</figcaption>
+</figure>
 <div style="margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 40px 56px">
 <div><h3 style="margin: 0 0 8px; font-size: 21px; font-weight: 500">Real map</h3><p style="margin: 0; color: #4A4F57">Streets, signals, speed limits and building shapes come from OpenStreetMap, dated 27 December 2026.</p></div>
 <div><h3 style="margin: 0 0 8px; font-size: 21px; font-weight: 500">Long trips</h3><p style="margin: 0; color: #4A4F57">Dallas to Fort Worth works by freeway. The map loads about a mile at a time while the car keeps moving.</p></div>
@@ -155,7 +161,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <table class="t" style="min-width: 820px">
 <thead><tr><th scope="col" style="width: 16%">Driver</th><th scope="col" style="width: 26%">What it knows</th><th scope="col" style="width: 26%">How it was made</th><th scope="col" style="width: 32%">Best result so far</th></tr></thead>
 <tbody>
-<tr><th scope="row">Rules</th><td>Exact positions and the map</td><td>Written by hand</td><td>Finished all 12 trips between cities, up to 25 miles, with no red lights run. It is the default.</td></tr>
+<tr><th scope="row">Rules</th><td>Exact positions and the map</td><td>Written by hand</td><td>Finished all 12 trips between cities, up to 25 miles, with no red lights run. It is the default for short trips.</td></tr>
 <tr><th scope="row">AI</th><td>Exact positions and the map</td><td>Copied a teacher, then reinforcement learning</td><td>Arrived on 99.5% of 4,000 generated streets, with a safety guard. Finished 3 of 8 in Dallas.</td></tr>
 <tr><th scope="row">Camera</th><td>Camera pictures and the map</td><td>Copied a teacher, then learned from corrections</td><td>Arrived on 89 of 108 new trips. Finished 8 of 12 trips between cities.</td></tr>
 </tbody>
@@ -183,7 +189,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <ul style="margin: 0; padding: 0 0 0 20px; color: #4A4F57; display: flex; flex-direction: column; gap: 10px">
 <li>Park, reverse or come when called</li>
 <li>Deal with pedestrians, cyclists, construction, night or rain</li>
-<li>Take long trips reliably with a learned driver. The rule-based one drives those</li>
+<li>Take long trips reliably with the camera driver. The rule-based one is safer there</li>
 <li>Understand real camera footage. It has only seen the simulator</li>
 </ul>
 </div>
