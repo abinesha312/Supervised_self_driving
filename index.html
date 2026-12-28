@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-driving simulator for Dallas–Fort Worth, by Abinesh Haridoss</title>
+<meta name="description" content="A car that learns to drive real Dallas streets in simulation. What it learned from, how it was trained, and how well it drives so far.">
+<meta name="author" content="Abinesh Haridoss">
+<link rel="canonical" href="https://abinesha312.github.io/dallas-driving-simulator/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Self-driving simulator for Dallas–Fort Worth, by Abinesh Haridoss">
+<meta property="og:description" content="A car that learns to drive real Dallas streets in simulation. What it learned from, how it was trained, and how well it drives so far.">
+<meta property="og:url" content="https://abinesha312.github.io/dallas-driving-simulator/">
+<meta property="og:image" content="https://abinesha312.github.io/dallas-driving-simulator/images/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Figtree;font-weight:400 600;font-display:swap;src:url(fonts/figtree.woff2) format("woff2")}
+body{margin:0;background:#fff}
+a{color:inherit}a:hover{color:#1F5BFF}
+a:focus-visible,button:focus-visible{outline:3px solid #6C97FF;outline-offset:3px}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-variant-numeric:tabular-nums}
+.t th,.t td{text-align:left;vertical-align:top;padding:20px 24px 20px 0;border-bottom:1px solid #DADCE0;font-weight:400}
+.t thead th{padding-top:0;font-size:15px;color:#5A5F68}
+.t tbody th{font-weight:500}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.pick{background:#fff;color:#16181B}.pick[aria-pressed=true]{background:#16181B;color:#fff}
+[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div style="font-family: Figtree, 'Helvetica Neue', Arial, sans-serif; font-size: 18px; line-height: 1.55; color: #16181B; background: #ffffff">
+
+<div style="background: #161616; color: #ffffff">
+<header style="max-width: 1312px; margin: 0 auto; padding: 54px 24px 12px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
+<a href="#top" style="font-size: 18px; font-weight: 600; text-decoration: none; padding: 10px 0">Abinesh Haridoss</a>
+<nav aria-label="Page" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a href="#app" style="text-decoration: none; padding: 10px 0">The app</a>
+<a href="#sees" style="text-decoration: none; padding: 10px 0">Cameras</a>
+<a href="#training" style="text-decoration: none; padding: 10px 0">Training</a>
+<a href="#results" style="text-decoration: none; padding: 10px 0">Results</a>
+<a href="#next" style="text-decoration: none; padding: 10px 0">Next</a>
+</nav>
+</header>
+<section id="top">
+<div style="max-width: 1312px; margin: 0 auto; padding: 40px 24px 8px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 64px">
+<h1 style="margin: 0; flex: 2 1 560px; max-width: 800px; font-size: clamp(42px, 5vw, 72px); line-height: 1.04; letter-spacing: -0.025em; font-weight: 500">A self-driving car that learns Dallas in simulation</h1>
+<div style="flex: 1 1 320px; max-width: 420px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; color: #C9CCD1">Type an address and a simulated car drives there, on real streets with signals and traffic. Its newest driver learned the job from camera pictures.</p>
+<p style="margin: 0; color: #C9CCD1">A personal project by Abinesh Haridoss.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<a href="#results" style="display: inline-block; background: #1F5BFF; color: #ffffff; font-size: 16px; font-weight: 500; text-decoration: none; padding: 13px 28px; border-radius: 6px">See the results</a>
+<a href="#training" style="font-size: 16px; padding: 12px 0; text-underline-offset: 5px">How it was trained</a>
+</div>
+</div>
+</div>
+<img src="images/hero.jpg" alt="A simulated white hatchback on a dark Dallas street, with its planned path glowing blue around a bend behind another car" style="display: block; width: 100%; height: clamp(280px, 45vw, 820px); object-fit: cover; object-position: 50% 100%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%); mask-image: linear-gradient(to bottom, transparent, #000 14%)">
+</section>
+</div>
+
+<section id="app" style="max-width: 1312px; margin: 0 auto; padding: 128px 24px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 64px">
+<div style="flex: 1 1 480px; max-width: 680px">
+<h2 style="margin: 0 0 16px; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">Say where to go, then watch it drive</h2>
+<p style="margin: 0; color: #4A4F57">The app runs on a Mac. It finds the address, plans the route, stops at red lights, turns, follows other cars and pulls up at the destination. Arrow keys take over at any time.</p>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" class="pick" data-show="city" aria-pressed="true" style="font: inherit; font-size: 16px; font-weight: 500; min-height: 46px; padding: 0 22px; border-radius: 6px; border: 1px solid #16181B; cursor: pointer">City</button>
+<button type="button" class="pick" data-show="freeway" aria-pressed="false" style="font: inherit; font-size: 16px; font-weight: 500; min-height: 46px; padding: 0 22px; border-radius: 6px; border: 1px solid #16181B; cursor: pointer">Freeway</button>
+</div>
+</div>
+<figure style="margin: 48px 0 0">
+<div id="city">
+<img loading="lazy" src="images/city.jpg" alt="The app driving in downtown Dallas: speed, next turn, four live camera pictures and a map" style="display: block; width: 100%; aspect-ratio: 1280 / 760; border-radius: 10px">
+<figcaption style="margin-top: 14px; font-size: 16px; color: #5A5F68">Downtown Dallas, turning on green. The rule-based driver is at the wheel. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</figcaption>
+</div>
+<div id="freeway" hidden>
+<img loading="lazy" src="images/freeway.jpg" alt="The app driving on a freeway from Dallas towards Arlington" style="display: block; width: 100%; aspect-ratio: 1280 / 760; border-radius: 10px">
+<figcaption style="margin-top: 14px; font-size: 16px; color: #5A5F68">On the freeway to Arlington. The rule-based driver is at the wheel. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</figcaption>
+</div>
+</figure>
+<div style="margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 40px 56px">
+<div><h3 style="margin: 0 0 8px; font-size: 21px; font-weight: 500">Real map</h3><p style="margin: 0; color: #4A4F57">Streets, signals, speed limits and building shapes come from OpenStreetMap, dated 27 December 2026.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 21px; font-weight: 500">Long trips</h3><p style="margin: 0; color: #4A4F57">Dallas to Fort Worth works by freeway. The map loads about a mile at a time while the car keeps moving.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 21px; font-weight: 500">Four driving styles</h3><p style="margin: 0; color: #4A4F57">From very relaxed to brisk, they change how fast it goes and how close it follows.</p></div>
+</div>
+</section>
+
+<section id="sees" style="max-width: 1312px; margin: 0 auto; padding: 144px 24px 0; box-sizing: border-box">
+<div style="max-width: 720px">
+<h2 style="margin: 0 0 16px; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">This is what the camera driver sees</h2>
+<p style="margin: 0; color: #4A4F57">Four small pictures, ten times a second. These were taken on the way to a red light in Dallas.</p>
+</div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px">
+<figure style="margin: 0"><img loading="lazy" src="images/eye-front.jpg" alt="Front camera: an empty junction with red signals" style="display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 10px"><figcaption style="margin-top: 10px; font-size: 16px; color: #5A5F68">Front, 90° wide</figcaption></figure>
+<figure style="margin: 0"><img loading="lazy" src="images/eye-far.jpg" alt="Far camera: a closer view of the red signal" style="display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 10px"><figcaption style="margin-top: 10px; font-size: 16px; color: #5A5F68">Far, 36° wide, to read signals early</figcaption></figure>
+<figure style="margin: 0"><img loading="lazy" src="images/eye-left.jpg" alt="Left camera: a wide sidewalk and tall buildings" style="display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 10px"><figcaption style="margin-top: 10px; font-size: 16px; color: #5A5F68">Left, 90° wide</figcaption></figure>
+<figure style="margin: 0"><img loading="lazy" src="images/eye-right.jpg" alt="Right camera: the crossing street and a building" style="display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 10px"><figcaption style="margin-top: 10px; font-size: 16px; color: #5A5F68">Right, 90° wide</figcaption></figure>
+</div>
+<div style="margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 40px 56px">
+<div><h3 style="margin: 0 0 8px; font-size: 21px; font-weight: 500">The network works out</h3><p style="margin: 0; color: #4A4F57">The path for the next 38 meters, speeds for the next 3 seconds, the signal color, the car ahead, and up to 8 cars nearby.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 21px; font-weight: 500">The map adds</h3><p style="margin: 0; color: #4A4F57">The route, the right lane, bends and stop lines. If the network misses a turn, the map's line takes over.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 21px; font-weight: 500">Ordinary code finishes</h3><p style="margin: 0; color: #4A4F57">It turns the plan into steering and pedals, keeps a safe gap and brakes hard in an emergency.</p></div>
+</div>
+</section>
+
+<section id="training" style="margin-top: 144px; background: #161616; color: #ffffff">
+<div style="max-width: 1312px; margin: 0 auto; padding: 128px 24px; box-sizing: border-box">
+<div style="max-width: 760px">
+<h2 style="margin: 0 0 16px; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">It learned like a student driver, with a teacher beside it</h2>
+<p style="margin: 0; color: #C9CCD1">The teacher is a careful rule-based driver that knows exactly where everything is. The camera driver has to do the same job from pictures.</p>
+</div>
+<div style="margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 56px 72px; align-items: start">
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; gap: 32px"><div aria-hidden="true" style="flex: 0 0 14px; background: #1F5BFF; border-radius: 7px 7px 0 0"></div><div style="padding: 0 0 44px"><h3 style="margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 500">The teacher drives</h3><p style="margin: 0; color: #C9CCD1">Five times a second, we saved the pictures and what the teacher did. Small steering errors were added on purpose, so the recordings also show how to recover.</p><p style="margin: 10px 0 0; font-weight: 500">133,526 moments</p></div></div>
+<div style="display: flex; gap: 32px"><div aria-hidden="true" style="flex: 0 0 14px; background: #1F5BFF"></div><div style="padding: 0 0 44px"><h3 style="margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 500">The network copies</h3><p style="margin: 0; color: #C9CCD1">It practiced matching the teacher's path, speeds and signal readings. Driving alone after this, it finished none of its test trips.</p><p style="margin: 10px 0 0; font-weight: 500">25 minutes on one cloud GPU</p></div></div>
+<div style="display: flex; gap: 32px"><div aria-hidden="true" style="flex: 0 0 14px; background: #1F5BFF"></div><div style="padding: 0 0 44px"><h3 style="margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 500">It drives and gets corrected</h3><p style="margin: 0; color: #C9CCD1">Now the network drove, and the teacher stepped in before anything went wrong. Those corrections became new lessons. We did this three times.</p><p style="margin: 10px 0 0; font-weight: 500">109,956 more moments</p></div></div>
+<div style="display: flex; gap: 32px"><div aria-hidden="true" style="flex: 0 0 14px; background: #1F5BFF; border-radius: 0 0 7px 7px"></div><div style="padding: 0 0 4px"><h3 style="margin: 0 0 8px; font-size: 24px; line-height: 1.25; font-weight: 500">It takes a test alone</h3><p style="margin: 0; color: #C9CCD1">Thirty trips in Dallas and Fort Worth that were never used for training, with nobody to step in.</p><p style="margin: 10px 0 0; font-weight: 500">22 of 30 arrived</p></div></div>
+</div>
+<img loading="lazy" src="images/turn.jpg" alt="A simulated white hatchback turning through a green light behind another car, its path shown in blue" style="display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 60%; border-radius: 10px">
+</div>
+<dl style="margin: 104px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 40px 48px">
+<div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt style="color: #C9CCD1">moments the current model learned from</dt><dd style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">243,482</dd></div>
+<div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt style="color: #C9CCD1">of simulated driving in those moments</dt><dd style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">13.5 hours</dd></div>
+<div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt style="color: #C9CCD1">numbers inside the network</dt><dd style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">14.4 million</dd></div>
+<div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt style="color: #C9CCD1">map areas around Dallas–Fort Worth</dt><dd style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">7</dd></div>
+</dl>
+</div>
+</section>
+
+<section id="results" style="max-width: 1312px; margin: 0 auto; padding: 128px 24px 0; box-sizing: border-box">
+<div style="max-width: 760px">
+<h2 style="margin: 0 0 16px; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">Most trips arrive, but it isn't safe yet</h2>
+<p style="margin: 0; color: #4A4F57">Each version drove 30 new trips. Emergency braking cut crashes from 8 to 3, but red lights became the bigger problem.</p>
+</div>
+<div style="margin-top: 48px; overflow-x: auto">
+<table class="t" style="min-width: 560px">
+<thead><tr><th scope="col" style="width: 40%">Camera driver, 30 trips each</th><th scope="col" style="width: 30%">After round 3</th><th scope="col" style="width: 30%">With emergency braking</th></tr></thead>
+<tbody>
+<tr><th scope="row">Arrived</th><td>19</td><td>22</td></tr>
+<tr><th scope="row">Crashed</th><td>8</td><td>3</td></tr>
+<tr><th scope="row">Took over 10 minutes</th><td>3</td><td>4</td></tr>
+<tr><th scope="row">Left the route</th><td>0</td><td>1</td></tr>
+<tr><th scope="row">Red lights run, all trips</th><td>4</td><td>40</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 24px 0 0; max-width: 760px; color: #4A4F57">Most of the red lights were run by cars that the simulator had given weak brakes. The driver now feels how well its brakes work and presses harder when it needs to. Four short trips since then had no red lights run. The next big test has to confirm it.</p>
+
+<h3 style="margin: 112px 0 40px; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 500">Three drivers, one car</h3>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 820px">
+<thead><tr><th scope="col" style="width: 16%">Driver</th><th scope="col" style="width: 26%">What it knows</th><th scope="col" style="width: 26%">How it was made</th><th scope="col" style="width: 32%">Best result so far</th></tr></thead>
+<tbody>
+<tr><th scope="row">Rules</th><td>Exact positions and the map</td><td>Written by hand</td><td>Finished all 8 Dallas check trips. It is the default.</td></tr>
+<tr><th scope="row">AI</th><td>Exact positions and the map</td><td>Copied a teacher, then reinforcement learning</td><td>Arrived on 99.5% of 4,000 generated streets, with a safety guard. Finished 3 of 8 in Dallas.</td></tr>
+<tr><th scope="row">Camera</th><td>Camera pictures and the map</td><td>Copied a teacher, then learned from corrections</td><td>Arrived on 22 of 30 new trips in Dallas and Fort Worth.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="next" style="margin-top: 144px; background: #F3F4F5">
+<div style="max-width: 1312px; margin: 0 auto; padding: 128px 24px; box-sizing: border-box">
+<div style="max-width: 760px">
+<h2 style="margin: 0 0 16px; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">In training now: much more of Dallas–Fort Worth</h2>
+<p style="margin: 0; color: #4A4F57">This run began on 28 December 2026. It adds 19 areas and the camera driver's first freeways, then ends with a 96-trip test. Results will go here when it finishes.</p>
+</div>
+<div style="margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 48px 64px">
+<div><h3 style="margin: 0 0 12px; font-size: 21px; font-weight: 500">New streets to learn</h3><p style="margin: 0; color: #4A4F57">Addison, Bedford, Carrollton, Denton, DeSoto, East Dallas, Grand Prairie, Grapevine, Irving, Legacy, Lewisville, McKinney, Mesquite, North Fort Worth, Oak Cliff, Plano, Richardson, Rockwall and The Colony.</p></div>
+<div><h3 style="margin: 0 0 12px; font-size: 21px; font-weight: 500">Freeway routes to learn</h3><p style="margin: 0; color: #4A4F57">Stretches of Irving to Richardson, Carrollton to Dallas, The Colony to Irving, Richardson to The Colony, and Dallas to Grand Prairie.</p></div>
+<div><h3 style="margin: 0 0 12px; font-size: 21px; font-weight: 500">Kept only for the test</h3><p style="margin: 0; color: #4A4F57">Allen, Duncanville, Farmers Branch, Hurst, Mansfield, Rowlett, two areas of Fort Worth, and the freeway from Arlington to Fort Worth.</p></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1312px; margin: 0 auto; padding: 128px 24px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 72px 96px">
+<div>
+<h2 style="margin: 0 0 20px; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 500">What it can't do</h2>
+<ul style="margin: 0; padding: 0 0 0 20px; color: #4A4F57; display: flex; flex-direction: column; gap: 10px">
+<li>Park, reverse or come when called</li>
+<li>Deal with pedestrians, cyclists, construction, night or rain</li>
+<li>Take long trips with a learned driver. The rule-based one drives those</li>
+<li>Understand real camera footage. It has only seen the simulator</li>
+</ul>
+</div>
+<div>
+<h2 style="margin: 0 0 20px; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 500">How it's built</h2>
+<ul style="margin: 0; padding: 0 0 0 20px; color: #4A4F57; display: flex; flex-direction: column; gap: 10px">
+<li>Python and PyTorch, with the MetaDrive simulator</li>
+<li>C++ for pedal control, the safety guard and a fast training simulator</li>
+<li>A ResNet-18 picture network feeding a 4-layer transformer</li>
+<li>Trained on an NVIDIA L4 in Google Colab, and driven on a Mac</li>
+</ul>
+</div>
+</section>
+
+<footer style="background: #161616; color: #C9CCD1">
+<div style="max-width: 1312px; margin: 0 auto; padding: 48px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 64px; font-size: 16px">
+<div style="flex: 1 1 420px; max-width: 620px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0">A simulation and learning project. It must not be used to drive a real car.</p>
+<p style="margin: 0">This is an independent personal project. It isn't affiliated with or endorsed by any car maker, employer or other company. Product and company names belong to their owners. The cars shown were drawn for this page and aren't real models.</p>
+<p style="margin: 0; color: #ffffff">© 2026 Abinesh Haridoss</p>
+</div>
+<div style="flex: 0 1 420px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.</p>
+<p style="margin: 0">Built with the <a href="https://github.com/metadriverse/metadrive">MetaDrive</a> simulator (Apache 2.0). Set in <a href="https://github.com/erikdkennedy/figtree">Figtree</a> (Open Font License).</p>
+</div>
+</div>
+</footer>
+</div>
+<script>
+// Switch between the city and freeway pictures.
+const picks = document.querySelectorAll('.pick');
+picks.forEach((b) => b.addEventListener('click', () => picks.forEach((p) => {
+  p.setAttribute('aria-pressed', p === b);
+  document.getElementById(p.dataset.show).hidden = p !== b;
+})));
+</script>
+</body>
+</html>
