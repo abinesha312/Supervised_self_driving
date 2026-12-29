@@ -39,6 +39,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <nav aria-label="Page" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
 <a href="#app" style="text-decoration: none; padding: 10px 0">The app</a>
 <a href="#sees" style="text-decoration: none; padding: 10px 0">Cameras</a>
+<a href="#real" style="text-decoration: none; padding: 10px 0">Real footage &amp; plots</a>
 <a href="#data" style="text-decoration: none; padding: 10px 0">Training data</a>
 <a href="#results" style="text-decoration: none; padding: 10px 0">Results</a>
 <a href="#coverage" style="text-decoration: none; padding: 10px 0">Map coverage</a>
@@ -160,7 +161,107 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 </div>
 </section>
 
-<section id="data" style="margin-top: 144px; background: #161616; color: #ffffff">
+<section id="real" style="margin-top: 144px; background: #F3F4F5">
+<div style="max-width: 1312px; margin: 0 auto; padding: 128px 24px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px">
+<div style="flex: 1 1 520px; max-width: 780px">
+<h2 style="margin: 0 0 16px; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">Real-world camera footage &amp; validation plots</h2>
+<p style="margin: 0; color: #4A4F57">To test sim-to-real transfer and prepare real-world co-training, 300 urban drives from Argoverse 2 (7 ring cameras + 3D LiDAR cuboids, 260 train / 40 held-out validation) and highway segments from comma2k19 (20 Hz dashcam + CAN speed + radar) are ground-plane warped into our car's virtual 8-camera rig and evaluated frame by frame against human driving.</p>
+</div>
+<div data-tabs style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" class="pick" data-show="real-single" aria-pressed="true" style="font: inherit; font-size: 15px; font-weight: 500; min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #16181B; cursor: pointer">Zero-shot validation</button>
+<button type="button" class="pick" data-show="real-grid" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 500; min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #16181B; cursor: pointer">4-moment comparison</button>
+<button type="button" class="pick" data-show="real-8cam" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 500; min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #16181B; cursor: pointer">8-camera warp</button>
+<button type="button" class="pick" data-show="real-raw" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 500; min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #16181B; cursor: pointer">Raw ring cameras</button>
+</div>
+</div>
+
+<figure style="margin: 40px 0 0">
+<div id="real-single">
+<img loading="lazy" src="images/real-validation.jpg" alt="Zero-shot validation of the simulation-trained network on real downtown Argoverse 2 street footage alongside a transit bus and pedestrians, with top-down bird's-eye trajectory comparison" style="display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px">
+<figcaption style="margin-top: 12px; font-size: 16px; color: #5A5F68">Zero-shot inference on real urban street footage (never seen in training): the simulation-trained network's planned path (blue) tracks the human driver's path (green) past a transit bus (0.39 m error at 10 m, 0.11 m at 20 m). Real street imagery from Argoverse 2 © 2021 Argo AI, LLC (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>).</figcaption>
+</div>
+<div id="real-grid" hidden>
+<img loading="lazy" src="images/real-sheet.jpg" alt="Four validation moments across two real Argoverse 2 urban drives comparing predicted path and 1-second speed against the real human driver and 3D LiDAR cuboids" style="display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px">
+<figcaption style="margin-top: 12px; font-size: 16px; color: #5A5F68">Four real-world moments across a suburban arterial stop (top row: 0.06 m and 0.14 m error at 10 m) and a dense downtown bus corridor (bottom row: 0.39 m and 0.31 m error at 10 m). Argoverse 2 © 2021 Argo AI, LLC (CC BY-NC-SA 4.0).</figcaption>
+</div>
+<div id="real-8cam" hidden>
+<img loading="lazy" src="images/real-warped.jpg" alt="Eight virtual camera views reprojected from seven physical Argoverse 2 ring cameras with 3D LiDAR vehicle boxes in red, pedestrian boxes in yellow, and real ego path in green" style="display: block; width: 100%; aspect-ratio: 2 / 1; border-radius: 10px">
+<figcaption style="margin-top: 12px; font-size: 16px; color: #5A5F68">Ground-plane ray reprojection from 7 physical ring cameras into our 8 virtual cameras (Front 90°, Left 90°, Right 90°, Far 36° on top; Wide 120°, Back-Left 80°, Back-Right 80°, Back 110° below) so lane geometry and distances match our car rig. Red = 3D LiDAR vehicles, yellow = pedestrians, green = driven path.</figcaption>
+</div>
+<div id="real-raw" hidden>
+<img loading="lazy" src="images/real-rig.jpg" alt="Original unwarped Argoverse 2 ring camera street photographs showing a city bus, sedan, pedestrian in high-vis vest, and utility poles" style="display: block; width: 100%; aspect-ratio: 2048 / 606; border-radius: 10px">
+<figcaption style="margin-top: 12px; font-size: 16px; color: #5A5F68">Unwarped source ring-camera frames before intrinsic/extrinsic homography into the car's virtual camera mounts. Argoverse 2 © 2021 Argo AI, LLC (CC BY-NC-SA 4.0).</figcaption>
+</div>
+</figure>
+
+<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 28px">
+<figure style="margin: 0; background: #ffffff; border: 1px solid #DADCE0; border-radius: 10px; padding: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px">
+<h3 style="margin: 0; font-size: 19px; font-weight: 500">Real-footage speed validation (130 frames, 5 Hz)</h3>
+<span style="font-size: 14px; color: #5A5F68"><span style="color: #16A34A; font-weight: 600">●</span> Real human &nbsp; <span style="color: #1F5BFF; font-weight: 600">●</span> Model (1 s ahead)</span>
+</div>
+<svg viewBox="0 0 580 210" role="img" aria-label="Line plot of real human speed versus model predicted speed across 130 real-camera Argoverse 2 frames" style="display: block; width: 100%; height: auto; font-family: Figtree, Arial, sans-serif">
+<line x1="56" y1="24" x2="556" y2="24" stroke="#ECEEF1" stroke-width="1"/>
+<line x1="56" y1="66.9" x2="556" y2="66.9" stroke="#ECEEF1" stroke-width="1"/>
+<line x1="56" y1="109.7" x2="556" y2="109.7" stroke="#ECEEF1" stroke-width="1"/>
+<line x1="56" y1="152.6" x2="556" y2="152.6" stroke="#ECEEF1" stroke-width="1"/>
+<line x1="56" y1="174" x2="556" y2="174" stroke="#C5C9D1" stroke-width="1"/>
+<line x1="306" y1="20" x2="306" y2="178" stroke="#9AA0AA" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="48" y="28" text-anchor="end" font-size="11" fill="#5A5F68">35 mph</text>
+<text x="48" y="71" text-anchor="end" font-size="11" fill="#5A5F68">25</text>
+<text x="48" y="114" text-anchor="end" font-size="11" fill="#5A5F68">15</text>
+<text x="48" y="156" text-anchor="end" font-size="11" fill="#5A5F68">5</text>
+<text x="48" y="177" text-anchor="end" font-size="11" fill="#5A5F68">0</text>
+<text x="180" y="38" text-anchor="middle" font-size="11" fill="#5A5F68">Drive 1: Arterial stop (0–13 s)</text>
+<text x="431" y="38" text-anchor="middle" font-size="11" fill="#5A5F68">Drive 2: Downtown corridor (0–13 s)</text>
+<polyline fill="none" stroke="#16A34A" stroke-width="2.2" points="56.0,49.5 59.9,49.7 63.8,50.0 67.6,49.9 71.5,49.7 75.4,49.7 79.3,49.8 83.1,50.1 87.0,50.3 90.9,50.1 94.8,50.0 98.6,50.4 102.5,50.9 106.4,51.3 110.3,51.8 114.1,52.0 118.0,52.2 121.9,52.5 125.8,52.8 129.6,53.1 133.5,52.8 137.4,52.6 141.3,52.7 145.1,53.4 149.0,53.8 152.9,54.7 156.8,55.9 160.7,57.5 164.5,59.7 168.4,62.1 172.3,64.3 176.2,66.4 180.0,68.9 183.9,71.7 187.8,74.3 191.7,77.0 195.5,79.6 199.4,82.5 203.3,86.1 207.2,90.8 211.0,95.9 214.9,101.3 218.8,106.3 222.7,111.3 226.5,115.9 230.4,120.3 234.3,124.9 238.2,129.4 242.0,133.5 245.9,137.1 249.8,140.5 253.7,143.9 257.6,147.3 261.4,150.6 265.3,153.3 269.2,155.7 273.1,157.8 276.9,159.9 280.8,161.8 284.7,163.8 288.6,165.8 292.4,167.9 296.3,169.5 300.2,171.5 304.1,173.0"/>
+<polyline fill="none" stroke="#16A34A" stroke-width="2.2" points="307.9,88.8 311.8,88.3 315.7,88.0 319.6,88.0 323.4,88.0 327.3,88.1 331.2,87.9 335.1,88.2 338.9,88.4 342.8,88.5 346.7,88.4 350.6,88.3 354.4,87.8 358.3,87.2 362.2,86.7 366.1,86.2 370.0,85.6 373.8,85.0 377.7,84.3 381.6,83.4 385.5,82.0 389.3,80.7 393.2,79.6 397.1,78.7 401.0,77.7 404.8,77.1 408.7,76.5 412.6,76.3 416.5,76.1 420.3,75.9 424.2,75.9 428.1,76.0 432.0,76.2 435.8,76.5 439.7,77.1 443.6,78.8 447.5,82.2 451.3,87.5 455.2,94.4 459.1,102.0 463.0,109.5 466.9,116.4 470.7,122.3 474.6,127.1 478.5,131.0 482.4,134.1 486.2,136.6 490.1,138.4 494.0,139.5 497.9,140.2 501.7,140.7 505.6,141.1 509.5,141.5 513.4,141.8 517.2,141.8 521.1,141.5 525.0,141.1 528.9,140.5 532.7,139.7 536.6,138.8 540.5,137.7 544.4,136.5 548.2,135.2 552.1,134.0 556.0,133.0"/>
+<polyline fill="none" stroke="#1F5BFF" stroke-width="2.2" points="56.0,91.1 59.9,84.8 63.8,78.2 67.6,78.1 71.5,79.2 75.4,79.0 79.3,79.3 83.1,78.5 87.0,80.9 90.9,80.2 94.8,80.4 98.6,81.3 102.5,80.8 106.4,81.1 110.3,81.0 114.1,80.8 118.0,81.3 121.9,81.4 125.8,82.2 129.6,83.3 133.5,83.1 137.4,83.4 141.3,83.0 145.1,82.9 149.0,83.4 152.9,82.8 156.8,83.1 160.7,83.3 164.5,83.7 168.4,84.9 172.3,86.2 176.2,87.1 180.0,89.2 183.9,92.1 187.8,95.1 191.7,96.4 195.5,98.7 199.4,100.9 203.3,102.9 207.2,107.1 211.0,106.3 214.9,109.9 218.8,111.7 222.7,114.9 226.5,119.6 230.4,121.1 234.3,125.1 238.2,129.5 242.0,134.9 245.9,138.8 249.8,142.9 253.7,146.7 257.6,150.1 261.4,153.6 265.3,158.0 269.2,158.3 273.1,157.1 276.9,158.5 280.8,161.0 284.7,161.7 288.6,162.2 292.4,165.4 296.3,163.6 300.2,164.1 304.1,163.8"/>
+<polyline fill="none" stroke="#1F5BFF" stroke-width="2.2" points="307.9,121.2 311.8,117.7 315.7,116.4 319.6,117.6 323.4,114.6 327.3,117.6 331.2,117.9 335.1,119.1 338.9,118.2 342.8,118.1 346.7,117.8 350.6,117.9 354.4,116.8 358.3,118.4 362.2,116.8 366.1,116.0 370.0,116.5 373.8,115.8 377.7,114.5 381.6,114.3 385.5,113.8 389.3,113.8 393.2,111.0 397.1,111.4 401.0,109.5 404.8,110.7 408.7,108.9 412.6,109.0 416.5,107.2 420.3,106.8 424.2,106.0 428.1,106.2 432.0,104.5 435.8,105.1 439.7,105.0 443.6,105.3 447.5,105.7 451.3,106.3 455.2,105.7 459.1,106.2 463.0,107.6 466.9,111.5 470.7,114.5 474.6,119.9 478.5,125.0 482.4,131.1 486.2,137.6 490.1,144.1 494.0,148.2 497.9,149.7 501.7,152.1 505.6,151.7 509.5,155.9 513.4,153.4 517.2,154.6 521.1,155.7 525.0,153.9 528.9,153.8 532.7,153.5 536.6,153.3 540.5,153.2 544.4,154.2 548.2,154.6 552.1,155.0 556.0,156.2"/>
+<text x="56" y="196" font-size="11" fill="#5A5F68">Frame 1</text>
+<text x="306" y="196" text-anchor="middle" font-size="11" fill="#5A5F68">Frame 65 / 66</text>
+<text x="556" y="196" text-anchor="end" font-size="11" fill="#5A5F68">Frame 130</text>
+</svg>
+<figcaption style="margin-top: 8px; font-size: 14px; color: #5A5F68">Zero-shot speed profile tracks both real human braking events—decelerating from 29 mph to a complete stop in Drive 1 and slowing behind a downtown transit bus in Drive 2 (1.92 m/s mean 1 s speed MAE).</figcaption>
+</figure>
+
+<figure style="margin: 0; background: #ffffff; border: 1px solid #DADCE0; border-radius: 10px; padding: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px">
+<h3 style="margin: 0; font-size: 19px; font-weight: 500">Real-footage lateral path error (m)</h3>
+<span style="font-size: 14px; color: #5A5F68"><span style="color: #1F5BFF; font-weight: 600">●</span> Error @ 10 m (0.34 m) &nbsp; <span style="color: #93C5FD; font-weight: 600">●</span> @ 20 m (0.48 m)</span>
+</div>
+<svg viewBox="0 0 580 210" role="img" aria-label="Line plot of lateral trajectory error at 10 meters and 20 meters across 130 real-camera Argoverse 2 frames" style="display: block; width: 100%; height: auto; font-family: Figtree, Arial, sans-serif">
+<line x1="56" y1="24" x2="556" y2="24" stroke="#ECEEF1" stroke-width="1"/>
+<line x1="56" y1="61.5" x2="556" y2="61.5" stroke="#ECEEF1" stroke-width="1"/>
+<line x1="56" y1="99" x2="556" y2="99" stroke="#ECEEF1" stroke-width="1"/>
+<line x1="56" y1="136.5" x2="556" y2="136.5" stroke="#ECEEF1" stroke-width="1"/>
+<line x1="56" y1="165.6" x2="556" y2="165.6" stroke="#16A34A" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="56" y1="174" x2="556" y2="174" stroke="#C5C9D1" stroke-width="1"/>
+<line x1="306" y1="20" x2="306" y2="178" stroke="#9AA0AA" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="48" y="28" text-anchor="end" font-size="11" fill="#5A5F68">1.6 m</text>
+<text x="48" y="65" text-anchor="end" font-size="11" fill="#5A5F68">1.2</text>
+<text x="48" y="103" text-anchor="end" font-size="11" fill="#5A5F68">0.8</text>
+<text x="48" y="140" text-anchor="end" font-size="11" fill="#5A5F68">0.4</text>
+<text x="48" y="177" text-anchor="end" font-size="11" fill="#5A5F68">0.0</text>
+<text x="552" y="162" text-anchor="end" font-size="10.5" fill="#16A34A">Sim val baseline (0.09 m)</text>
+<polyline fill="none" stroke="#93C5FD" stroke-width="1.8" points="56.0,154.5 59.9,166.9 63.8,152.7 67.6,157.2 71.5,65.6 75.4,24.0 79.3,71.9 83.1,105.2 87.0,161.9 90.9,164.7 94.8,73.4 98.6,168.6 102.5,140.2 106.4,163.6 110.3,153.5 114.1,104.2 118.0,130.9 121.9,127.6 125.8,170.1 129.6,165.6 133.5,170.2 137.4,148.4 141.3,149.8 145.1,170.5 149.0,146.6 152.9,145.2 156.8,161.9 160.7,161.5 164.5,168.8 168.4,126.8 172.3,163.7 176.2,162.9 180.0,144.0 183.9,172.0 187.8,149.8 191.7,166.1 195.5,116.2 199.4,163.9 203.3,149.1 207.2,168.5 211.0,101.4 214.9,97.7 218.8,56.8 222.7,99.5 226.5,125.1 230.4,159.4 234.3,166.2 238.2,160.4 242.0,151.5 245.9,162.0 249.8,165.9 253.7,159.8 257.6,136.0 261.4,164.9 265.3,123.0 269.2,98.5 273.1,120.3 276.9,103.4 280.8,78.1 284.7,142.6 288.6,82.1 292.4,152.8 296.3,143.3 300.2,163.7 304.1,157.6"/>
+<polyline fill="none" stroke="#93C5FD" stroke-width="1.8" points="307.9,141.4 311.8,138.5 315.7,129.8 319.6,150.9 323.4,139.4 327.3,168.1 331.2,140.5 335.1,164.5 338.9,137.2 342.8,157.7 346.7,173.2 350.6,147.6 354.4,107.8 358.3,138.6 362.2,154.8 366.1,169.9 370.0,154.7 373.8,127.1 377.7,164.2 381.6,149.5 385.5,171.9 389.3,163.3 393.2,160.4 397.1,153.8 401.0,144.1 404.8,169.3 408.7,156.3 412.6,119.8 416.5,146.6 420.3,146.4 424.2,148.7 428.1,133.6 432.0,154.5 435.8,134.9 439.7,142.0 443.6,116.4 447.5,132.6 451.3,132.5 455.2,145.8 459.1,132.5 463.0,117.2 466.9,122.0 470.7,111.8 474.6,112.6 478.5,130.9 482.4,114.1 486.2,126.0 490.1,109.8 494.0,115.6 497.9,87.2 501.7,100.4 505.6,84.7 509.5,81.3 513.4,86.0 517.2,74.7 521.1,46.7 525.0,24.0 528.9,65.9 532.7,24.0 536.6,95.0 540.5,61.7 544.4,48.4 548.2,30.9 552.1,24.8 556.0,24.0"/>
+<polyline fill="none" stroke="#1F5BFF" stroke-width="2.2" points="56.0,152.1 59.9,154.8 63.8,153.3 67.6,163.5 71.5,122.9 75.4,97.4 79.3,138.6 83.1,158.7 87.0,161.3 90.9,168.5 94.8,103.4 98.6,172.4 102.5,130.5 106.4,159.3 110.3,168.4 114.1,135.8 118.0,155.2 121.9,142.3 125.8,170.5 129.6,158.2 133.5,168.7 137.4,167.1 141.3,155.2 145.1,171.3 149.0,141.7 152.9,150.6 156.8,173.9 160.7,167.4 164.5,156.1 168.4,161.1 172.3,163.1 176.2,173.9 180.0,163.5 183.9,169.5 187.8,171.1 191.7,172.8 195.5,129.0 199.4,173.7 203.3,121.1 207.2,140.8 211.0,156.8 214.9,171.8 218.8,128.2 222.7,147.9 226.5,147.0 230.4,165.4 234.3,160.7 238.2,149.6 242.0,158.8 245.9,167.9 249.8,168.7 253.7,165.3 257.6,152.7 261.4,172.5 265.3,153.7 269.2,127.9 273.1,148.8 276.9,137.2 280.8,116.6 284.7,148.0 288.6,106.2 292.4,138.5 296.3,131.2 300.2,162.3 304.1,172.2"/>
+<polyline fill="none" stroke="#1F5BFF" stroke-width="2.2" points="307.9,147.0 311.8,155.2 315.7,147.1 319.6,165.9 323.4,146.2 327.3,153.5 331.2,138.4 335.1,155.8 338.9,146.3 342.8,155.5 346.7,161.8 350.6,143.8 354.4,117.9 358.3,130.9 362.2,146.2 366.1,141.7 370.0,132.5 373.8,117.1 377.7,145.6 381.6,139.2 385.5,164.9 389.3,137.4 393.2,164.2 397.1,145.7 401.0,137.5 404.8,156.5 408.7,155.0 412.6,134.6 416.5,162.7 420.3,159.8 424.2,157.6 428.1,149.1 432.0,160.6 435.8,153.0 439.7,151.3 443.6,143.3 447.5,148.1 451.3,147.7 455.2,161.5 459.1,158.4 463.0,144.4 466.9,153.9 470.7,151.5 474.6,148.7 478.5,158.5 482.4,144.8 486.2,150.1 490.1,139.5 494.0,140.2 497.9,116.2 501.7,106.5 505.6,105.4 509.5,116.8 513.4,107.0 517.2,99.6 521.1,88.9 525.0,66.8 528.9,80.0 532.7,49.6 536.6,93.2 540.5,86.6 544.4,84.8 548.2,58.8 552.1,61.8 556.0,24.5"/>
+<text x="180" y="38" text-anchor="middle" font-size="11" fill="#5A5F68">Drive 1 mean: 0.23 m @ 10 m</text>
+<text x="431" y="38" text-anchor="middle" font-size="11" fill="#5A5F68">Drive 2 mean: 0.44 m @ 10 m</text>
+<text x="56" y="196" font-size="11" fill="#5A5F68">Frame 1</text>
+<text x="306" y="196" text-anchor="middle" font-size="11" fill="#5A5F68">Frame 65 / 66</text>
+<text x="556" y="196" text-anchor="end" font-size="11" fill="#5A5F68">Frame 130</text>
+</svg>
+<figcaption style="margin-top: 8px; font-size: 14px; color: #5A5F68">Straight and gently curving lane geometry transfers well zero-shot (0.23 m mean @ 10 m on Drive 1); error rises past 1.0 m at the end of Drive 2 during a tight urban bus-lane offset, motivating Stage 6 real-video co-training.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="data" style="background: #161616; color: #ffffff">
 <div style="max-width: 1312px; margin: 0 auto; padding: 128px 24px; box-sizing: border-box">
 <div style="max-width: 780px">
 <h2 style="margin: 0 0 16px; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">How it was trained and what data it learned from</h2>
@@ -173,6 +274,66 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt style="color: #C9CCD1">ResNet-18 + 4-layer Transformer parameters</dt><dd style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">14.4M</dd></div>
 <div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt style="color: #C9CCD1">traffic-light / road-sign validation accuracy</dt><dd style="margin: 0; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">98.1% / 91.7%</dd></div>
 </dl>
+
+<div style="margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 28px">
+<figure style="margin: 0; background: #1E2024; border: 1px solid #2E3238; border-radius: 10px; padding: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px">
+<h3 style="margin: 0; font-size: 19px; font-weight: 500; color: #ffffff">Validation lateral error across 10 training stages</h3>
+<span style="font-size: 14px; color: #A6ABB4">0.173 m → <strong style="color: #6C97FF">0.090 m (−48%)</strong></span>
+</div>
+<svg viewBox="0 0 580 210" role="img" aria-label="Validation lateral trajectory error at 10 meters dropping from 0.173 m in round0 to 0.090 m in signs2 across 10 checkpoints" style="display: block; width: 100%; height: auto; font-family: Figtree, Arial, sans-serif">
+<line x1="58" y1="26" x2="554" y2="26" stroke="#2E3238" stroke-width="1"/>
+<line x1="58" y1="67.1" x2="554" y2="67.1" stroke="#2E3238" stroke-width="1"/>
+<line x1="58" y1="108.3" x2="554" y2="108.3" stroke="#2E3238" stroke-width="1"/>
+<line x1="58" y1="149.4" x2="554" y2="149.4" stroke="#2E3238" stroke-width="1"/>
+<line x1="58" y1="170" x2="554" y2="170" stroke="#454A54" stroke-width="1"/>
+<text x="50" y="30" text-anchor="end" font-size="11" fill="#A6ABB4">0.20 m</text>
+<text x="50" y="71" text-anchor="end" font-size="11" fill="#A6ABB4">0.16</text>
+<text x="50" y="112" text-anchor="end" font-size="11" fill="#A6ABB4">0.12</text>
+<text x="50" y="153" text-anchor="end" font-size="11" fill="#A6ABB4">0.08</text>
+<polyline fill="none" stroke="#6C97FF" stroke-width="2.5" points="58.0,53.8 113.1,59.9 168.2,69.2 223.3,78.5 278.4,92.9 333.6,95.9 388.7,108.3 443.8,126.8 498.9,135.0 554.0,139.1"/>
+<circle cx="58.0" cy="53.8" r="3.5" fill="#6C97FF"/><circle cx="113.1" cy="59.9" r="3.5" fill="#6C97FF"/><circle cx="168.2" cy="69.2" r="3.5" fill="#6C97FF"/><circle cx="223.3" cy="78.5" r="3.5" fill="#6C97FF"/><circle cx="278.4" cy="92.9" r="3.5" fill="#6C97FF"/><circle cx="333.6" cy="95.9" r="3.5" fill="#6C97FF"/><circle cx="388.7" cy="108.3" r="3.5" fill="#6C97FF"/><circle cx="443.8" cy="126.8" r="3.5" fill="#6C97FF"/><circle cx="498.9" cy="135.0" r="3.5" fill="#6C97FF"/><circle cx="554.0" cy="139.1" r="3.5" fill="#6C97FF"/>
+<text x="58" y="192" text-anchor="middle" font-size="10.5" fill="#A6ABB4">r0 (134k)</text>
+<text x="223.3" y="192" text-anchor="middle" font-size="10.5" fill="#A6ABB4">r3 (243k)</text>
+<text x="278.4" y="192" text-anchor="middle" font-size="10.5" fill="#A6ABB4">w0 (598k)</text>
+<text x="388.7" y="192" text-anchor="middle" font-size="10.5" fill="#A6ABB4">w2 (863k)</text>
+<text x="443.8" y="192" text-anchor="middle" font-size="10.5" fill="#A6ABB4">s0 (1.06M)</text>
+<text x="554" y="192" text-anchor="end" font-size="10.5" fill="#A6ABB4">s2 (1.25M)</text>
+</svg>
+<figcaption style="margin-top: 8px; font-size: 14px; color: #A6ABB4">Held-out sideways error at 10 m drops steadily with every DAgger and geographic expansion stage from 134k frames to 1.25M frames.</figcaption>
+</figure>
+
+<figure style="margin: 0; background: #1E2024; border: 1px solid #2E3238; border-radius: 10px; padding: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px">
+<h3 style="margin: 0; font-size: 19px; font-weight: 500; color: #ffffff">Signal &amp; road-sign validation accuracy (%)</h3>
+<span style="font-size: 14px; color: #A6ABB4"><span style="color: #22C55E; font-weight: 600">●</span> Signals 98.1% &nbsp; <span style="color: #F59E0B; font-weight: 600">●</span> Signs 91.7%</span>
+</div>
+<svg viewBox="0 0 580 210" role="img" aria-label="Traffic light and 15-class road sign classification accuracy on unseen validation drives across training stages" style="display: block; width: 100%; height: auto; font-family: Figtree, Arial, sans-serif">
+<line x1="58" y1="26" x2="554" y2="26" stroke="#2E3238" stroke-width="1"/>
+<line x1="58" y1="62" x2="554" y2="62" stroke="#2E3238" stroke-width="1"/>
+<line x1="58" y1="98" x2="554" y2="98" stroke="#2E3238" stroke-width="1"/>
+<line x1="58" y1="134" x2="554" y2="134" stroke="#2E3238" stroke-width="1"/>
+<line x1="58" y1="170" x2="554" y2="170" stroke="#454A54" stroke-width="1"/>
+<text x="50" y="30" text-anchor="end" font-size="11" fill="#A6ABB4">100%</text>
+<text x="50" y="66" text-anchor="end" font-size="11" fill="#A6ABB4">90%</text>
+<text x="50" y="102" text-anchor="end" font-size="11" fill="#A6ABB4">80%</text>
+<text x="50" y="138" text-anchor="end" font-size="11" fill="#A6ABB4">70%</text>
+<text x="50" y="174" text-anchor="end" font-size="11" fill="#A6ABB4">60%</text>
+<polyline fill="none" stroke="#22C55E" stroke-width="2.5" points="58.0,38.2 113.1,40.4 168.2,40.8 223.3,40.8 278.4,39.0 333.6,41.1 388.7,40.8 443.8,32.5 498.9,33.2 554.0,32.8"/>
+<circle cx="58.0" cy="38.2" r="3.5" fill="#22C55E"/><circle cx="113.1" cy="40.4" r="3.5" fill="#22C55E"/><circle cx="168.2" cy="40.8" r="3.5" fill="#22C55E"/><circle cx="223.3" cy="40.8" r="3.5" fill="#22C55E"/><circle cx="278.4" cy="39.0" r="3.5" fill="#22C55E"/><circle cx="333.6" cy="41.1" r="3.5" fill="#22C55E"/><circle cx="388.7" cy="40.8" r="3.5" fill="#22C55E"/><circle cx="443.8" cy="32.5" r="3.5" fill="#22C55E"/><circle cx="498.9" cy="33.2" r="3.5" fill="#22C55E"/><circle cx="554.0" cy="32.8" r="3.5" fill="#22C55E"/>
+<polyline fill="none" stroke="#F59E0B" stroke-width="2.5" points="443.8,151.6 498.9,69.2 554.0,55.9"/>
+<circle cx="443.8" cy="151.6" r="4" fill="#F59E0B"/><circle cx="498.9" cy="69.2" r="4" fill="#F59E0B"/><circle cx="554.0" cy="55.9" r="4" fill="#F59E0B"/>
+<text x="58" y="192" text-anchor="middle" font-size="10.5" fill="#A6ABB4">r0</text>
+<text x="223.3" y="192" text-anchor="middle" font-size="10.5" fill="#A6ABB4">r3</text>
+<text x="278.4" y="192" text-anchor="middle" font-size="10.5" fill="#A6ABB4">w0</text>
+<text x="388.7" y="192" text-anchor="middle" font-size="10.5" fill="#A6ABB4">w2</text>
+<text x="443.8" y="192" text-anchor="middle" font-size="10.5" fill="#A6ABB4">signs0</text>
+<text x="498.9" y="192" text-anchor="middle" font-size="10.5" fill="#A6ABB4">signs1</text>
+<text x="554" y="192" text-anchor="end" font-size="10.5" fill="#A6ABB4">signs2</text>
+</svg>
+<figcaption style="margin-top: 8px; font-size: 14px; color: #A6ABB4">15-class road-sign head (stop, all-way, yield, 20–75 mph limits) climbs from 65.1% in signs0 to 91.7% after two closed-loop DAgger sign rounds, while traffic-light accuracy reaches 98.1%.</figcaption>
+</figure>
+</div>
 
 <div style="margin-top: 80px; overflow-x: auto">
 <table class="t" style="min-width: 780px; color: #ffffff">
@@ -195,6 +356,87 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <h2 style="margin: 0 0 16px; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500">Unseen driving benchmark: 91 of 108 trips arrived (84%)</h2>
 <p style="margin: 0; color: #4A4F57">Evaluated closed-loop on 108 held-out routes (186.5 km) across unseen cities, known streets, new freeway corridors, and regional highways in light, normal, and heavy traffic—with zero teacher interventions. On held-out validation frames, lateral path error at 10 m is 0.09 m and 1-second speed error is 0.28 m/s.</p>
 </div>
+<div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 28px">
+<figure style="margin: 0; background: #F8F9FA; border: 1px solid #DADCE0; border-radius: 10px; padding: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px">
+<h3 style="margin: 0; font-size: 19px; font-weight: 500">3D BEV occupancy &amp; object perception</h3>
+<span style="font-size: 14px; color: #5A5F68"><span style="color: #1F5BFF; font-weight: 600">■</span> Precision &nbsp; <span style="color: #16A34A; font-weight: 600">■</span> Recall</span>
+</div>
+<svg viewBox="0 0 580 232" role="img" aria-label="Grouped bar plot of precision and recall for solid BEV occupancy, pedestrians, road signs, construction cones, red traffic lights, and 3D vehicle boxes" style="display: block; width: 100%; height: auto; font-family: Figtree, Arial, sans-serif">
+<line x1="150" y1="14" x2="150" y2="202" stroke="#C5C9D1" stroke-width="1"/>
+<line x1="340" y1="14" x2="340" y2="202" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="530" y1="14" x2="530" y2="202" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="142" y="34" text-anchor="end" font-size="12" fill="#16181B">Solid space (BEV)</text>
+<rect x="150" y="20" width="376.6" height="9" rx="2" fill="#1F5BFF"/><rect x="150" y="31" width="355.3" height="9" rx="2" fill="#16A34A"/>
+<text x="535" y="34" font-size="11" fill="#4A4F57">99% / 94%</text>
+
+<text x="142" y="66" text-anchor="end" font-size="12" fill="#16181B">Pedestrians</text>
+<rect x="150" y="52" width="362.1" height="9" rx="2" fill="#1F5BFF"/><rect x="150" y="63" width="372.4" height="9" rx="2" fill="#16A34A"/>
+<text x="535" y="66" font-size="11" fill="#4A4F57">95% / 98%</text>
+
+<text x="142" y="98" text-anchor="end" font-size="12" fill="#16181B">Road signs</text>
+<rect x="150" y="84" width="373.9" height="9" rx="2" fill="#1F5BFF"/><rect x="150" y="95" width="362.1" height="9" rx="2" fill="#16A34A"/>
+<text x="535" y="98" font-size="11" fill="#4A4F57">98% / 95%</text>
+
+<text x="142" y="130" text-anchor="end" font-size="12" fill="#16181B">Construction cones</text>
+<rect x="150" y="116" width="374.7" height="9" rx="2" fill="#1F5BFF"/><rect x="150" y="127" width="329.8" height="9" rx="2" fill="#16A34A"/>
+<text x="535" y="130" font-size="11" fill="#4A4F57">99% / 87%</text>
+
+<text x="142" y="162" text-anchor="end" font-size="12" fill="#16181B">Red signals</text>
+<rect x="150" y="148" width="350.0" height="9" rx="2" fill="#1F5BFF"/><rect x="150" y="159" width="352.6" height="9" rx="2" fill="#16A34A"/>
+<text x="535" y="162" font-size="11" fill="#4A4F57">92% / 93%</text>
+
+<text x="142" y="194" text-anchor="end" font-size="12" fill="#16181B">3D car boxes</text>
+<rect x="150" y="180" width="204.1" height="9" rx="2" fill="#1F5BFF"/><rect x="150" y="191" width="305.5" height="9" rx="2" fill="#16A34A"/>
+<text x="535" y="194" font-size="11" fill="#4A4F57">54% / 80%</text>
+
+<text x="150" y="220" text-anchor="middle" font-size="11" fill="#5A5F68">0%</text>
+<text x="340" y="220" text-anchor="middle" font-size="11" fill="#5A5F68">50%</text>
+<text x="530" y="220" text-anchor="middle" font-size="11" fill="#5A5F68">100%</text>
+</svg>
+<figcaption style="margin-top: 8px; font-size: 14px; color: #5A5F68">Closed-loop perception evaluation (2–30 m ahead, ±8 m wide, occluded objects excluded) with the BEV occupancy grid model across Dallas and unseen Fort Worth obstacle drives.</figcaption>
+</figure>
+
+<figure style="margin: 0; background: #F8F9FA; border: 1px solid #DADCE0; border-radius: 10px; padding: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px">
+<h3 style="margin: 0; font-size: 19px; font-weight: 500">Unseen 108-trip arrival rate by road &amp; traffic</h3>
+<span style="font-size: 14px; color: #5A5F68">Overall: <strong style="color: #16181B">91 / 108 (84.3%)</strong></span>
+</div>
+<svg viewBox="0 0 580 232" role="img" aria-label="Horizontal bar plot of closed-loop arrival rate across road categories and traffic densities on the 108-trip unseen exam" style="display: block; width: 100%; height: auto; font-family: Figtree, Arial, sans-serif">
+<line x1="150" y1="14" x2="150" y2="202" stroke="#C5C9D1" stroke-width="1"/>
+<line x1="340" y1="14" x2="340" y2="202" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="530" y1="14" x2="530" y2="202" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="142" y="33" text-anchor="end" font-size="12" fill="#16181B">New highways</text>
+<rect x="150" y="21" width="380.0" height="15" rx="3" fill="#1F5BFF"/><text x="535" y="33" font-size="11" fill="#4A4F57">12/12 (100%)</text>
+
+<text x="142" y="60" text-anchor="end" font-size="12" fill="#16181B">New city streets</text>
+<rect x="150" y="48" width="332.5" height="15" rx="3" fill="#1F5BFF"/><text x="535" y="60" font-size="11" fill="#4A4F57">42/48 (88%)</text>
+
+<text x="142" y="87" text-anchor="end" font-size="12" fill="#16181B">Known streets</text>
+<rect x="150" y="75" width="300.8" height="15" rx="3" fill="#1F5BFF"/><text x="535" y="87" font-size="11" fill="#4A4F57">19/24 (79%)</text>
+
+<text x="142" y="114" text-anchor="end" font-size="12" fill="#16181B">New freeways</text>
+<rect x="150" y="102" width="285.0" height="15" rx="3" fill="#1F5BFF"/><text x="535" y="114" font-size="11" fill="#4A4F57">18/24 (75%)</text>
+
+<line x1="56" y1="128" x2="565" y2="128" stroke="#E5E7EB" stroke-width="1"/>
+
+<text x="142" y="149" text-anchor="end" font-size="12" fill="#16181B">Light traffic (8)</text>
+<rect x="150" y="137" width="358.9" height="14" rx="3" fill="#16181B"/><text x="535" y="149" font-size="11" fill="#4A4F57">34/36 (94%)</text>
+
+<text x="142" y="174" text-anchor="end" font-size="12" fill="#16181B">Normal traffic (14)</text>
+<rect x="150" y="162" width="337.8" height="14" rx="3" fill="#16181B"/><text x="535" y="174" font-size="11" fill="#4A4F57">32/36 (89%)</text>
+
+<text x="142" y="199" text-anchor="end" font-size="12" fill="#16181B">Heavy traffic (22)</text>
+<rect x="150" y="187" width="263.9" height="14" rx="3" fill="#16181B"/><text x="535" y="199" font-size="11" fill="#4A4F57">25/36 (69%)</text>
+
+<text x="150" y="220" text-anchor="middle" font-size="11" fill="#5A5F68">0%</text>
+<text x="340" y="220" text-anchor="middle" font-size="11" fill="#5A5F68">50%</text>
+<text x="530" y="220" text-anchor="middle" font-size="11" fill="#5A5F68">100%</text>
+</svg>
+<figcaption style="margin-top: 8px; font-size: 14px; color: #5A5F68">Arrival rates across 108 held-out DFW routes (186.5 km) with zero human or teacher interventions, and 46 of 46 stop signs obeyed (0 run).</figcaption>
+</figure>
+</div>
+
 <div style="margin-top: 48px; overflow-x: auto">
 <table class="t" style="min-width: 740px">
 <thead><tr><th scope="col" style="width: 30%">Camera driver (3c_signs2)</th><th scope="col" style="width: 14%">New streets</th><th scope="col" style="width: 14%">Known streets</th><th scope="col" style="width: 14%">New freeways</th><th scope="col" style="width: 14%">New highways</th><th scope="col" style="width: 14%">All</th></tr></thead>
@@ -245,7 +487,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 <li>A bird's-eye 3D occupancy and motion-flow grid head (<code>fsd/space.py</code>) and obstacle training pipeline for pedestrians, cones, and stalled cars are implemented in code and queued for the next GPU training stage</li>
 <li>Stop-line coordinates, turn routing, and Autopark/Summon bay geometry still come from the map/simulator rather than pure vision</li>
 <li>High-speed freeway merges in dense traffic still account for half of closed-loop crashes</li>
-<li>Trained purely on rendered simulation imagery (flat terrain, daytime clear weather)—not real-world dashcam video</li>
+<li>Real-camera homography and zero-shot validation run on 300 Argoverse 2 urban drives (0.34 m path error @ 10 m) and comma2k19 highway logs; joint sim + real co-training (Stage 6) is queued next to close the 10.9 m real-world lead-vehicle distance gap</li>
 </ul>
 </div>
 <div>
@@ -268,6 +510,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 </div>
 <div style="flex: 0 1 420px; display: flex; flex-direction: column; gap: 12px">
 <p style="margin: 0">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, licensed under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.</p>
+<p style="margin: 0">Real-camera validation footage from <a href="https://www.argoverse.org/av2.html">Argoverse 2</a> © 2021 Argo AI, LLC (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, non-commercial research) and <a href="https://github.com/commaai/comma2k19">comma2k19</a> (MIT).</p>
 <p style="margin: 0">Built on the <a href="https://github.com/metadriverse/metadrive">MetaDrive</a> simulator (Apache 2.0). Typeset in <a href="https://github.com/erikdkennedy/figtree">Figtree</a> (SIL Open Font License).</p>
 </div>
 </div>
