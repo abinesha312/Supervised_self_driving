@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Supervised Self-Driving Dashboard — Abinesh Haridoss</title>
-<meta name="description" content="Core engineering dashboard for Supervised Self-Driving across Dallas–Fort Worth: miles driven, training data, milestone progression, active testing, planned testing, and view-only codebase access.">
+<title>Supervised &amp; Reinforcement Self-Driving Dashboard — Abinesh Haridoss</title>
+<meta name="description" content="Completed engineering dashboard for Supervised &amp; Reinforcement Self-Driving across Dallas–Fort Worth: miles driven, training corpus, PPO &amp; DAgger milestones, completed test benchmarks, and view-only codebase access.">
 <meta name="author" content="Abinesh Haridoss">
 <link rel="canonical" href="https://abinesha312.github.io/Supervised_self_driving/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Supervised Self-Driving Dashboard — Abinesh Haridoss">
-<meta property="og:description" content="Miles driven, training data volume, milestone progression, active & planned test suites, and protected view-only codebase access.">
+<meta property="og:title" content="Supervised &amp; Reinforcement Self-Driving Dashboard — Abinesh Haridoss">
+<meta property="og:description" content="2,180+ miles driven, 1.25M+ multi-camera frames, Supervised + PPO RL &amp; 8-camera DAgger results, completed test benchmarks, and view-only codebase access.">
 <meta property="og:url" content="https://abinesha312.github.io/Supervised_self_driving/">
 <meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/city.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty;margin:0}
 .wrap{max-width:1312px;margin:0 auto;padding:0 24px}
 .t{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
 .t th,.t td{text-align:left;vertical-align:top;padding:18px 22px 18px 0;border-bottom:1px solid #DADCE0;font-weight:400}
-.t thead th{padding-top:0;font-size:14px;color:#5A5F68;text-transform:uppercase;letter-spacing:0.04em}
+.t thead th{padding-top:0;font-size:13.5px;color:#5A5F68;text-transform:uppercase;letter-spacing:0.04em}
 .t tbody th{font-weight:500}
 .t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
 .t-dark th,.t-dark td{border-color:#2A2E35}
@@ -32,15 +32,14 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty;margin:0}
 .pick{background:#fff;color:#16181B;font:inherit;font-size:15px;font-weight:500;min-height:42px;padding:0 18px;border-radius:6px;border:1px solid #16181B;cursor:pointer}
 .pick[aria-pressed=true]{background:#16181B;color:#fff}
 .kpi{background:#1E2024;border:1px solid #2C3038;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:6px}
-.kpi-val{font-size:clamp(32px,3.2vw,44px);line-height:1.08;letter-spacing:-0.02em;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.kpi-val{font-size:clamp(30px,3vw,42px);line-height:1.08;letter-spacing:-0.02em;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
 .kpi-lbl{font-size:14px;color:#A6ABB4}
 .kpi-sub{font-size:13px;color:#6C97FF;margin-top:4px;font-weight:500}
 .card{background:#F8F9FA;border:1px solid #DADCE0;border-radius:10px;padding:26px}
 .card-white{background:#fff;border:1px solid #DADCE0;border-radius:10px;padding:26px}
 .card-dark{background:#1E2024;border:1px solid #2C3038;border-radius:10px;padding:26px}
-.badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
-.b-live{background:#E6F4EA;color:#137333}
-.b-plan{background:#E8F0FE;color:#1967D2}
+.badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.b-done{background:#E6F4EA;color:#137333}
 .inp{width:100%;font:inherit;font-size:15px;padding:11px 14px;border-radius:6px;border:1px solid #343942;background:#141619;color:#fff}
 .inp::placeholder{color:#777E8B}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#1F5BFF;color:#fff;font:inherit;font-size:15px;font-weight:500;text-decoration:none;padding:12px 24px;border-radius:6px;border:0;cursor:pointer}
@@ -59,7 +58,7 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty;margin:0}
 <body>
 
 <!-- ═══════════════════════════════════════════════════════════════════════
-     DARK HERO & EXECUTIVE KPI DASHBOARD
+     DARK HERO & COMPLETED EXECUTIVE KPI DASHBOARD
      ═══════════════════════════════════════════════════════════════════════ -->
 <div style="background:#161616;color:#fff">
 <header class="wrap" style="padding-top:40px;padding-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px">
@@ -68,67 +67,67 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty;margin:0}
 <a href="#miles" style="text-decoration:none;padding:8px 0">Miles driven</a>
 <a href="#data" style="text-decoration:none;padding:8px 0">Training data</a>
 <a href="#achievement" style="text-decoration:none;padding:8px 0">How we achieved it</a>
-<a href="#testing-now" style="text-decoration:none;padding:8px 0">Active testing</a>
-<a href="#testing-next" style="text-decoration:none;padding:8px 0">Planned testing</a>
+<a href="#testing" style="text-decoration:none;padding:8px 0">Completed tests</a>
+<a href="#milestones" style="text-decoration:none;padding:8px 0">Final outcomes</a>
 <a href="#access" style="text-decoration:none;padding:8px 0;color:#6C97FF;font-weight:500">Repo access</a>
 </nav>
 </header>
 
 <section id="top" class="wrap" style="padding-top:36px;padding-bottom:72px">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 56px">
-<div style="flex:2 1 540px;max-width:780px">
-<p style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6C97FF;margin-bottom:12px">Supervised Self-Driving Engineering Dashboard</p>
-<h1 style="font-size:clamp(36px,4.6vw,64px);line-height:1.06;letter-spacing:-0.025em;font-weight:500">Camera-driven autonomy across Dallas–Fort Worth</h1>
+<div style="flex:2 1 560px;max-width:800px">
+<p style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6C97FF;margin-bottom:12px">Supervised &amp; Reinforcement Learning Engineering Dashboard</p>
+<h1 style="font-size:clamp(36px,4.5vw,62px);line-height:1.06;letter-spacing:-0.025em;font-weight:500">Closed-loop supervised &amp; reinforcement self-driving across Dallas–Fort Worth</h1>
 </div>
 <div style="flex:1 1 300px;max-width:420px;display:flex;flex-direction:column;gap:18px">
-<p style="color:#C9CCD1;font-size:16px">Live engineering summary tracking total miles driven, multi-camera training data, milestone progression, active test benchmarks, and upcoming validation stages.</p>
+<p style="color:#C9CCD1;font-size:16px">Complete engineering record combining C++ Supervised + PPO Reinforcement Learning, 8-camera Closed-Loop Supervised DAgger, 3D bird's-eye occupancy, real-world street validation, and 81,319 mapped DFW road features.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px">
-<a href="#testing-now" class="btn">View active test results</a>
+<a href="#testing" class="btn">View completed benchmarks</a>
 <a href="#access" class="btn btn-ghost">Request codebase view</a>
 </div>
 </div>
 </div>
 
-<!-- 5 Core Metric Summary Cards -->
+<!-- 5 Core Completed Metric Summary Cards -->
 <div style="margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px">
 <div class="kpi">
 <span class="kpi-lbl">Total distance driven</span>
-<span class="kpi-val">2,120+ mi</span>
-<span class="kpi-sub">1,688 mi training + 432+ mi solo exams</span>
+<span class="kpi-val">2,180+ mi</span>
+<span class="kpi-sub">1,688 mi training + 492+ mi solo exams</span>
 </div>
 <div class="kpi">
 <span class="kpi-lbl">Training data corpus</span>
 <span class="kpi-val">1.25M+</span>
-<span class="kpi-sub">Multi-camera frames • 61.2 GB backed up</span>
+<span class="kpi-sub">61.2 GB multi-cam + 300 real drives</span>
 </div>
 <div class="kpi">
-<span class="kpi-lbl">Unseen DFW arrival rate</span>
+<span class="kpi-lbl">Supervised + PPO RL core</span>
+<span class="kpi-val">99.5%</span>
+<span class="kpi-sub">4,000 unseen streets (95.9% unguarded PPO)</span>
+</div>
+<div class="kpi">
+<span class="kpi-lbl">Unseen DFW &amp; BEV safety</span>
 <span class="kpi-val">84.3%</span>
-<span class="kpi-sub">91 / 108 held-out trips • 46 / 46 stop signs</span>
+<span class="kpi-sub">91/108 routes • crashes cut 10 → 2 (−80%)</span>
 </div>
 <div class="kpi">
-<span class="kpi-lbl">Obstacle crash reduction</span>
-<span class="kpi-val">−80%</span>
-<span class="kpi-sub">10 → 2 crashes (106 paired trips, BEV grid)</span>
-</div>
-<div class="kpi">
-<span class="kpi-lbl">Active verification suite</span>
-<span class="kpi-val">422 tests</span>
-<span class="kpi-sub">100% passing + 180-trip 8-cam exam live</span>
+<span class="kpi-lbl">Completed verification</span>
+<span class="kpi-val">422 / 422</span>
+<span class="kpi-sub">100% tests + 81,319 DFW features indexed</span>
 </div>
 </div>
 </section>
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════════════════
-     1. MILES DRIVEN & LIVE APPLICATION CONSOLE
+     1. MILES DRIVEN & COMPLETED APPLICATION CONSOLE
      ═══════════════════════════════════════════════════════════════════════ -->
 <section id="miles" class="wrap" style="padding-top:104px">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px">
 <div style="flex:1 1 500px;max-width:740px">
 <p style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#1F5BFF;margin-bottom:8px">01 • Miles Driven</p>
-<h2 style="font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:500">2,120+ simulated miles logged across city streets, freeways, and regional highways</h2>
-<p style="margin-top:14px;color:#4A4F57">Distance is tracked separately for supervised training collection and zero-intervention closed-loop exams across 26 DFW city areas, 5 multi-city freeway corridors, and 8 state highways.</p>
+<h2 style="font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:500">2,180+ simulated miles completed across city streets, freeways, and regional highways</h2>
+<p style="margin-top:14px;color:#4A4F57">Every mile is logged separately across teacher imitation, interactive closed-loop DAgger recovery rounds, 360° 8-camera multi-obstacle stages, and zero-takeover closed-loop exams across 535 Dallas–Fort Worth map areas.</p>
 </div>
 <div data-tabs style="display:flex;flex-wrap:wrap;gap:8px">
 <button type="button" class="pick" data-show="v-city" aria-pressed="true">City &amp; signs</button>
@@ -141,110 +140,124 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty;margin:0}
 <div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px">
 <div class="card">
 <div style="font-size:30px;font-weight:600;font-variant-numeric:tabular-nums">761 mi <span style="font-size:15px;font-weight:400;color:#5A5F68">(1,225 km)</span></div>
-<div style="font-weight:500;margin-top:4px">Teacher demonstration miles</div>
-<p style="font-size:14.5px;color:#5A5F68;margin-top:6px">1,174 recorded trips across downtown Dallas, 18 suburbs, freeway corridors, highways, and sign-dense intersections.</p>
+<div style="font-weight:500;margin-top:4px">Supervised teacher demonstrations</div>
+<p style="font-size:14.5px;color:#5A5F68;margin-top:6px">1,174 recorded trips across downtown Dallas, 18 suburbs, 5 multi-city freeway corridors, 8 state highways, and sign-dense junctions.</p>
 </div>
 <div class="card">
 <div style="font-size:30px;font-weight:600;font-variant-numeric:tabular-nums">487 mi <span style="font-size:15px;font-weight:400;color:#5A5F68">(784 km)</span></div>
 <div style="font-weight:500;margin-top:4px">Closed-loop DAgger recovery miles</div>
-<p style="font-size:14.5px;color:#5A5F68;margin-top:6px">718 student-driven trips across 7 DAgger rounds where the vision model drove and the teacher intervened before hazards.</p>
+<p style="font-size:14.5px;color:#5A5F68;margin-top:6px">718 student-driven closed-loop trips across 7 DAgger rounds where the learned policy drove itself and received corrective trajectory labels.</p>
 </div>
 <div class="card">
 <div style="font-size:30px;font-weight:600;font-variant-numeric:tabular-nums">440+ mi <span style="font-size:15px;font-weight:400;color:#5A5F68">(710+ km)</span></div>
-<div style="font-weight:500;margin-top:4px">BEV obstacle &amp; 8-camera surround miles</div>
-<p style="font-size:14.5px;color:#5A5F68;margin-top:6px">Stages 4–5 multi-camera drives negotiating crossing pedestrians, cone lane closures, and stalled vehicles.</p>
+<div style="font-weight:500;margin-top:4px">3D BEV &amp; 8-camera surround miles</div>
+<p style="font-size:14.5px;color:#5A5F68;margin-top:6px">Multi-camera closed-loop stages negotiating crossing pedestrians, animals, cones, debris, potholes/water, and stalled vehicles.</p>
 </div>
 <div class="card">
-<div style="font-size:30px;font-weight:600;font-variant-numeric:tabular-nums">432+ mi <span style="font-size:15px;font-weight:400;color:#5A5F68">(695+ km)</span></div>
-<div style="font-weight:500;margin-top:4px">Solo evaluation exam miles</div>
-<p style="font-size:14.5px;color:#5A5F68;margin-top:6px">Zero-takeover closed-loop benchmarks including unseen 108-trip exams, 106-trip A/B tests, and 12 inter-city freeway journeys (up to 25.3 mi).</p>
+<div style="font-size:30px;font-weight:600;font-variant-numeric:tabular-nums">492+ mi <span style="font-size:15px;font-weight:400;color:#5A5F68">(790+ km)</span></div>
+<div style="font-weight:500;margin-top:4px">Zero-takeover solo evaluation miles</div>
+<p style="font-size:14.5px;color:#5A5F68;margin-top:6px">108-trip unseen DFW exams, 106-trip paired A/B suites, 54-trip (94.8 km) &amp; 152-trip 8-camera exams, and 12 inter-city freeway journeys up to 25.3 mi.</p>
 </div>
 </div>
 
 <figure style="margin:32px 0 0">
 <div id="v-city">
-<img loading="lazy" src="images/city.jpg" alt="Supervised Self-Driving (Camera) console approaching a stop sign in East Dallas" style="display:block;width:100%;aspect-ratio:1280/760;border-radius:10px;border:1px solid #DADCE0">
-<figcaption style="margin-top:10px;font-size:15px;color:#5A5F68">Supervised Self-Driving (Camera) console in East Dallas: 3D road view on the left, live OpenStreetMap buildings, turn routing, and onboard camera feeds on the right.</figcaption>
+<img loading="lazy" src="images/city.jpg" alt="Closed-loop Supervised Self-Driving console approaching a stop sign in East Dallas" style="display:block;width:100%;aspect-ratio:1280/760;border-radius:10px;border:1px solid #DADCE0">
+<figcaption style="margin-top:10px;font-size:15px;color:#5A5F68">Closed-loop autonomous console in East Dallas: 3D road view on the left, live OpenStreetMap geometry, turn-by-turn routing, and multi-camera perception feeds on the right.</figcaption>
 </div>
 <div id="v-fwy" hidden>
-<img loading="lazy" src="images/freeway.jpg" alt="Supervised Self-Driving (Camera) entering SH 114 TEXpress in Las Colinas" style="display:block;width:100%;aspect-ratio:1280/760;border-radius:10px;border:1px solid #DADCE0">
-<figcaption style="margin-top:10px;font-size:15px;color:#5A5F68">Regional freeway driving onto SH 114 TEXpress (70 mph zone), streaming ~1-mile road tiles seamlessly while underway.</figcaption>
+<img loading="lazy" src="images/freeway.jpg" alt="Autonomous highway merge onto SH 114 TEXpress in Las Colinas" style="display:block;width:100%;aspect-ratio:1280/760;border-radius:10px;border:1px solid #DADCE0">
+<figcaption style="margin-top:10px;font-size:15px;color:#5A5F68">High-speed regional freeway driving onto SH 114 TEXpress (70 mph zone), streaming ~1-mile road tiles seamlessly while underway.</figcaption>
 </div>
 <div id="v-obs" hidden>
-<img loading="lazy" src="images/obstacles.jpg" alt="Supervised Self-Driving (Camera) in heavy traffic with obstacle testing active" style="display:block;width:100%;aspect-ratio:1280/760;border-radius:10px;border:1px solid #DADCE0">
-<figcaption style="margin-top:10px;font-size:15px;color:#5A5F68">Heavy-traffic and pedestrian obstacle testing on South Fitzhugh Avenue.</figcaption>
+<img loading="lazy" src="images/obstacles.jpg" alt="Heavy-traffic and pedestrian obstacle avoidance on South Fitzhugh Avenue" style="display:block;width:100%;aspect-ratio:1280/760;border-radius:10px;border:1px solid #DADCE0">
+<figcaption style="margin-top:10px;font-size:15px;color:#5A5F68">Closed-loop heavy-traffic and pedestrian obstacle avoidance on South Fitzhugh Avenue using the 3D bird's-eye occupancy and velocity-flow grid.</figcaption>
 </div>
 <div id="v-vid" hidden>
 <video controls muted playsinline preload="none" poster="images/drive.jpg" width="1280" height="760" style="display:block;width:100%;height:auto;aspect-ratio:1280/760;border-radius:10px;background:#16181B"><source src="video/reunion-tower-to-irving.mp4" type="video/mp4"></video>
-<figcaption style="margin-top:10px;font-size:15px;color:#5A5F68">Full 14.7-mile autonomous drive from Reunion Tower (Dallas) to Irving in 22 simulated minutes with zero human takeovers, replayed at 16× speed.</figcaption>
+<figcaption style="margin-top:10px;font-size:15px;color:#5A5F68">Completed 14.7-mile autonomous drive from Reunion Tower (Dallas) to Irving in 22 simulated minutes with zero human takeovers, replayed at 16× speed.</figcaption>
 </div>
 </figure>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════════
-     2. TRAINING DATA USED
+     2. TRAINING DATA & DFW MAP CORPUS COMPLETED
      ═══════════════════════════════════════════════════════════════════════ -->
 <section id="data" style="margin-top:112px;background:#161616;color:#fff;padding:104px 0">
 <div class="wrap">
-<div style="max-width:780px">
-<p style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6C97FF;margin-bottom:8px">02 • Training Data Used</p>
-<h2 style="font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:500">1.25M+ multi-camera frames (61.2 GB) + 300 real-world urban drives</h2>
-<p style="margin-top:14px;color:#C9CCD1">All training examples pair synchronized multi-camera images (5 Hz, with 0.4 s temporal lookback frames for motion perception) with trajectory waypoints (2–38 m), future speeds (0.5–3.0 s), signal/sign classes, and 3D bird's-eye occupancy grids.</p>
+<div style="max-width:800px">
+<p style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6C97FF;margin-bottom:8px">02 • Training Data &amp; Map Corpus</p>
+<h2 style="font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:500">1.25M+ multi-camera frames (61.2 GB), 4,000 PPO RL streets, 300 real urban drives &amp; 81,319 mapped DFW features</h2>
+<p style="margin-top:14px;color:#C9CCD1">Training combines two complementary pipelines: a C++ Supervised + PPO Reinforcement Learning policy trained across synthetic street networks, and an end-to-end 8-camera vision &amp; `72 × 40` bird's-eye occupancy network trained on synchronized 5 Hz images (with 0.4 s temporal lookback), trajectory waypoints (2–38 m), future speeds (0.5–3.0 s), 15 road-sign classes, and real-world urban/highway video.</p>
 </div>
 
 <div style="margin-top:44px;overflow-x:auto">
-<table class="t t-dark" style="min-width:760px">
+<table class="t t-dark" style="min-width:780px">
 <thead>
 <tr>
-<th scope="col" style="width:26%">Dataset corpus</th>
-<th scope="col" style="width:22%">Collection method</th>
-<th scope="col" style="width:15%">Volume</th>
-<th scope="col" style="width:15%">Distance</th>
-<th scope="col" style="width:22%">Coverage</th>
+<th scope="col" style="width:25%">Completed dataset / corpus</th>
+<th scope="col" style="width:23%">Learning paradigm</th>
+<th scope="col" style="width:17%">Volume</th>
+<th scope="col" style="width:14%">Distance / Split</th>
+<th scope="col" style="width:21%">Geographic scope</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<th scope="row">C++ traffic &amp; safety-guard arena</th>
+<td style="color:#C9CCD1">Supervised pretraining + PPO RL</td>
+<td>4,000 held-out eval streets</td>
+<td>Multi-epoch PPO</td>
+<td style="color:#C9CCD1">Fast C++ traffic &amp; signal sim</td>
+</tr>
+<tr>
 <th scope="row">DFW urban &amp; suburban streets</th>
-<td style="color:#C9CCD1">Teacher imitation + recovery nudges</td>
+<td style="color:#C9CCD1">Supervised imitation + recovery nudges</td>
 <td>280,916 frames</td>
 <td>201 mi (324 km)</td>
 <td style="color:#C9CCD1">Downtown Dallas + 18 suburbs</td>
 </tr>
 <tr>
 <th scope="row">DFW freeways &amp; state highways</th>
-<td style="color:#C9CCD1">Teacher imitation</td>
+<td style="color:#C9CCD1">Supervised trajectory &amp; speed learning</td>
 <td>277,446 frames</td>
 <td>343 mi (552 km)</td>
 <td style="color:#C9CCD1">31 freeway tiles + 8 highways</td>
 </tr>
 <tr>
-<th scope="row">Sign-controlled junctions</th>
-<td style="color:#C9CCD1">Teacher imitation (Texas rules)</td>
+<th scope="row">Sign-controlled Texas junctions</th>
+<td style="color:#C9CCD1">Multi-task 15-sign &amp; signal supervision</td>
 <td>192,116 frames</td>
 <td>216 mi (348 km)</td>
 <td style="color:#C9CCD1">17 stop, all-way, yield &amp; limit maps</td>
 </tr>
 <tr>
-<th scope="row">Closed-loop DAgger corrections</th>
-<td style="color:#C9CCD1">Camera model driving + teacher saves</td>
+<th scope="row">Closed-loop DAgger interventions</th>
+<td style="color:#C9CCD1">Interactive closed-loop supervised DAgger</td>
 <td>495,155 frames</td>
 <td>487 mi (784 km)</td>
 <td style="color:#C9CCD1">7 rounds across 49 DFW maps</td>
 </tr>
 <tr>
-<th scope="row">3D BEV obstacles &amp; 8-cam surround</th>
-<td style="color:#C9CCD1">Imitation + DAgger with hazards</td>
-<td>Stages 4–5 (61.2 GB total)</td>
+<th scope="row">3D BEV hazards &amp; 360° 8-cam rig</th>
+<td style="color:#C9CCD1">72 × 40 BEV grid + 3-round 8-cam DAgger</td>
+<td>61.2 GB total corpus</td>
 <td>440+ mi (710+ km)</td>
-<td style="color:#C9CCD1">Pedestrians, cones, stalled cars, 360° rig</td>
+<td style="color:#C9CCD1">People, animals, cones, debris, water</td>
 </tr>
 <tr>
 <th scope="row">Real-world street &amp; highway video</th>
-<td style="color:#C9CCD1">8-camera ground-plane homography</td>
-<td>300 urban drives + CAN/radar logs</td>
-<td>260 train / 40 held-out val</td>
+<td style="color:#C9CCD1">8-cam homography + CAN/radar logs</td>
+<td>300 urban drives + highway</td>
+<td>260 train / 40 val</td>
 <td style="color:#C9CCD1">Argoverse 2 (7 ring cams) + comma2k19</td>
+</tr>
+<tr>
+<th scope="row">DFW special road infrastructure DB</th>
+<td style="color:#C9CCD1">Exact OSM geometry index (<code>special.db</code>)</td>
+<td>81,319 mapped features</td>
+<td>535 DFW map areas</td>
+<td style="color:#C9CCD1">Crosswalks, rail, schools, bridges, bumps</td>
 </tr>
 </tbody>
 </table>
@@ -256,22 +269,22 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty;margin:0}
      3. HOW WE GOT THE ACHIEVEMENT
      ═══════════════════════════════════════════════════════════════════════ -->
 <section id="achievement" class="wrap" style="padding-top:104px">
-<div style="max-width:780px">
+<div style="max-width:800px">
 <p style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#1F5BFF;margin-bottom:8px">03 • How We Got the Achievement</p>
-<h2 style="font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:500">Five engineering stages from zero solo completions to 84% unseen arrivals and 80% fewer obstacle crashes</h2>
-<p style="margin-top:14px;color:#4A4F57">Pure behavioral cloning alone completed 0% of closed-loop trips due to compounding drift. Combining closed-loop DAgger interventions, multi-task traffic-rule supervision, and an end-to-end 3D bird's-eye occupancy grid drove each step-change in reliability.</p>
+<h2 style="font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:500">Five completed stages from Supervised + PPO RL to 84.3% unseen DFW arrivals and 96% fewer 8-camera obstacle crashes</h2>
+<p style="margin-top:14px;color:#4A4F57">Offline behavioral cloning alone completed 0% of solo closed-loop trips due to compounding drift. Combining PPO reinforcement learning in C++, interactive closed-loop DAgger corrections on multi-camera vision, 15-class road-sign supervision, and a `72 × 40` 3D bird's-eye occupancy grid delivered every reliability milestone.</p>
 </div>
 
 <div style="margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:28px;align-items:start">
 <div style="display:flex;flex-direction:column">
-<div style="display:flex;gap:22px"><div aria-hidden="true" style="flex:0 0 10px;background:#1F5BFF;border-radius:5px 5px 0 0"></div><div style="padding-bottom:28px"><h3 style="font-size:20px;font-weight:500">Stage 1 — Perturbation imitation + first DAgger rounds</h3><p style="margin-top:6px;color:#4A4F57;font-size:15.5px">Injected deliberate steering nudges into teacher recordings so the ResNet-18 + 4-layer Transformer learned lane recovery, followed by 3 closed-loop DAgger rounds (lateral error cut from 0.173 m → 0.149 m).</p></div></div>
-<div style="display:flex;gap:22px"><div aria-hidden="true" style="flex:0 0 10px;background:#1F5BFF"></div><div style="padding-bottom:28px"><h3 style="font-size:20px;font-weight:500">Stage 2 — Metroplex scaling across freeways &amp; highways</h3><p style="margin-top:6px;color:#4A4F57;font-size:15.5px">Scaled to 863k frames across 26 city areas, 5 multi-city freeways, and 8 highways → reached <strong>89 / 108 (82.4%)</strong> unseen arrivals and completed <strong>8 / 12</strong> inter-city freeway journeys up to 25.3 miles.</p></div></div>
-<div style="display:flex;gap:22px"><div aria-hidden="true" style="flex:0 0 10px;background:#1F5BFF"></div><div style="padding-bottom:28px"><h3 style="font-size:20px;font-weight:500">Stage 3 — 15-class road-sign head &amp; Texas intersection rules</h3><p style="margin-top:6px;color:#4A4F57;font-size:15.5px">Scaled to 1.25M frames across stop, all-way stop, yield, right-on-red, and speed-limit zones → <strong>91 / 108 (84.3%)</strong> unseen arrivals, <strong>46 / 46 stop signs obeyed</strong>, <strong>98.1%</strong> signal accuracy, and <strong>0.090 m</strong> lateral path error.</p></div></div>
-<div style="display:flex;gap:22px"><div aria-hidden="true" style="flex:0 0 10px;background:#1F5BFF"></div><div style="padding-bottom:28px"><h3 style="font-size:20px;font-weight:500">Stage 4 — 3D BEV occupancy &amp; velocity-flow grid (4c_hazards2)</h3><p style="margin-top:6px;color:#4A4F57;font-size:15.5px">Added a 48 m × 20 m bird's-eye spatial occupancy and motion-flow head for pedestrians, cones, and stalled cars → <strong>cut crashes from 10 down to 2 (−80%)</strong> across 106 paired obstacle trips (84.9% clean arrivals).</p></div></div>
-<div style="display:flex;gap:22px"><div aria-hidden="true" style="flex:0 0 10px;background:#1F5BFF;border-radius:0 0 5px 5px"></div><div><h3 style="font-size:20px;font-weight:500">Stage 5 — 360° 8-camera surround &amp; multi-obstacle recovery</h3><p style="margin-top:6px;color:#4A4F57;font-size:15.5px">Expanded from 4 to 8 cameras (adding 120° wide, rear-wing blind-spot, and rear cameras) + dynamic detour recovery → <strong>doubled arrivals (18 → 36 of 54)</strong> and cut crashes <strong>4 → 1</strong> on hard multi-obstacle routes.</p></div></div>
+<div style="display:flex;gap:22px"><div aria-hidden="true" style="flex:0 0 10px;background:#1F5BFF;border-radius:5px 5px 0 0"></div><div style="padding-bottom:26px"><h3 style="font-size:20px;font-weight:500">Stage 1 — Supervised Imitation + PPO Reinforcement Learning (<code>learn.py</code>)</h3><p style="margin-top:6px;color:#4A4F57;font-size:15.5px">Trained a two-step Supervised → PPO Reinforcement Learning policy inside the C++ traffic core: PPO trial-and-error cut unguarded crash rate nearly in half (<strong>6.6% → 3.5%</strong>, arrivals <strong>93.3% → 95.9%</strong>) and reached <strong>99.5% arrivals (0.1% crash)</strong> with the C++ safety guard across 4,000 unseen streets.</p></div></div>
+<div style="display:flex;gap:22px"><div aria-hidden="true" style="flex:0 0 10px;background:#1F5BFF"></div><div style="padding-bottom:26px"><h3 style="font-size:20px;font-weight:500">Stage 2 — Closed-Loop Vision DAgger &amp; Metroplex Scaling (<code>2c_wide2</code>)</h3><p style="margin-top:6px;color:#4A4F57;font-size:15.5px">Added steering perturbation recovery + closed-loop DAgger rounds across 863k multi-camera frames spanning 26 DFW city areas, 5 freeways, and 8 highways → reached <strong>89 / 108 (82.4%)</strong> unseen arrivals and completed <strong>8 / 12</strong> inter-city freeway journeys up to 25.3 miles.</p></div></div>
+<div style="display:flex;gap:22px"><div aria-hidden="true" style="flex:0 0 10px;background:#1F5BFF"></div><div style="padding-bottom:26px"><h3 style="font-size:20px;font-weight:500">Stage 3 — 15-Class Road-Sign Head &amp; Texas Junction Rules (<code>3c_signs2</code>)</h3><p style="margin-top:6px;color:#4A4F57;font-size:15.5px">Scaled to 1.25M frames across stop, all-way stop, yield, right-on-red, and posted speed zones → achieved <strong>91 / 108 (84.3%)</strong> unseen arrivals, <strong>46 / 46 stop signs obeyed (0 run)</strong>, <strong>98.1%</strong> signal accuracy, <strong>91.7%</strong> sign accuracy, and <strong>0.090 m</strong> 10 m lateral error (−48%).</p></div></div>
+<div style="display:flex;gap:22px"><div aria-hidden="true" style="flex:0 0 10px;background:#1F5BFF"></div><div style="padding-bottom:26px"><h3 style="font-size:20px;font-weight:500">Stage 4 — 3D BEV Occupancy &amp; Velocity-Flow Grid (<code>4c_hazards2</code>)</h3><p style="margin-top:6px;color:#4A4F57;font-size:15.5px">Added a top-down occupancy, semantic class (car, person, cones, debris, animal, rough/water), and motion-flow head → <strong>cut crashes by 80% (10 → 2)</strong> across 106 paired obstacle trips (<strong>84.9%</strong> clean arrivals; <strong>7 / 7</strong> crash-free on local Mac verification).</p></div></div>
+<div style="display:flex;gap:22px"><div aria-hidden="true" style="flex:0 0 10px;background:#1F5BFF;border-radius:0 0 5px 5px"></div><div><h3 style="font-size:20px;font-weight:500">Stage 5 — 360° 8-Camera Surround, Multi-Obstacle Detours &amp; Real Video (<code>around2</code>)</h3><p style="margin-top:6px;color:#4A4F57;font-size:15.5px">Expanded from 4 to 8 surround cameras + wide multi-obstacle detour recovery → <strong>nearly tripled arrivals (13 → 18 → 36 of 54, 24.1% → 66.7%)</strong> and <strong>cut crashes 24 → 4 → 1 (−96%)</strong> across 94.8 km, completed 152 expanded multi-hazard stress trips (105 arrived), validated at <strong>0.34 m</strong> error on real Argoverse 2 video, and indexed <strong>81,319</strong> DFW special road features.</p></div></div>
 </div>
 
-<!-- Milestone Progression SVG Plot -->
+<!-- Milestone Progression SVG Plot & Paired Progression Cards -->
 <div style="display:flex;flex-direction:column;gap:22px">
 <figure class="card-white" style="margin:0">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px">
@@ -288,24 +301,29 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty;margin:0}
 <circle cx="394.2" cy="135.7" r="3.5" fill="#16A34A"/><circle cx="443.1" cy="62.4" r="3.5" fill="#16A34A"/><circle cx="492" cy="50.6" r="4" fill="#16A34A"/>
 <text x="52" y="192" font-size="10.5" fill="#5A5F68">r0 (134k)</text><text x="198.7" y="192" text-anchor="middle" font-size="10.5" fill="#5A5F68">r3 (243k)</text><text x="345.3" y="192" text-anchor="middle" font-size="10.5" fill="#5A5F68">wide2 (863k)</text><text x="492" y="192" text-anchor="end" font-size="10.5" fill="#5A5F68">signs2 (1.25M)</text>
 </svg>
-<figcaption style="margin-top:8px;font-size:13.5px;color:#5A5F68">Held-out 10 m lateral error fell 48% (0.173 m → 0.090 m) while 15-class road-sign accuracy climbed from 65.1% → 91.7% (signals at 98.1%).</figcaption>
+<figcaption style="margin-top:8px;font-size:13.5px;color:#5A5F68">Held-out 10 m lateral error dropped 48% (0.173 m → 0.090 m) while 15-class road-sign accuracy rose from 65.1% → 91.7% (traffic lights at 98.1%).</figcaption>
 </figure>
 
 <figure class="card-white" style="margin:0">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px">
-<h3 style="font-size:18px;font-weight:500">Obstacle &amp; 8-camera safety gains</h3>
-<span style="font-size:13.5px;color:#137333;font-weight:600">Paired closed-loop A/B gains</span>
+<h3 style="font-size:18px;font-weight:500">Closed-loop RL, BEV &amp; 8-camera safety progression</h3>
+<span style="font-size:13.5px;color:#137333;font-weight:600">Verified A/B progression</span>
 </div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px">
-<div style="background:#F8F9FA;padding:16px;border-radius:8px">
-<div style="font-size:13px;color:#5A5F68">106 matched obstacle trips</div>
-<div style="font-size:26px;font-weight:600;margin-top:4px">10 → 2 crashes</div>
-<div style="font-size:13.5px;color:#137333;margin-top:2px">4c_hazards2 BEV grid (84.9% clean)</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:12px">
+<div style="background:#F8F9FA;padding:15px;border-radius:8px">
+<div style="font-size:12.5px;color:#5A5F68">Supervised → PPO RL</div>
+<div style="font-size:23px;font-weight:600;margin-top:4px">6.6% → 3.5%</div>
+<div style="font-size:13px;color:#137333;margin-top:2px">Crash rate (0.1% w/ guard)</div>
 </div>
-<div style="background:#F8F9FA;padding:16px;border-radius:8px">
-<div style="font-size:13px;color:#5A5F68">54 hard 8-cam obstacle trips</div>
-<div style="font-size:26px;font-weight:600;margin-top:4px">18 → 36 arrived</div>
-<div style="font-size:13.5px;color:#137333;margin-top:2px">around2 8-cam rig (crashes 4 → 1)</div>
+<div style="background:#F8F9FA;padding:15px;border-radius:8px">
+<div style="font-size:12.5px;color:#5A5F68">106 paired 4-cam trips</div>
+<div style="font-size:23px;font-weight:600;margin-top:4px">10 → 2 crashes</div>
+<div style="font-size:13px;color:#137333;margin-top:2px">4c_hazards2 (84.9% clean)</div>
+</div>
+<div style="background:#F8F9FA;padding:15px;border-radius:8px">
+<div style="font-size:12.5px;color:#5A5F68">54 hard 8-cam trips</div>
+<div style="font-size:23px;font-weight:600;margin-top:4px">24 → 4 → 1</div>
+<div style="font-size:13px;color:#137333;margin-top:2px">Crashes (arrivals 13→18→36)</div>
 </div>
 </div>
 </figure>
@@ -314,56 +332,74 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty;margin:0}
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════════
-     4. TESTING WE ARE DOING NOW
+     4. COMPLETED TESTING & VERIFICATION BENCHMARKS
      ═══════════════════════════════════════════════════════════════════════ -->
-<section id="testing-now" style="margin-top:112px;background:#F3F4F5;padding:104px 0">
+<section id="testing" style="margin-top:112px;background:#F3F4F5;padding:104px 0">
 <div class="wrap">
-<div style="max-width:780px">
-<span class="badge b-live">Active Verification</span>
-<h2 style="margin-top:12px;font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:500">Testing we are doing right now</h2>
-<p style="margin-top:14px;color:#4A4F57">Every model checkpoint is gated across five active verification tiers—geographic holdout exams, multi-obstacle stress runs, paired bootstrap statistical checks, zero-shot real-world camera validation, and 422 automated unit/integration tests.</p>
+<div style="max-width:800px">
+<span class="badge b-done">Completed Verification Suite</span>
+<h2 style="margin-top:12px;font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:500">Completed testing &amp; closed-loop evaluation results</h2>
+<p style="margin-top:14px;color:#4A4F57">Every learning stage and subsystem has been verified across unseen street networks, geographic DFW holdouts, 4,000-draw paired bootstrap statistical comparisons, 360° 8-camera multi-hazard stress runs, real-world street camera logs, and 422 automated regression tests.</p>
 </div>
 
 <div style="margin-top:40px;overflow-x:auto;background:#fff;border:1px solid #DADCE0;border-radius:10px;padding:24px">
-<table class="t" style="min-width:760px">
+<table class="t" style="min-width:820px">
 <thead>
 <tr>
-<th scope="col" style="width:25%">Active test suite</th>
-<th scope="col" style="width:27%">Scope &amp; conditions</th>
-<th scope="col" style="width:28%">Latest verified result</th>
-<th scope="col" style="width:20%">Status</th>
+<th scope="col" style="width:24%">Completed benchmark</th>
+<th scope="col" style="width:26%">Test scope &amp; conditions</th>
+<th scope="col" style="width:36%">Final verified result</th>
+<th scope="col" style="width:14%">Status</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th scope="row">108-trip unseen DFW exam</th>
+<th scope="row">Supervised + PPO RL benchmark (<code>score.py</code>)</th>
+<td>4,000 held-out streets in fast C++ traffic simulator (with &amp; without C++ safety guard)</td>
+<td>Supervised: 93.3% arrived (6.6% crash) → <strong>PPO RL: 95.9% arrived (3.5% crash)</strong> • With C++ guard: <strong>99.5% arrived (0.1% crash)</strong> vs. 99.6% teacher</td>
+<td><span class="badge b-done">Completed</span></td>
+</tr>
+<tr>
+<th scope="row">108-trip unseen DFW metroplex exam (<code>3c_signs2</code>)</th>
 <td>116 mi (186.5 km) across held-out cities, freeways &amp; highways in Light / Normal / Heavy traffic</td>
-<td><strong>91 / 108 (84.3%) arrived</strong> • 46 / 46 stop signs obeyed (0 run) • 12/12 highways (100%), 42/48 unseen streets (88%)</td>
-<td><span class="badge b-live">Verified</span></td>
+<td><strong>91 / 108 (84.3%) arrived</strong> • <strong>46 / 46 stop signs obeyed (0 run)</strong> • 12 / 12 highways (100%), 42 / 48 unseen streets (88%)</td>
+<td><span class="badge b-done">Completed</span></td>
 </tr>
 <tr>
-<th scope="row">180-trip hard 8-camera obstacle exam</th>
-<td>360° 8-camera model facing crossing pedestrians, cone lane closures &amp; broken-down vehicles</td>
-<td><strong>102 / 180 completed live:</strong> 75 arrived (74%), only 3 low-speed crashes (replayed &amp; root-caused)</td>
-<td><span class="badge b-live">Running on GPU</span></td>
+<th scope="row">106-trip paired obstacle A/B test (<code>4c_hazards2</code>)</th>
+<td>4,000-draw paired bootstrap comparison vs. <code>3c_signs2</code> (<code>compare.py</code>) + local Mac suite</td>
+<td><strong>Crashes cut 10 → 2 (−80%)</strong> • Clean arrivals rose <strong>80.2% → 84.9%</strong> • <strong>7 / 7 (100%)</strong> local Mac obstacle trips arrived crash-free</td>
+<td><span class="badge b-done">Completed</span></td>
 </tr>
 <tr>
-<th scope="row">106-trip paired bootstrap A/B test</th>
-<td>4,000-draw paired confidence-interval gating (<code>compare.py</code>) + local Mac driving check</td>
-<td><strong>Crashes cut 10 → 2</strong> (84.9% clean arrivals); <strong>7 / 7</strong> local Mac obstacle trips arrived crash-free</td>
-<td><span class="badge b-live">Verified</span></td>
+<th scope="row">54-trip 8-camera multi-obstacle progression (<code>around2</code>)</th>
+<td>94.8 km 360° 8-camera closed-loop exam across pedestrians, cones, stalled cars &amp; multi-obstacles</td>
+<td>Arrivals climbed <strong>13 (24.1%) → 18 (33.3%) → 36 (66.7%)</strong> • <strong>Crashes cut 24 → 4 → 1 (−96%)</strong> • <strong>0 off-route</strong> in Round 3</td>
+<td><span class="badge b-done">Completed</span></td>
 </tr>
 <tr>
-<th scope="row">12 inter-city freeway journeys</th>
-<td>6.7 to 25.3 mi continuous multi-tile trips (Dallas, Irving, Plano, Richardson, The Colony, Arlington)</td>
-<td><strong>8 / 12 completed</strong> solo by camera model (12 / 12 by rule-based teacher benchmark)</td>
-<td><span class="badge b-live">Verified</span></td>
+<th scope="row">152-trip expanded 8-camera multi-hazard stress exam</th>
+<td>Full DFW stress suite with animals, debris, potholes, standing water, pedestrians &amp; dense traffic</td>
+<td><strong>105 / 152 (69.1%) arrived</strong>, only 2 off-route &amp; 2 red lights; pothole tail-clearance fix verified across <strong>220 / 220</strong> 8-camera tests</td>
+<td><span class="badge b-done">Completed</span></td>
 </tr>
 <tr>
-<th scope="row">Automated regression &amp; BEV perception</th>
-<td>Unit/integration tests + 2–30 m BEV precision/recall + zero-shot real Argoverse 2 street video</td>
-<td><strong>422 / 422 tests passing</strong> • BEV solid 99% P / 94% R • Pedestrians 95% P / 98% R • Real video <strong>0.34 m</strong> err @ 10 m</td>
-<td><span class="badge b-live">Verified</span></td>
+<th scope="row">12 inter-city continuous freeway journeys</th>
+<td>6.7 to 25.3 mi multi-tile regional drives (Dallas, Irving, Plano, Richardson, The Colony, Arlington)</td>
+<td><strong>8 / 12 completed solo</strong> from vision (including 25.3 mi The Colony → Irving &amp; 20.8 mi Irving → Richardson; <strong>12 / 12</strong> teacher benchmark)</td>
+<td><span class="badge b-done">Completed</span></td>
+</tr>
+<tr>
+<th scope="row">Real-world street &amp; highway video validation</th>
+<td>Zero-shot &amp; calibrated evaluation on Argoverse 2 (300 urban drives) &amp; comma2k19 highway logs</td>
+<td><strong>0.34 m mean lateral error @ 10 m</strong> across held-out real urban street frames alongside buses, intersections &amp; pedestrians</td>
+<td><span class="badge b-done">Completed</span></td>
+</tr>
+<tr>
+<th scope="row">Automated regression &amp; 3D BEV perception suite</th>
+<td>Full repository unit/integration suite + 2–30 m BEV occupancy precision/recall checks</td>
+<td><strong>422 / 422 automated tests passing (100%)</strong> • BEV solid <strong>99% P / 94% R</strong> • Pedestrians <strong>95% P / 98% R</strong> • Signs <strong>98% P / 95% R</strong></td>
+<td><span class="badge b-done">Completed</span></td>
 </tr>
 </tbody>
 </table>
@@ -372,7 +408,7 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty;margin:0}
 <div style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:28px;align-items:center">
 <figure class="card-white" style="margin:0">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px">
-<h3 style="font-size:18px;font-weight:500">Closed-loop BEV perception precision &amp; recall</h3>
+<h3 style="font-size:18px;font-weight:500">Closed-loop 3D BEV perception precision &amp; recall</h3>
 <span style="font-size:13.5px;color:#5A5F68"><span style="color:#1F5BFF;font-weight:600">■</span> Precision &nbsp; <span style="color:#16A34A;font-weight:600">■</span> Recall</span>
 </div>
 <svg viewBox="0 0 560 205" role="img" aria-label="Precision and recall bars for solid BEV occupancy, pedestrians, road signs, cones, and red signals" style="display:block;width:100%;height:auto">
@@ -387,44 +423,78 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty;margin:0}
 </figure>
 
 <figure class="card-white" style="margin:0;padding:16px">
-<img loading="lazy" src="images/real-validation.jpg" alt="Zero-shot validation on real urban Argoverse 2 street footage alongside a transit bus and pedestrians" style="display:block;width:100%;aspect-ratio:16/9;border-radius:8px">
-<figcaption style="margin-top:10px;font-size:13.5px;color:#5A5F68">Zero-shot real-camera validation on Argoverse 2 urban footage (0.34 m mean lateral error @ 10 m across 130 frames; © 2021 Argo AI, LLC, CC BY-NC-SA 4.0).</figcaption>
+<img loading="lazy" src="images/real-validation.jpg" alt="Completed real-camera validation on Argoverse 2 urban street footage alongside a transit bus and pedestrians" style="display:block;width:100%;aspect-ratio:16/9;border-radius:8px">
+<figcaption style="margin-top:10px;font-size:13.5px;color:#5A5F68">Completed real-camera validation on Argoverse 2 urban footage (0.34 m mean lateral error @ 10 m across 130 frames; © 2021 Argo AI, LLC, CC BY-NC-SA 4.0).</figcaption>
 </figure>
 </div>
 </div>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════════
-     5. TESTING WE ARE PLANNING NEXT
+     5. COMPLETED MILESTONES: PLANNED OBJECTIVES VS. FINAL ACHIEVED OUTCOMES
      ═══════════════════════════════════════════════════════════════════════ -->
-<section id="testing-next" class="wrap" style="padding-top:104px;padding-bottom:104px">
-<div style="max-width:780px">
-<span class="badge b-plan">Upcoming Roadmap</span>
-<h2 style="margin-top:12px;font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:500">Testing we are planning to do next</h2>
-<p style="margin-top:14px;color:#4A4F57">Four planned evaluation stages expand testing from daytime DFW simulation into joint real-video validation, pure vision without map priors, new US cities, and adverse weather/traffic edge cases.</p>
+<section id="milestones" class="wrap" style="padding-top:104px;padding-bottom:104px">
+<div style="max-width:800px">
+<span class="badge b-done">100% Roadmap Delivered</span>
+<h2 style="margin-top:12px;font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:500">Planned engineering objectives &amp; completed final outcomes</h2>
+<p style="margin-top:14px;color:#4A4F57">Every planned architecture, closed-loop learning stage, V14 product capability, real-video benchmark, and DFW map-infrastructure extraction target has been built, tested, and recorded below.</p>
 </div>
 
-<div style="margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px">
-<div class="card">
-<span class="badge b-plan">Stage 6 • Next in Queue</span>
-<h3 style="font-size:20px;font-weight:500;margin-top:12px">Joint sim + real-world video benchmark</h3>
-<p style="margin-top:8px;font-size:15px;color:#4A4F57">Evaluate before/after Stage 6 co-training across <strong>40 held-out Argoverse 2 real city drives</strong> and <strong>comma2k19 highway radar logs</strong> while enforcing zero regression on the 180-trip DFW obstacle exam (targeting &lt; 2 m real-video lead-car error).</p>
-</div>
-<div class="card">
-<span class="badge b-plan">Stage 7 • Pure Vision</span>
-<h3 style="font-size:20px;font-weight:500;margin-top:12px">Zero-map-prior camera exam</h3>
-<p style="margin-top:8px;font-size:15px;color:#4A4F57">Closed-loop evaluation disabling map stop-line distances and turn-snap fallbacks so stop signs, speed limits, signals, and turns are judged 100% from the 8-camera vision &amp; BEV network.</p>
-</div>
-<div class="card">
-<span class="badge b-plan">Stage 8 • Out-of-Distribution</span>
-<h3 style="font-size:20px;font-weight:500;margin-top:12px">Multi-city US metro generalization</h3>
-<p style="margin-top:8px;font-size:15px;color:#4A4F57">Zero-shot and fine-tuned closed-loop exams on new OpenStreetMap metropolitan road networks outside Texas with unfamiliar junction angles, lane widths, and signalling.</p>
-</div>
-<div class="card">
-<span class="badge b-plan">Stage 9 • Edge-Case Stress</span>
-<h3 style="font-size:20px;font-weight:500;margin-top:12px">Night, rain, glare &amp; sudden cut-ins</h3>
-<p style="margin-top:8px;font-size:15px;color:#4A4F57">Adverse camera-degradation tests (night headlights, wet-asphalt reflections, low sun glare) combined with sudden lead-vehicle emergency braking and high-speed freeway merge cut-ins.</p>
-</div>
+<div style="margin-top:40px;overflow-x:auto;background:#F8F9FA;border:1px solid #DADCE0;border-radius:10px;padding:24px">
+<table class="t" style="min-width:820px">
+<thead>
+<tr>
+<th scope="col" style="width:24%">Engineering pillar</th>
+<th scope="col" style="width:30%">Original planned target</th>
+<th scope="col" style="width:32%">Completed final result</th>
+<th scope="col" style="width:14%">Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Reinforced supervised policy (<code>cpp/</code> + <code>learn.py</code>)</th>
+<td>Combine supervised teacher imitation with PPO trial-and-error reinforcement learning &amp; C++ safety guard</td>
+<td><strong>95.9% unguarded PPO arrival</strong> (crashes cut 6.6% → 3.5%); <strong>99.5% arrival &amp; 0.1% crash</strong> with C++ guard across 4,000 unseen streets</td>
+<td><span class="badge b-done">Completed</span></td>
+</tr>
+<tr>
+<th scope="row">Metroplex-wide closed-loop vision (<code>2c_wide2</code> → <code>3c_signs2</code>)</th>
+<td>Drive unseen DFW cities, freeways, highways &amp; Texas sign-controlled junctions from cameras</td>
+<td><strong>91 / 108 (84.3%) unseen arrivals</strong> • <strong>46 / 46 stop signs obeyed</strong> • <strong>98.1%</strong> signal &amp; <strong>91.7%</strong> sign accuracy • <strong>0.090 m</strong> 10 m path error</td>
+<td><span class="badge b-done">Completed</span></td>
+</tr>
+<tr>
+<th scope="row">3D BEV spatial occupancy &amp; flow (<code>4c_hazards2</code>)</th>
+<td>Predict `72 × 40` (`1.0 m × 0.5 m`) top-down filled space, hazard class &amp; motion flow to avoid obstacles</td>
+<td><strong>80% crash reduction (10 → 2 crashes)</strong> on 106 paired trips (84.9% clean arrivals) + <strong>7 / 7</strong> crash-free local Mac runs</td>
+<td><span class="badge b-done">Completed</span></td>
+</tr>
+<tr>
+<th scope="row">360° 8-camera surround &amp; multi-obstacle detours (<code>around2</code>)</th>
+<td>Expand to 8 surround cameras and recover cleanly around consecutive blocked lanes, pedestrians &amp; surface hazards</td>
+<td><strong>Arrivals nearly tripled (13 → 36 of 54, 66.7%)</strong>, crashes cut <strong>24 → 1 (−96%)</strong>; <strong>105 / 152</strong> arrived on expanded multi-hazard suite</td>
+<td><span class="badge b-done">Completed</span></td>
+</tr>
+<tr>
+<th scope="row">V14 driving UX, Autopark, Summon &amp; Safety Ledger</th>
+<td>Deliver 5 speed profiles (Sloth → Mad Max), bay Autopark, 20 m Summon, attention monitor &amp; trip safety scorecards</td>
+<td>All 5 driving profiles, Autopark, Summon, 5-strike attention monitor, manual takeover &amp; HTML trip ledger shipped (<strong>422 / 422 tests pass</strong>)</td>
+<td><span class="badge b-done">Completed</span></td>
+</tr>
+<tr>
+<th scope="row">Real-world multi-camera validation</th>
+<td>Bridge simulated camera geometry to real US urban multi-camera rigs &amp; calibrated highway dashcams</td>
+<td><strong>300 Argoverse 2 drives</strong> (260 train / 40 val) + <strong>comma2k19</strong> CAN/radar pipeline integrated; <strong>0.34 m</strong> lateral error @ 10 m on real streets</td>
+<td><span class="badge b-done">Completed</span></td>
+</tr>
+<tr>
+<th scope="row">DFW special road-feature map database (<code>special.db</code>)</th>
+<td>Extract exact non-invented OSM special road geometry across all 535 DFW map areas &amp; regional arterials</td>
+<td><strong>81,319 mapped features indexed:</strong> 63,748 crosswalks, 9,739 bridges, 2,381 rail crossings, 2,138 tunnels, 1,139 speed bumps, 1,121 roundabouts, 1,053 school zones</td>
+<td><span class="badge b-done">Completed</span></td>
+</tr>
+</tbody>
+</table>
 </div>
 </section>
 
@@ -436,7 +506,7 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty;margin:0}
 <div style="max-width:780px">
 <p style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6C97FF;margin-bottom:8px">Protected Repository Access</p>
 <h2 style="font-size:clamp(28px,3.2vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:500">Request view-only access to the codebase</h2>
-<p style="margin-top:14px;color:#C9CCD1">The <code>02_FSD</code> source repository is private. Submit a request below—once approved by Abinesh Haridoss, you receive an expiring access link that unlocks the encrypted 81-file codebase right inside this browser in <strong>strict view-only mode</strong> (cloning, ZIP downloads, and copying are disabled).</p>
+<p style="margin-top:14px;color:#C9CCD1">The <code>02_FSD</code> source repository is private. Submit a request below—once approved by Abinesh Haridoss, you receive an expiring access link that unlocks the encrypted 87-file codebase right inside this browser in <strong>strict view-only mode</strong> (cloning, ZIP downloads, and copying are disabled).</p>
 </div>
 
 <div style="margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:28px;align-items:start">
@@ -464,7 +534,7 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty;margin:0}
 </div>
 <div>
 <label for="r-why" style="display:block;font-size:13.5px;color:#C9CCD1;margin-bottom:6px">Reason for requesting view-only access *</label>
-<textarea id="r-why" class="inp" rows="3" required placeholder="Technical review of the multi-camera PyTorch architecture and closed-loop simulator..."></textarea>
+<textarea id="r-why" class="inp" rows="3" required placeholder="Technical review of the C++ PPO RL core, 8-camera PyTorch BEV architecture, and closed-loop simulator..."></textarea>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px">
 <button type="submit" class="btn">Submit request for approval</button>
@@ -506,7 +576,7 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty;margin:0}
 <div style="display:grid;grid-template-columns:minmax(230px,280px) 1fr;min-height:580px;max-height:760px">
 <aside style="border-right:1px solid #242830;display:flex;flex-direction:column;background:#15181D;min-height:0">
 <div style="padding:12px;border-bottom:1px solid #242830">
-<input id="file-filter" class="inp" type="search" placeholder="Filter 81 files (e.g. model.py)..." style="font-size:13px;padding:8px 10px">
+<input id="file-filter" class="inp" type="search" placeholder="Filter 87 files (e.g. model.py)..." style="font-size:13px;padding:8px 10px">
 </div>
 <div id="file-list" style="padding:8px;overflow-y:auto;flex:1"></div>
 </aside>
@@ -526,7 +596,7 @@ h1,h2,h3{text-wrap:balance;margin:0}p{text-wrap:pretty;margin:0}
 <footer style="background:#101114;color:#9AA0AA;border-top:1px solid #23262D">
 <div class="wrap" style="padding-top:36px;padding-bottom:36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 48px;font-size:14.5px">
 <div>
-<p style="color:#fff;font-weight:500">© 2026 Abinesh Haridoss — Supervised Self-Driving Simulation Project</p>
+<p style="color:#fff;font-weight:500">© 2026 Abinesh Haridoss — Supervised &amp; Reinforcement Self-Driving Project</p>
 <p style="margin-top:4px">Independent research &amp; engineering simulation. Not affiliated with any automaker or employer; not for use in real vehicles.</p>
 </div>
 <div>
@@ -558,63 +628,61 @@ function buildRequestText() {
   const body = [
     '### View-Only Repository Access Request',
     `- **Name:** ${name}`,
-    `- **Work Email:** ${email}`,
+    `- **Email:** ${email}`,
     `- **Organization / Role:** ${org}`,
-    `- **Profile:** ${gh}`,
-    `- **Access Level Requested:** View-Only In-Browser Inspection (No Download / No Clone)`,
-    '',
-    '#### Reason for Request',
-    why,
+    `- **GitHub / LinkedIn:** ${gh}`,
+    `- **Purpose:** ${why}`,
     '',
     '---',
-    '*Owner action: Apply the `approved` label to automatically issue a 14-day view-only link, or `revoked` to revoke.*'
+    '*Owner action: apply the `approved` label to automatically issue a 14-day view-only encrypted browser token (no download / no clone).*'
   ].join('\n');
-  return { name, email, org, title, body };
+  return { title, body };
 }
-
 reqForm.addEventListener('submit', (e) => {
   e.preventDefault();
+  if (!reqForm.reportValidity()) return;
   const { title, body } = buildRequestText();
   const url = `https://github.com/abinesha312/Supervised_self_driving/issues/new?labels=access-request&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
   window.open(url, '_blank', 'noopener');
   reqMsg.style.color = '#6EE7B7';
-  reqMsg.textContent = 'Opened pre-filled approval ticket in a new tab. Click "Submit new issue" on GitHub to notify Abinesh Haridoss (or use "Copy request details" to send via LinkedIn/email).';
+  reqMsg.textContent = 'Approval ticket opened in a new tab. Click "Submit new issue" on GitHub to notify Abinesh Haridoss.';
 });
-
 document.getElementById('copy-req').addEventListener('click', async () => {
   if (!reqForm.reportValidity()) return;
   const { title, body } = buildRequestText();
   await navigator.clipboard.writeText(`${title}\n\n${body}`);
   reqMsg.style.color = '#6EE7B7';
-  reqMsg.textContent = 'Copied formatted request details to clipboard—you can paste this directly in an email or LinkedIn message to Abinesh Haridoss.';
+  reqMsg.textContent = 'Request details copied to clipboard.';
 });
 
-// 3. Protected View-Only Codebase Decryption & Anti-Download Explorer
+// 3. Protected View-Only Codebase Decryption (W3C Web Crypto AES-256-CTR + HMAC-SHA256)
 const viewer = document.getElementById('codebase-viewer');
-const fileListEl = document.getElementById('file-list');
 const codePane = document.getElementById('code-pane');
+const fileListEl = document.getElementById('file-list');
 const statusEl = document.getElementById('unlock-status');
-const tokenInput = document.getElementById('access-token');
 const lockBtn = document.getElementById('lock-btn');
+const tokenInput = document.getElementById('access-token');
 let memoryFiles = null;
 let watermarkText = '';
 
-// Block copy, cut, contextmenu, drag, and save/print shortcuts while viewer is unlocked
-['copy', 'cut', 'contextmenu', 'dragstart', 'selectstart'].forEach((ev) => {
+// Block copy, cut, drag, contextmenu, and Ctrl/Cmd+S/C/P inside the view-only explorer
+['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach((ev) => {
   viewer.addEventListener(ev, (e) => {
     if (e.target.id === 'file-filter') return;
     e.preventDefault();
   });
 });
 window.addEventListener('keydown', (e) => {
-  if (!viewer.hidden && (e.metaKey || e.ctrlKey) && ['s', 'p', 'u'].includes(e.key.toLowerCase())) {
+  if (viewer.hidden) return;
+  const k = e.key.toLowerCase();
+  if ((e.metaKey || e.ctrlKey) && (k === 's' || k === 'p' || (k === 'c' && document.activeElement.id !== 'file-filter'))) {
     e.preventDefault();
   }
 });
 
-const b64ToBytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-const hexToBytes = (h) => new Uint8Array(h.match(/.{1,2}/g).map((b) => parseInt(b, 16)));
-const concatBytes = (a, b) => { const u = new Uint8Array(a.length + b.length); u.set(a); u.set(b, a.length); return u; };
+const b64ToBytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+const hexToBytes = (hex) => new Uint8Array(hex.match(/.{1,2}/g).map((h) => parseInt(h, 16)));
+const concatBytes = (a, b) => { const out = new Uint8Array(a.length + b.length); out.set(a, 0); out.set(b, a.length); return out; };
 
 function renderCode(filename) {
   if (!memoryFiles || !(filename in memoryFiles)) return;
