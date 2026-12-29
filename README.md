@@ -1,6 +1,6 @@
-# Self-driving simulator for Dallas–Fort Worth
+# Supervised Self-Driving in Dallas–Fort Worth
 
-The website for a personal simulation project by Abinesh Haridoss: https://abinesha312.github.io/Supervise_self_driving/
+Website for the supervised camera self-driving simulation project by Abinesh Haridoss: https://abinesha312.github.io/Supervised_self_driving/
 
 © 2026 Abinesh Haridoss. All rights reserved, except:
 
