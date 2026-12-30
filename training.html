@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the self-driving network was trained — Abinesh Haridoss</title>
+<meta name="description" content="The full training story: the data, the network, the teacher that corrected it, each stage and what it achieved, and the separate reinforcement learning driver.">
+<meta name="author" content="Abinesh Haridoss">
+<link rel="canonical" href="https://abinesha312.github.io/Supervised_self_driving/training.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How the self-driving network was trained — Abinesh Haridoss">
+<meta property="og:description" content="The full training story: the data, the network, the teacher that corrected it, each stage and what it achieved, and the separate reinforcement learning driver.">
+<meta property="og:url" content="https://abinesha312.github.io/Supervised_self_driving/training.html">
+<meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/city.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="dark">
+<header class="wrap top">
+<a href="./" class="name">Abinesh Haridoss</a>
+<nav aria-label="Pages">
+<a href="./">Home</a>
+<a href="training.html" aria-current=page>Training</a>
+<a href="results.html">Results</a>
+<a href="access.html">Code access</a>
+</nav>
+</header>
+<section class="wrap hero">
+<h1>How it was trained</h1>
+<p class="lead">The project has two separate learned drivers. The main one drives from camera pictures and learned by copying a teacher and being corrected. A smaller one learned by trial and error, but it gets exact positions from the simulator instead of pictures.</p>
+<div class="row"><a href="#stages" class="btn">Go to the stages</a><a href="#rl" class="btn btn-ghost">The reinforcement learning driver</a></div>
+</section>
+</div>
+<section class="wrap sec">
+<h2>What the camera network sees and answers</h2>
+<div class="grid two">
+<div class="card"><h3>What goes in</h3><ul class="plain">
+<li>Four camera pictures of 256 × 128 pixels: front, left and right (90° wide), and a far view (36°) for distant signals</li>
+<li>The front and far pictures from 0.4 seconds earlier, so it can judge movement</li>
+<li>The car's speed, the target speed, the next turn and the route</li>
+</ul></div>
+<div class="card"><h3>What comes out</h3><ul class="plain">
+<li>The path to follow: eight points, from 2 to 38 meters ahead</li>
+<li>Speeds for the next 3 seconds</li>
+<li>The traffic light's color and the distance to the stop line</li>
+<li>Road signs, the car ahead and other cars nearby</li>
+</ul></div>
+</div>
+<p class="note">Inside is a ResNet-18 picture network that already knew everyday photos (ImageNet), followed by a four-layer transformer that looks at all six pictures together. That is 14.4 million adjustable numbers. The map still supplies the route, lanes and stop lines, and ordinary code turns the planned path into steering and pedals.</p>
+</section>
+
+<section class="wrap sec">
+<h2>The data: 1.25 million examples</h2>
+<p class="sub">Five times a second, we saved the camera pictures together with what the teacher would do at that moment. That pair is one example. Everything was recorded in the simulator, on streets from OpenStreetMap.</p>
+<div class="scroll"><table class="t"><thead><tr><th scope="col">Recording</th><th scope="col">Who drove</th><th scope="col" class=n>Examples</th><th scope="col" class=n>Trips</th><th scope="col" class=n>Distance</th><th scope="col">Where</th></tr></thead><tbody>
+<tr><th scope="row">City streets</th><td>Teacher</td><td class=n>280,916</td><td class=n>377</td><td class=n>202 mi</td><td>Downtown Dallas and its suburbs</td></tr>
+<tr><th scope="row">Freeways and highways</th><td>Teacher</td><td class=n>277,446</td><td class=n>412</td><td class=n>343 mi</td><td>Five freeway routes, eight highways</td></tr>
+<tr><th scope="row">Roads with many signs</th><td>Teacher</td><td class=n>192,116</td><td class=n>285</td><td class=n>216 mi</td><td>Stop, yield and speed limit signs</td></tr>
+<tr><th scope="row">Corrections, rounds 1–3</th><td>Network, corrected</td><td class=n>109,956</td><td class=n>172</td><td class=n>81 mi</td><td>City streets</td></tr>
+<tr><th scope="row">Corrections, rounds 4–5</th><td>Network, corrected</td><td class=n>195,130</td><td class=n>275</td><td class=n>194 mi</td><td>City, freeway and highway</td></tr>
+<tr><th scope="row">Corrections, rounds 6–7</th><td>Network, corrected</td><td class=n>190,069</td><td class=n>271</td><td class=n>212 mi</td><td>Streets with signs, freeways, highways</td></tr>
+<tr class=sum><th scope="row">Total</th><td></td><td class=n>1,245,633</td><td class=n>1,792</td><td class=n>1,248 mi</td><td>About 69 hours of driving</td></tr>
+</tbody></table></div>
+<p class="note">These are the examples behind the model that took the 108-trip test. Stages 4 and 5 below recorded more. During training, rare moments were picked more often, and brightness and color were varied so that the network doesn't depend on the light.</p>
+</section>
+
+<div class="band"><section class="wrap">
+<h2>Why copying alone wasn't enough</h2>
+<p class="sub">After copying the teacher, the first network was off the teacher's path by only 17 cm on average, 10 meters ahead. Driving alone, it still finished <strong>0 of 32</strong> trips. Small errors added up until it was somewhere the teacher had never been, and it didn't know what to do there.</p>
+<p class="sub">So the network drove and the teacher graded it, taking over just before anything went wrong. Those moments were added to the data and the network trained again. This method is called DAgger, and it ran for seven rounds.</p>
+<div class="grid two">
+<figure class="card-white"><h3>Distance between teacher takeovers</h3>
+<svg viewBox="0 0 560 110" role="img" aria-label="Distance between teacher takeovers: round 1 0.13 km, round 2 1.1 km, round 3 1.4 km" style="display:block;width:100%;height:auto;margin-top:16px"><text x="150" y="23" text-anchor="end" font-size="13" fill="#16181B">Round 1</text><rect x="160" y="9" width="28.9" height="20" rx="3" fill="#1F5BFF"/><text x="196.9" y="23" font-size="13" fill="#4A4F57">0.13 km</text><text x="150" y="57" text-anchor="end" font-size="13" fill="#16181B">Round 2</text><rect x="160" y="43" width="243.1" height="20" rx="3" fill="#1F5BFF"/><text x="411.1" y="57" font-size="13" fill="#4A4F57">1.1 km</text><text x="150" y="91" text-anchor="end" font-size="13" fill="#16181B">Round 3</text><rect x="160" y="77" width="300.0" height="20" rx="3" fill="#1F5BFF"/><text x="468.0" y="91" font-size="13" fill="#4A4F57">1.4 km</text></svg>
+<figcaption>The first three rounds, on the same ten maps. Later rounds used harder roads, so they can't be compared directly.</figcaption></figure>
+<figure class="card-white"><h3>Path error at 10 meters</h3>
+<svg viewBox="0 0 560 144" role="img" aria-label="Path error at 10 meters: first copy 17.3 cm, city rounds 14.9 cm, whole region 12.0 cm, signs 9.0 cm" style="display:block;width:100%;height:auto;margin-top:16px"><text x="150" y="23" text-anchor="end" font-size="13" fill="#16181B">First copy</text><rect x="160" y="9" width="300.0" height="20" rx="3" fill="#1F5BFF"/><text x="468.0" y="23" font-size="13" fill="#4A4F57">17.3 cm</text><text x="150" y="57" text-anchor="end" font-size="13" fill="#16181B">City rounds</text><rect x="160" y="43" width="258.4" height="20" rx="3" fill="#1F5BFF"/><text x="426.4" y="57" font-size="13" fill="#4A4F57">14.9 cm</text><text x="150" y="91" text-anchor="end" font-size="13" fill="#16181B">Whole region</text><rect x="160" y="77" width="208.1" height="20" rx="3" fill="#1F5BFF"/><text x="376.1" y="91" font-size="13" fill="#4A4F57">12.0 cm</text><text x="150" y="125" text-anchor="end" font-size="13" fill="#16181B">Signs</text><rect x="160" y="111" width="156.1" height="20" rx="3" fill="#1F5BFF"/><text x="324.1" y="125" font-size="13" fill="#4A4F57">9.0 cm</text></svg>
+<figcaption>Measured on recordings that were kept out of training. The last bar uses a newer set of recordings, so compare it with care.</figcaption></figure>
+</div>
+</section></div>
+
+<section id="stages" class="wrap sec">
+<h2>The training, stage by stage</h2>
+<p class="sub">Each stage started from the best network so far and kept the older recordings, so that it wouldn't forget earlier lessons.</p>
+<ol class="stages">
+<li><div><span class="badge b-done">Done</span><h3 style="margin-top:10px">Stage 1: City streets</h3><p>The network copied the teacher for 25 minutes, then went through three rounds of corrections, with 20 minutes of training each. Data grew from 133,526 to 243,482 examples.</p><p class="out">Trips finished alone went from 0 of 32 to 6 of 7. That last test was very small.</p></div></li>
+<li><div><span class="badge b-done">Done</span><h3 style="margin-top:10px">Stage 2: The whole region</h3><p>We added suburbs, five freeway routes and eight highways, then two more rounds of corrections on 49 maps. Data grew to 863,448 examples, with 115 minutes of training.</p><p class="out">89 of 108 test trips finished (82%).</p></div></li>
+<li><div><span class="badge b-done">Done</span><h3 style="margin-top:10px">Stage 3: Road signs</h3><p>The network learned to read stop, all-way stop, yield and speed limit signs, with two more rounds of corrections. Data reached 1,245,633 examples, with 130 minutes of training.</p><p class="out">91 of 108 trips finished (84%) and all 46 stop signs obeyed. On kept-back recordings, it read 98.1% of signals and 91.7% of signs correctly. Overall driving was about as good as in stage 2.</p></div></li>
+<li><div><span class="badge b-done">Done</span><h3 style="margin-top:10px">Stage 4: Obstacles</h3><p>People crossing, broken-down cars and lanes closed with cones. The network gained a grid of the space around the car that shows what is filled and how it moves, which brought it to 17.8 million numbers.</p><p class="out">On the same 106 trips without obstacles, crashes fell from 10 to 2. With obstacles, it finished 43 of 100 trips and mostly ran out of time waiting.</p></div></li>
+<li><div><span class="badge b-done">Trained</span> <span class="badge b-wait">Not good enough yet</span><h3 style="margin-top:10px">Stage 5: Eight cameras all around</h3><p>Eight cameras instead of four, plus animals, debris, potholes and standing water.</p><p class="out">On 54 hard trips, it went from 13 finished and 24 crashes to 36 finished and 1 crash. The driving code improved in the same period, so not all of that comes from training. In a larger test of 180 hard trips, it finished 122 and crashed 10 times.</p></div></li>
+<li><div><span class="badge b-wait">Next</span><h3 style="margin-top:10px">Stage 6: Real road video</h3><p>So far, the network has learned only from the simulator. Next, it will learn from real drives: 300 city recordings from Argoverse 2, and highway video from comma2k19.</p></div></li>
+</ol>
+</section>
+
+<div class="band"><section class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:36px;align-items:center">
+<div><h2>A first look at real streets</h2><p class="sub">Before any training on real video, we showed the simulator-trained network a clip from a real city. It found the direction of the road, but planned a much lower speed than the human driver: 14 mph instead of 22 in this picture.</p><p class="sub">One short clip is a first impression, not a test.</p></div>
+<figure><img class="shot" loading="lazy" src="images/real-validation.jpg" width="1280" height="720" alt="Real street beside a bus: the network's planned path in blue next to the human driver's path in green"><figcaption>Blue is the network's path and green is the human driver's. Footage: Argoverse 2 © 2021 Argo AI, LLC, CC BY-NC-SA 4.0, resized with our drawings added.</figcaption></figure>
+</section></div>
+
+<section id="rl" class="wrap sec">
+<h2>The reinforcement learning driver</h2>
+<p class="sub">This is a separate, much smaller driver. It doesn't use cameras: the simulator tells it exactly where everything is. It trained in a fast traffic simulator written in C++ that runs 1,024 streets at once.</p>
+<div class="grid">
+<div class="card"><h3>1. Supervised learning</h3><p>It copied a rule-based teacher and drove more and more by itself while the teacher kept correcting it.</p></div>
+<div class="card"><h3>2. Reinforcement learning</h3><p>It improved by trial and error over 36 million steps, using a method called PPO. Good driving earned points and crashes lost them.</p></div>
+<div class="card"><h3>3. A safety guard</h3><p>Separate C++ code checks each decision and brakes if a crash or red light is about to happen.</p></div>
+</div>
+<div class="scroll"><table class="t"><thead><tr><th scope="col">On 4,000 new generated streets</th><th scope="col" class=n>Finished</th><th scope="col" class=n>Crashed</th></tr></thead><tbody>
+<tr><th scope="row">Teacher</th><td class=n>99.6%</td><td class=n>0.1%</td></tr>
+<tr><th scope="row">After copying</th><td class=n>93.3%</td><td class=n>6.6%</td></tr>
+<tr><th scope="row">After reinforcement learning</th><td class=n>95.9%</td><td class=n>3.5%</td></tr>
+<tr><th scope="row">After copying, with guard</th><td class=n>99.6%</td><td class=n>0.1%</td></tr>
+<tr><th scope="row">After reinforcement learning, with guard</th><td class=n>99.5%</td><td class=n>0.1%</td></tr>
+</tbody></table></div>
+<p class="note">Trial and error cut crashes by almost half. With the guard on, both versions did equally well. Real Dallas streets were harder: with the guard, it finished 3 of 8 trips there.</p>
+</section>
+
+<section class="wrap sec last">
+<h2>Tools and settings</h2>
+<div class="grid">
+<div class="card"><h3>Simulator</h3><p>MetaDrive and Panda3D, with streets, signals and speed limits from OpenStreetMap.</p></div>
+<div class="card"><h3>Training</h3><p>Python and PyTorch on one NVIDIA L4 GPU in Google Colab. Stages 1 to 3 took 5.5 hours of training time, not counting recording and tests.</p></div>
+<div class="card"><h3>Method</h3><p>AdamW, 64 examples at a time, starting at a learning rate of 0.00035 (0.00025 in later rounds) and slowly lowering it.</p></div>
+<div class="card"><h3>On the Mac</h3><p>The finished network runs on the Mac's own graphics chip, inside the simulator app.</p></div>
+</div>
+<div class="row"><a href="results.html" class="btn">See the test results</a></div>
+</section>
+<footer>
+<div class="wrap">
+<div>
+<p style="color:#fff;font-weight:500">© 2026 Abinesh Haridoss</p>
+<p>A simulation and learning project. Not affiliated with any automaker or employer, and not for use in real vehicles.</p>
+</div>
+<div>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Real street footage: <a href="https://www.argoverse.org/av2.html">Argoverse 2</a> © 2021 Argo AI, LLC (CC BY-NC-SA 4.0).</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

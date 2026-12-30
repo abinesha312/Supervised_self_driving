@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test results of the self-driving network — Abinesh Haridoss</title>
+<meta name="description" content="Every main test: 108 trips across Dallas–Fort Worth, 12 trips between cities, obstacles and eight cameras, with crashes, red lights and what still fails.">
+<meta name="author" content="Abinesh Haridoss">
+<link rel="canonical" href="https://abinesha312.github.io/Supervised_self_driving/results.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Test results of the self-driving network — Abinesh Haridoss">
+<meta property="og:description" content="Every main test: 108 trips across Dallas–Fort Worth, 12 trips between cities, obstacles and eight cameras, with crashes, red lights and what still fails.">
+<meta property="og:url" content="https://abinesha312.github.io/Supervised_self_driving/results.html">
+<meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/city.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="dark">
+<header class="wrap top">
+<a href="./" class="name">Abinesh Haridoss</a>
+<nav aria-label="Pages">
+<a href="./">Home</a>
+<a href="training.html">Training</a>
+<a href="results.html" aria-current=page>Results</a>
+<a href="access.html">Code access</a>
+</nav>
+</header>
+<section class="wrap hero">
+<h1>Test results</h1>
+<p class="lead">In every test here, the network drove alone in the simulator, on trips that were never used for training. Nobody took over.</p>
+<div class="grid" style="margin-top:48px">
+<div class="kpi"><span class="kpi-lbl">Finished</span><span class="kpi-val">91 of 108</span><span class="kpi-sub">Main test, 116 miles</span></div>
+<div class="kpi"><span class="kpi-lbl">Crashed</span><span class="kpi-val">12</span><span class="kpi-sub">Half of them on new freeways</span></div>
+<div class="kpi"><span class="kpi-lbl">Red lights run</span><span class="kpi-val">10</span><span class="kpi-sub">In the same test</span></div>
+<div class="kpi"><span class="kpi-lbl">Stop signs run</span><span class="kpi-val">0</span><span class="kpi-sub">Out of 46</span></div>
+</div>
+</section>
+</div>
+<section class="wrap sec">
+<h2>Main test: 108 trips</h2>
+<p class="sub">The camera network after stage 3. “New” means that the place was kept out of training completely. Known streets were used in training, but these trips were not.</p>
+<div class="scroll"><table class="t"><thead><tr><th scope="col">Roads</th><th scope="col" class=n>Trips</th><th scope="col" class=n>Finished</th><th scope="col" class=n>Crashed</th><th scope="col" class=n>Too slow</th><th scope="col" class=n>Left the route</th><th scope="col" class=n>Red lights run</th></tr></thead><tbody>
+<tr><th scope="row">New streets</th><td class=n>48</td><td class=n>42 (88%)</td><td class=n>4</td><td class=n>2</td><td class=n>0</td><td class=n>6</td></tr>
+<tr><th scope="row">Known streets</th><td class=n>24</td><td class=n>19 (79%)</td><td class=n>2</td><td class=n>1</td><td class=n>2</td><td class=n>1</td></tr>
+<tr><th scope="row">New freeways</th><td class=n>24</td><td class=n>18 (75%)</td><td class=n>6</td><td class=n>0</td><td class=n>0</td><td class=n>2</td></tr>
+<tr><th scope="row">New highways</th><td class=n>12</td><td class=n>12 (100%)</td><td class=n>0</td><td class=n>0</td><td class=n>0</td><td class=n>1</td></tr>
+<tr class=sum><th scope="row">All</th><td class=n>108</td><td class=n>91 (84%)</td><td class=n>12</td><td class=n>3</td><td class=n>2</td><td class=n>10</td></tr>
+</tbody></table></div>
+<p class="note">A trip was too slow if it took more than 10 simulated minutes.</p>
+<figure class="card-white" style="margin-top:24px;max-width:640px"><h3>Busy traffic is harder</h3>
+<svg viewBox="0 0 560 110" role="img" aria-label="Trips finished by traffic: light 34 of 36, normal 32 of 36, heavy 25 of 36" style="display:block;width:100%;height:auto;margin-top:16px"><text x="150" y="23" text-anchor="end" font-size="13" fill="#16181B">Light traffic</text><rect x="160" y="9" width="283.3" height="20" rx="3" fill="#1F5BFF"/><text x="451.3" y="23" font-size="13" fill="#4A4F57">34 of 36</text><text x="150" y="57" text-anchor="end" font-size="13" fill="#16181B">Normal traffic</text><rect x="160" y="43" width="266.7" height="20" rx="3" fill="#1F5BFF"/><text x="434.7" y="57" font-size="13" fill="#4A4F57">32 of 36</text><text x="150" y="91" text-anchor="end" font-size="13" fill="#16181B">Heavy traffic</text><rect x="160" y="77" width="208.3" height="20" rx="3" fill="#1F5BFF"/><text x="376.3" y="91" font-size="13" fill="#4A4F57">25 of 36</text></svg>
+<figcaption>Trips finished, from the same 108.</figcaption></figure>
+</section>
+
+<section class="wrap sec">
+<h2>Between cities: 8 of 12</h2>
+<p class="sub">Long trips over freeways with the stage 2 network. The rule-based teacher finished all 12 without running a red light.</p>
+<div class="scroll"><table class="t"><thead><tr><th scope="col">Trip</th><th scope="col" class=n>Miles</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><th scope="row">The Colony to Irving</th><td class=n>25.3</td><td>Finished</td></tr>
+<tr><th scope="row">Irving to Richardson</th><td class=n>20.8</td><td>Finished</td></tr>
+<tr><th scope="row">Dallas to Plano</th><td class=n>18.8</td><td>Finished</td></tr>
+<tr><th scope="row">Garland to Dallas</th><td class=n>18.5</td><td>Finished</td></tr>
+<tr><th scope="row">Dallas to Irving</th><td class=n>13.8</td><td>Finished</td></tr>
+<tr><th scope="row">Irving to Dallas</th><td class=n>13.5</td><td>Finished, ran 1 red light</td></tr>
+<tr><th scope="row">NorthPark to Richardson</th><td class=n>7.5</td><td>Finished, ran 1 red light</td></tr>
+<tr><th scope="row">Grand Prairie to Arlington</th><td class=n>6.7</td><td>Finished</td></tr>
+<tr><th scope="row">Richardson to Carrollton</th><td class=n>17.4</td><td>Crashed after 62%</td></tr>
+<tr><th scope="row">Richardson to Dallas</th><td class=n>13.9</td><td>Crashed after 94%, ran 1 red light</td></tr>
+<tr><th scope="row">Carrollton to The Colony</th><td class=n>13.2</td><td>Crashed after 51%</td></tr>
+<tr><th scope="row">Addison to Farmers Branch</th><td class=n>8.4</td><td>Left the route after 35%</td></tr>
+</tbody></table></div>
+</section>
+
+<div class="band"><section class="wrap">
+<h2>Obstacles and eight cameras</h2>
+<p class="sub">These newer networks are still being tested and haven't replaced the main one.</p>
+<div class="scroll"><table class="t"><thead><tr><th scope="col">Test</th><th scope="col" class=n>Trips</th><th scope="col" class=n>Finished</th><th scope="col" class=n>Crashed</th><th scope="col">What happened</th></tr></thead><tbody>
+<tr><th scope="row">Stage 3 network, no obstacles</th><td class=n>106</td><td class=n>—</td><td class=n>10</td><td>The comparison for the next row</td></tr>
+<tr><th scope="row">Obstacle network, same trips</th><td class=n>106</td><td class=n>96 (91%)</td><td class=n>2</td><td>Clearly fewer crashes, but just as many trips with a red light run (7)</td></tr>
+<tr><th scope="row">Obstacle network, with obstacles</th><td class=n>100</td><td class=n>43 (43%)</td><td class=n>6</td><td>50 trips ran out of time, mostly waiting</td></tr>
+<tr><th scope="row">Eight cameras, before training</th><td class=n>54</td><td class=n>13 (24%)</td><td class=n>24</td><td>Hard trips with many obstacles</td></tr>
+<tr><th scope="row">Eight cameras, round 2</th><td class=n>54</td><td class=n>18 (33%)</td><td class=n>4</td><td>29 trips ran out of time</td></tr>
+<tr><th scope="row">Eight cameras, round 3</th><td class=n>54</td><td class=n>36 (67%)</td><td class=n>1</td><td>Also used improved driving code</td></tr>
+<tr><th scope="row">Eight cameras, final hard test</th><td class=n>180</td><td class=n>122 (68%)</td><td class=n>10</td><td>46 ran out of time. Half the crashes hit debris</td></tr>
+</tbody></table></div>
+</section></div>
+
+<section class="wrap sec last">
+<h2>What it can't do yet</h2>
+<div class="grid">
+<div class="card"><h3>Read every red light</h3><p>It sometimes sees a red light as green. This is one of the most important things left to fix.</p></div>
+<div class="card"><h3>Join busy freeways safely</h3><p>It doesn't always give way to faster cars coming from behind.</p></div>
+<div class="card"><h3>Get past every obstacle</h3><p>It often waits too long, and it can still hit debris, animals or potholes.</p></div>
+<div class="card"><h3>Handle real roads</h3><p>It hasn't trained on real video yet, or on night, rain or glare.</p></div>
+</div>
+<p class="note">The simulator also helps: the map gives the network its route, lanes and stop lines.</p>
+</section>
+<footer>
+<div class="wrap">
+<div>
+<p style="color:#fff;font-weight:500">© 2026 Abinesh Haridoss</p>
+<p>A simulation and learning project. Not affiliated with any automaker or employer, and not for use in real vehicles.</p>
+</div>
+<div>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Real street footage: <a href="https://www.argoverse.org/av2.html">Argoverse 2</a> © 2021 Argo AI, LLC (CC BY-NC-SA 4.0).</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

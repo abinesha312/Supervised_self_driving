@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request to view the code — Abinesh Haridoss</title>
+<meta name="description" content="Ask for view-only access to the project's private source code, or open it with an approved token.">
+<meta name="author" content="Abinesh Haridoss">
+<link rel="canonical" href="https://abinesha312.github.io/Supervised_self_driving/access.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Request to view the code — Abinesh Haridoss">
+<meta property="og:description" content="Ask for view-only access to the project's private source code, or open it with an approved token.">
+<meta property="og:url" content="https://abinesha312.github.io/Supervised_self_driving/access.html">
+<meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/city.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="dark">
+<header class="wrap top">
+<a href="./" class="name">Abinesh Haridoss</a>
+<nav aria-label="Pages">
+<a href="./">Home</a>
+<a href="training.html">Training</a>
+<a href="results.html">Results</a>
+<a href="access.html" aria-current=page>Code access</a>
+</nav>
+</header>
+<section class="wrap hero" style="padding-bottom:20px">
+<h1>View the code</h1>
+<p class="lead">The source code is private. Send a request, and if it's approved you get a link that opens the code in your browser for a limited time.</p>
+</section>
+<section id="access" class="wrap" style="padding-bottom:104px">
+<div style="margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:28px;align-items:start">
+
+<!-- Request Access Form -->
+<form id="req-form" class="card-dark" style="display:flex;flex-direction:column;gap:16px">
+<h3 style="font-size:21px;font-weight:500">1. Submit an access request</h3>
+<div>
+<label for="r-name" style="display:block;font-size:13.5px;color:#C9CCD1;margin-bottom:6px">Full name *</label>
+<input id="r-name" class="inp" type="text" required placeholder="Your name">
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+<div>
+<label for="r-email" style="display:block;font-size:13.5px;color:#C9CCD1;margin-bottom:6px">Work email *</label>
+<input id="r-email" class="inp" type="email" required placeholder="jane@company.com">
+</div>
+<div>
+<label for="r-org" style="display:block;font-size:13.5px;color:#C9CCD1;margin-bottom:6px">Company &amp; role *</label>
+<input id="r-org" class="inp" type="text" required placeholder="Engineering Manager, Waymo">
+</div>
+</div>
+<div>
+<label for="r-gh" style="display:block;font-size:13.5px;color:#C9CCD1;margin-bottom:6px">GitHub or LinkedIn profile (optional)</label>
+<input id="r-gh" class="inp" type="text" placeholder="github.com/janedoe or linkedin.com/in/janedoe">
+</div>
+<div>
+<label for="r-why" style="display:block;font-size:13.5px;color:#C9CCD1;margin-bottom:6px">Reason for requesting view-only access *</label>
+<textarea id="r-why" class="inp" rows="3" required placeholder="Technical review of the C++ PPO RL core, 8-camera PyTorch BEV architecture, and closed-loop simulator..."></textarea>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px">
+<button type="submit" class="btn">Submit request for approval</button>
+<button type="button" id="copy-req" class="btn btn-ghost">Copy request details</button>
+</div>
+<p id="req-msg" style="font-size:13.5px;color:#9AA0AA">Submitting opens a pre-filled approval ticket notifying Abinesh Haridoss. Once labeled <code>approved</code>, an expiring view-only link is issued automatically.</p>
+</form>
+
+<!-- Unlock Approved View-Only Codebase -->
+<div id="codebase" class="card-dark" style="display:flex;flex-direction:column;gap:16px">
+<h3 style="font-size:21px;font-weight:500">2. Already approved? Open view-only codebase</h3>
+<p style="font-size:15px;color:#C9CCD1">Paste your approved access token (or open your approval link directly) to decrypt and inspect the source tree in memory. Source files are AES-256 encrypted at rest and never written to disk or downloadable.</p>
+<div>
+<label for="access-token" style="display:block;font-size:13.5px;color:#C9CCD1;margin-bottom:6px">Approved access token</label>
+<input id="access-token" class="inp" type="password" autocomplete="off" spellcheck="false" placeholder="req_xxxxxxxxxx.xxxxxxxxxxxxxxxxxxxxxxxx">
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<button type="button" id="unlock-btn" class="btn">Unlock view-only codebase</button>
+<button type="button" id="lock-btn" class="btn btn-ghost" hidden>Lock session</button>
+</div>
+<p id="unlock-status" role="status" style="font-size:14px;color:#9AA0AA">Status: Locked (AES-256-CTR + HMAC-SHA256 protected).</p>
+<div style="border-top:1px solid #2C3038;padding-top:14px;font-size:13px;color:#8D94A0;display:flex;flex-direction:column;gap:4px">
+<div>• <strong>View-only enforcement:</strong> No <code>git clone</code>, no ZIP export, no raw file endpoints</div>
+<div>• <strong>Expiring &amp; revocable:</strong> Individual per-viewer tokens can be revoked at any time</div>
+</div>
+</div>
+</div>
+
+<!-- Protected In-Browser Read-Only Codebase Explorer (hidden until valid token unlocks) -->
+<div id="codebase-viewer" class="no-copy" hidden style="margin-top:36px;background:#111317;border:1px solid #2E3440;border-radius:12px;overflow:hidden">
+<div style="background:#192236;border-bottom:1px solid #2C3A57;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;font-size:13.5px">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="background:#1F5BFF;color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:0.05em">VIEW-ONLY</span>
+<span id="viewer-watermark" style="color:#DCE6FF;font-weight:500"></span>
+</div>
+<span style="color:#9AB0DF;font-size:12.5px">Protected inspection mode • Download, clone, copy &amp; print disabled</span>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(230px,280px) 1fr;min-height:580px;max-height:760px">
+<aside style="border-right:1px solid #242830;display:flex;flex-direction:column;background:#15181D;min-height:0">
+<div style="padding:12px;border-bottom:1px solid #242830">
+<input id="file-filter" class="inp" type="search" placeholder="Filter 87 files (e.g. model.py)..." style="font-size:13px;padding:8px 10px">
+</div>
+<div id="file-list" style="padding:8px;overflow-y:auto;flex:1"></div>
+</aside>
+<main style="display:flex;flex-direction:column;min-width:0;min-height:0;background:#0E1014">
+<div style="padding:10px 18px;border-bottom:1px solid #242830;display:flex;justify-content:space-between;align-items:center;background:#14171C">
+<code id="active-filename" style="font-size:13.5px;color:#fff;font-weight:600"></code>
+<span id="active-meta" style="font-size:12.5px;color:#8D94A0"></span>
+</div>
+<div id="code-pane" style="overflow:auto;flex:1;padding:16px 18px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#E5E9F0;position:relative"></div>
+</main>
+</div>
+</div>
+
+</section>
+</div>
+<script>
+// 2. Access Request Form -> GitHub Approval Issue + Copy Fallback
+const reqForm = document.getElementById('req-form');
+const reqMsg = document.getElementById('req-msg');
+function buildRequestText() {
+  const name = document.getElementById('r-name').value.trim();
+  const email = document.getElementById('r-email').value.trim();
+  const org = document.getElementById('r-org').value.trim();
+  const gh = document.getElementById('r-gh').value.trim() || 'Not provided';
+  const why = document.getElementById('r-why').value.trim();
+  const title = `View-Only Codebase Access Request: ${name} (${org})`;
+  const body = [
+    '### View-Only Repository Access Request',
+    `- **Name:** ${name}`,
+    `- **Email:** ${email}`,
+    `- **Organization / Role:** ${org}`,
+    `- **GitHub / LinkedIn:** ${gh}`,
+    `- **Purpose:** ${why}`,
+    '',
+    '---',
+    '*Owner action: apply the `approved` label to automatically issue a 14-day view-only encrypted browser token (no download / no clone).*'
+  ].join('\n');
+  return { title, body };
+}
+reqForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!reqForm.reportValidity()) return;
+  const { title, body } = buildRequestText();
+  const url = `https://github.com/abinesha312/Supervised_self_driving/issues/new?labels=access-request&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  window.open(url, '_blank', 'noopener');
+  reqMsg.style.color = '#6EE7B7';
+  reqMsg.textContent = 'Approval ticket opened in a new tab. Click "Submit new issue" on GitHub to notify Abinesh Haridoss.';
+});
+document.getElementById('copy-req').addEventListener('click', async () => {
+  if (!reqForm.reportValidity()) return;
+  const { title, body } = buildRequestText();
+  await navigator.clipboard.writeText(`${title}\n\n${body}`);
+  reqMsg.style.color = '#6EE7B7';
+  reqMsg.textContent = 'Request details copied to clipboard.';
+});
+
+// 3. Protected View-Only Codebase Decryption (W3C Web Crypto AES-256-CTR + HMAC-SHA256)
+const viewer = document.getElementById('codebase-viewer');
+const codePane = document.getElementById('code-pane');
+const fileListEl = document.getElementById('file-list');
+const statusEl = document.getElementById('unlock-status');
+const lockBtn = document.getElementById('lock-btn');
+const tokenInput = document.getElementById('access-token');
+let memoryFiles = null;
+let watermarkText = '';
+
+// Block copy, cut, drag, contextmenu, and Ctrl/Cmd+S/C/P inside the view-only explorer
+['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach((ev) => {
+  viewer.addEventListener(ev, (e) => {
+    if (e.target.id === 'file-filter') return;
+    e.preventDefault();
+  });
+});
+window.addEventListener('keydown', (e) => {
+  if (viewer.hidden) return;
+  const k = e.key.toLowerCase();
+  if ((e.metaKey || e.ctrlKey) && (k === 's' || k === 'p' || (k === 'c' && document.activeElement.id !== 'file-filter'))) {
+    e.preventDefault();
+  }
+});
+
+const b64ToBytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+const hexToBytes = (hex) => new Uint8Array(hex.match(/.{1,2}/g).map((h) => parseInt(h, 16)));
+const concatBytes = (a, b) => { const out = new Uint8Array(a.length + b.length); out.set(a, 0); out.set(b, a.length); return out; };
+
+function renderCode(filename) {
+  if (!memoryFiles || !(filename in memoryFiles)) return;
+  document.querySelectorAll('.file-btn').forEach((b) => b.setAttribute('aria-current', b.dataset.file === filename));
+  const content = memoryFiles[filename];
+  const lines = content.split('\n');
+  document.getElementById('active-filename').textContent = filename;
+  document.getElementById('active-meta').textContent = `${lines.length} lines • View-only`;
+  const frag = document.createDocumentFragment();
+  lines.forEach((ln, idx) => {
+    const row = document.createElement('div');
+    row.style.display = 'flex';
+    row.style.gap = '16px';
+    const num = document.createElement('span');
+    num.style.flex = '0 0 38px';
+    num.style.textAlign = 'right';
+    num.style.color = '#555D6B';
+    num.textContent = String(idx + 1);
+    const code = document.createElement('span');
+    code.style.whiteSpace = 'pre';
+    code.textContent = ln || ' ';
+    row.appendChild(num);
+    row.appendChild(code);
+    frag.appendChild(row);
+  });
+  codePane.replaceChildren(frag);
+  codePane.scrollTop = 0;
+}
+
+function renderTree(filter = '') {
+  if (!memoryFiles) return;
+  const q = filter.trim().toLowerCase();
+  const names = Object.keys(memoryFiles).filter((n) => !q || n.toLowerCase().includes(q));
+  const frag = document.createDocumentFragment();
+  names.forEach((n) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'file-btn';
+    b.dataset.file = n;
+    b.textContent = n;
+    b.addEventListener('click', () => renderCode(n));
+    frag.appendChild(b);
+  });
+  fileListEl.replaceChildren(frag);
+  if (names.length) renderCode(names.includes('fsd/model.py') && !q ? 'fsd/model.py' : names[0]);
+}
+
+document.getElementById('file-filter').addEventListener('input', (e) => renderTree(e.target.value));
+
+async function unlockWithToken(rawToken) {
+  const cleaned = rawToken.trim();
+  const dot = cleaned.indexOf('.');
+  if (dot < 4) {
+    statusEl.style.color = '#FCA5A5';
+    statusEl.textContent = 'Invalid token format. Expected req_xxxx.passcode.';
+    return;
+  }
+  const tid = cleaned.slice(0, dot);
+  const pass = cleaned.slice(dot + 1);
+  statusEl.style.color = '#93C5FD';
+  statusEl.textContent = 'Verifying approval manifest and decrypting view-only snapshot...';
+  try {
+    const [appRes, encRes] = await Promise.all([
+      fetch(`approvals.json?t=${Date.now()}`, { cache: 'no-store' }),
+      fetch('codebase.enc', { cache: 'no-store' })
+    ]);
+    if (!appRes.ok || !encRes.ok) throw new Error('Could not load encrypted repository manifest.');
+    const approvals = await appRes.json();
+    const rec = approvals.tokens && approvals.tokens[tid];
+    if (!rec || !rec.active) throw new Error('This access token is not active or has been revoked by the repository owner.');
+    if (Date.now() / 1000 > rec.expires) throw new Error(`This access token expired on ${rec.expires_date}. Please submit a renewal request.`);
+
+    const enc = new TextEncoder();
+    const baseKey = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
+    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64ToBytes(rec.salt), iterations: rec.iters }, baseKey, 512));
+    const kEnc = await crypto.subtle.importKey('raw', bits.slice(0, 32), { name: 'AES-CTR' }, false, ['decrypt']);
+    const kMac = await crypto.subtle.importKey('raw', bits.slice(32, 64), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+    const iv = b64ToBytes(rec.iv), ct = b64ToBytes(rec.wrapped), tag = b64ToBytes(rec.tag);
+    if (!(await crypto.subtle.verify('HMAC', kMac, tag, concatBytes(iv, ct)))) {
+      throw new Error('Invalid access token passcode.');
+    }
+    const inner = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-CTR', counter: iv, length: 64 }, kEnc, ct)));
+
+    const bundle = await encRes.json();
+    const master = hexToBytes(inner.m);
+    const bEncKey = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', concatBytes(enc.encode('enc:'), master)), { name: 'AES-CTR' }, false, ['decrypt']);
+    const bMacKey = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', concatBytes(enc.encode('mac:'), master)), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+    const biv = b64ToBytes(bundle.iv), bct = b64ToBytes(bundle.ct), btag = b64ToBytes(bundle.tag);
+    if (!(await crypto.subtle.verify('HMAC', bMacKey, btag, concatBytes(biv, bct)))) {
+      throw new Error('Encrypted bundle integrity check failed.');
+    }
+    const gz = await crypto.subtle.decrypt({ name: 'AES-CTR', counter: biv, length: 64 }, bEncKey, bct);
+    const jsonText = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    const parsed = JSON.parse(jsonText);
+    memoryFiles = parsed.files;
+    watermarkText = `${inner.who} • Valid until ${inner.exp}`;
+    document.getElementById('viewer-watermark').textContent = watermarkText;
+    viewer.hidden = false;
+    lockBtn.hidden = false;
+    statusEl.style.color = '#6EE7B7';
+    statusEl.textContent = `Unlocked ${Object.keys(memoryFiles).length} files in view-only memory (${watermarkText}).`;
+    renderTree('');
+    viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (err) {
+    memoryFiles = null;
+    viewer.hidden = true;
+    statusEl.style.color = '#FCA5A5';
+    statusEl.textContent = err.message || 'Access denied.';
+  }
+}
+
+document.getElementById('unlock-btn').addEventListener('click', () => unlockWithToken(tokenInput.value));
+tokenInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); unlockWithToken(tokenInput.value); } });
+lockBtn.addEventListener('click', () => {
+  memoryFiles = null;
+  codePane.replaceChildren();
+  fileListEl.replaceChildren();
+  viewer.hidden = true;
+  lockBtn.hidden = true;
+  tokenInput.value = '';
+  statusEl.style.color = '#9AA0AA';
+  statusEl.textContent = 'Session locked and decrypted source cleared from memory.';
+});
+
+// Auto-unlock if opened via an approved link (?token=req_xxx.yyy#codebase)
+const params = new URLSearchParams(window.location.search);
+if (params.get('token')) {
+  tokenInput.value = params.get('token');
+  history.replaceState(null, '', window.location.pathname + '#codebase');
+  unlockWithToken(tokenInput.value);
+}
+</script>
+<footer>
+<div class="wrap">
+<div>
+<p style="color:#fff;font-weight:500">© 2026 Abinesh Haridoss</p>
+<p>A simulation and learning project. Not affiliated with any automaker or employer, and not for use in real vehicles.</p>
+</div>
+<div>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Real street footage: <a href="https://www.argoverse.org/av2.html">Argoverse 2</a> © 2021 Argo AI, LLC (CC BY-NC-SA 4.0).</p>
+</div>
+</div>
+</footer>
+</body>
+</html>
