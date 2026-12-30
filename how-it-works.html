@@ -12,12 +12,14 @@
 <meta property="og:title" content="How the self-driving system works — Abinesh Haridoss">
 <meta property="og:description" content="How the car sees with eight cameras, decides where to go, and learned to drive, in plain words with charts.">
 <meta property="og:url" content="https://abinesha312.github.io/Supervised_self_driving/how-it-works.html">
-<meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/street.jpg">
+<meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/top.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div class="dark">
+<div class="dark stage">
+<img class="behind" src="images/austin.jpg" alt="">
+<div class="fade"></div>
 <header class="wrap top">
 <a href="./" class="name">Abinesh Haridoss</a>
 <nav aria-label="Pages">
@@ -33,9 +35,10 @@
 </section>
 </div>
 <section class="wrap sec">
-<h2>Cameras all around</h2>
-<p class="sub">It looks ahead, to both sides and behind at the same moment.</p>
-<figure style="margin-top:28px"><img class="shot" src="images/cameras.jpg" width="2560" height="960" alt="Seven pictures of a real street taken at the same moment by cameras around a car"><figcaption>A real street in Palo Alto, seen by the seven cameras of the car that recorded it. Our system turns these into the eight views it was built for.</figcaption></figure>
+<h2>What the eight cameras see</h2>
+<p class="sub">Ahead, to both sides and behind, all at the same moment.</p>
+<div class="eyes"><figure><img loading="lazy" src="images/eye-left.jpg" width="640" height="320" alt="Real street in Miami, left view"><figcaption>Left</figcaption></figure><figure><img loading="lazy" src="images/eye-front.jpg" width="640" height="320" alt="Real street in Miami, front view"><figcaption>Front</figcaption></figure><figure><img loading="lazy" src="images/eye-right.jpg" width="640" height="320" alt="Real street in Miami, right view"><figcaption>Right</figcaption></figure><figure><img loading="lazy" src="images/eye-far.jpg" width="640" height="320" alt="Real street in Miami, far ahead view"><figcaption>Far ahead</figcaption></figure><figure><img loading="lazy" src="images/eye-back_left.jpg" width="640" height="320" alt="Real street in Miami, back left view"><figcaption>Back left</figcaption></figure><figure><img loading="lazy" src="images/eye-back.jpg" width="640" height="320" alt="Real street in Miami, back view"><figcaption>Back</figcaption></figure><figure><img loading="lazy" src="images/eye-back_right.jpg" width="640" height="320" alt="Real street in Miami, back right view"><figcaption>Back right</figcaption></figure><figure><img loading="lazy" src="images/eye-wide.jpg" width="640" height="320" alt="Real street in Miami, wide view"><figcaption>Wide</figcaption></figure></div>
+<p class="note">Real pictures from Miami. The car that filmed them has seven cameras; we turn them into the eight views our system uses, so you can see seams and black corners where no camera looked.</p>
 </section>
 
 <section class="wrap sec">

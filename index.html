@@ -12,7 +12,7 @@
 <meta property="og:title" content="Self-driving, tested on real street video — Abinesh Haridoss">
 <meta property="og:description" content="Real street videos that show where our self-driving system would go, next to where the person really drove.">
 <meta property="og:url" content="https://abinesha312.github.io/Supervised_self_driving/">
-<meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/street.jpg">
+<meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/top.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="site.css">
 <script>
@@ -21,7 +21,9 @@ if (new URLSearchParams(location.search).get('token') || ['#codebase', '#access'
 </script>
 </head>
 <body>
-<div class="dark">
+<div class="dark stage tall">
+<video class="behind" id="ride" autoplay muted loop playsinline preload="auto" poster="images/top.jpg" aria-label="Real street video from Miami and Austin. A blue lane shows where our system would drive, a white line where the person really drove."><source src="video/top.mp4" type="video/mp4"></video>
+<div class="fade"></div>
 <header class="wrap top">
 <a href="./" class="name">Abinesh Haridoss</a>
 <nav aria-label="Pages">
@@ -31,18 +33,35 @@ if (new URLSearchParams(location.search).get('token') || ['#codebase', '#access'
 <a href="access.html">Code access</a>
 </nav>
 </header>
-<section class="wrap hero">
-<h1>Self-driving, tested on real street video</h1>
-<p class="lead">Real streets, real traffic. The blue lane shows where our system would drive. The white line shows where the person at the wheel really went. The closer they are, the better.</p>
-<div style="margin-top:36px"><div data-tabs class="picks"><button type="button" class="pick" data-show="top-street" aria-pressed="true">Busy street</button><button type="button" class="pick" data-show="top-turn" aria-pressed="false">Junction</button><button type="button" class="pick" data-show="top-traffic" aria-pressed="false">Tight traffic</button></div>
+<section class="wrap front">
+<div class="say">
+<h1>A self-driving system that learns from real roads</h1>
+<p class="lead">I'm Abinesh Haridoss. This is my project: software that looks through eight cameras, understands the street and decides where to drive.</p>
+<ul class="keys"><li><i style="background:#2F6BFF"></i>Where our system would drive</li><li><i style="background:#fff"></i>Where the person really drove</li></ul>
+<div class="row"><a href="#cameras" class="btn">See what it sees</a><a href="results.html" class="btn btn-ghost">Test results</a></div>
+<p class="fine">Real street video. A person is driving, and our system shows what it would do.</p>
+</div>
+<figure class="map"><figcaption><span id="where">Miami</span><span id="pace"></span></figcaption><canvas id="map" role="img" aria-label="Street map that follows the car in the video"></canvas><button type="button" id="hold" class="hold">Pause</button></figure>
+</section>
+</div>
+<section class="wrap sec" id="cameras">
+<h2>Eight views of the same moment</h2>
+<p class="sub">Ahead, both sides, behind and far down the road. This is what our system works with on a real street.</p>
+<figure style="margin-top:32px"><video controls muted loop playsinline data-seen preload="none" poster="images/eight.jpg" width="1944" height="492" class="shot" aria-label="Eight real camera views of one drive through Miami"><source src="video/eight.mp4" type="video/mp4"></video><figcaption>Real pictures from Miami. The car that filmed them has seven cameras; we turn them into the eight views our system uses, so you can see seams and black corners where no camera looked.</figcaption></figure>
+</section>
+
+<section class="wrap sec">
+<h2>Watch it on real streets</h2>
+<p class="sub">Three real drives it had never seen: an easy one, a junction and a hard one.</p>
+<div style="margin-top:28px"><div data-tabs class="picks"><button type="button" class="pick" data-show="top-miami" aria-pressed="true">Miami, busy road</button><button type="button" class="pick" data-show="top-austin" aria-pressed="false">Austin, junction</button><button type="button" class="pick" data-show="top-pittsburgh" aria-pressed="false">Pittsburgh, hard</button></div>
 <figure>
-<div id="top-street"><video controls muted playsinline autoplay loop preload=auto poster="images/street.jpg" width="1280" height="720" class="shot" aria-label="Real street in Palo Alto with our system's path drawn in blue and the person's path in white"><source src="video/street.mp4" type="video/mp4"></video><figcaption>Palo Alto. An easy one: our system is about 6 cm away from the person's path on average. Real speed.</figcaption></div>
-<div id="top-turn" hidden><video controls muted playsinline preload=none poster="images/turn.jpg" width="1280" height="720" class="shot" aria-label="Real junction in Washington, D.C. with our system's path drawn in blue and the person's path in white"><source src="video/turn.mp4" type="video/mp4"></video><figcaption>Washington, D.C. A junction with a turn: 39 cm away from the person's path on average. Real speed.</figcaption></div>
-<div id="top-traffic" hidden><video controls muted playsinline preload=none poster="images/traffic.jpg" width="1280" height="720" class="shot" aria-label="Real traffic around a truck in Pittsburgh with our system's path drawn in blue and the person's path in white"><source src="video/traffic.mp4" type="video/mp4"></video><figcaption>Pittsburgh. A hard one: squeezed between trucks, it is about 1 meter away from the person's path on average. That isn't good enough yet. Real speed.</figcaption></div>
+<div id="top-miami"><video controls muted playsinline preload=none poster="images/miami.jpg" width="1280" height="720" class="shot" aria-label="Real traffic in Miami with our system's path in blue and the person's path in white"><source src="video/miami.mp4" type="video/mp4"></video><figcaption>Miami. An easy one: about 11 cm from the person's path on average. Real speed.</figcaption></div>
+<div id="top-austin" hidden><video controls muted playsinline preload=none poster="images/austin.jpg" width="1280" height="720" class="shot" aria-label="Real junction in Austin with our system's path in blue and the person's path in white"><source src="video/austin.mp4" type="video/mp4"></video><figcaption>Austin. A left turn at a junction: about 54 cm from the person's path on average. Real speed.</figcaption></div>
+<div id="top-pittsburgh" hidden><video controls muted playsinline preload=none poster="images/pittsburgh.jpg" width="1280" height="720" class="shot" aria-label="Real traffic in Pittsburgh with our system's path in blue and the person's path in white"><source src="video/pittsburgh.mp4" type="video/mp4"></video><figcaption>Pittsburgh. A hard one: a stopped truck blocks the lane. The person goes around it, our system often doesn't, and is about 1.3 meters off on average. Real speed.</figcaption></div>
 </figure></div>
 <p class="note" style="margin-top:20px">A person is driving in these videos. Our system gets the same camera pictures and the route, and we draw what it would do. It isn't steering. Yellow boxes are cars it notices, and some of them are wrong.</p>
 </section>
-</div>
+
 <section class="wrap sec">
 <h2>How close is it to a real driver?</h2>
 <p class="sub">Very close on highways. In the city it still needs work: 62 cm can be the difference between staying in the lane and leaving it.</p>
