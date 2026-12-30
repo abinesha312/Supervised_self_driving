@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A car that drives itself through Dallas–Fort Worth</title>
-<meta name="description" content="Watch a simulated car drive itself through real Dallas–Fort Worth streets using only its cameras and a route, and see how well it does.">
+<title>Self-driving, tested on real street video — Abinesh Haridoss</title>
+<meta name="description" content="Real street videos that show where our self-driving system would go, next to where the person really drove.">
 <meta name="author" content="Abinesh Haridoss">
 <link rel="canonical" href="https://abinesha312.github.io/Supervised_self_driving/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="A car that drives itself through Dallas–Fort Worth">
-<meta property="og:description" content="Watch a simulated car drive itself through real Dallas–Fort Worth streets using only its cameras and a route, and see how well it does.">
+<meta property="og:title" content="Self-driving, tested on real street video — Abinesh Haridoss">
+<meta property="og:description" content="Real street videos that show where our self-driving system would go, next to where the person really drove.">
 <meta property="og:url" content="https://abinesha312.github.io/Supervised_self_driving/">
-<meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/city.jpg">
+<meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/street.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="site.css">
 <script>
@@ -32,53 +32,54 @@ if (new URLSearchParams(location.search).get('token') || ['#codebase', '#access'
 </nav>
 </header>
 <section class="wrap hero">
-<h1>Watch a car drive itself through Dallas–Fort Worth</h1>
-<p class="lead">It sees the road through eight cameras, follows a route like you would, and handles traffic, signals and people on its own. The streets are real. The car and the traffic are simulated.</p>
-<div style="margin-top:36px"><div data-tabs class="picks"><button type="button" class="pick" data-show="top-city" aria-pressed="true">City</button><button type="button" class="pick" data-show="top-obstacles" aria-pressed="false">Obstacles</button><button type="button" class="pick" data-show="top-freeway" aria-pressed="false">Freeway</button></div>
+<h1>Self-driving, tested on real street video</h1>
+<p class="lead">Real streets, real traffic. The blue lane shows where our system would drive. The white line shows where the person at the wheel really went. The closer they are, the better.</p>
+<div style="margin-top:36px"><div data-tabs class="picks"><button type="button" class="pick" data-show="top-street" aria-pressed="true">Busy street</button><button type="button" class="pick" data-show="top-turn" aria-pressed="false">Junction</button><button type="button" class="pick" data-show="top-traffic" aria-pressed="false">Tight traffic</button></div>
 <figure>
-<div id="top-city"><video controls muted playsinline autoplay loop preload=auto poster="images/city.jpg" width="1600" height="900" class="shot" aria-label="The car drives toward downtown Fort Worth, following traffic and stopping at signals"><source src="video/city.mp4" type="video/mp4"></video><figcaption>Fort Worth. It follows traffic toward downtown and stops at the signals. First 3 minutes of the trip, shown at 3× speed.</figcaption></div>
-<div id="top-obstacles" hidden><video controls muted playsinline preload=none poster="images/obstacles.jpg" width="1600" height="900" class="shot" aria-label="The car drives through a neighborhood in Allen with people and standing water on the road"><source src="video/obstacles.mp4" type="video/mp4"></video><figcaption>Allen. People step onto the road and there is standing water in one lane. First 3 minutes of the trip, shown at 3× speed.</figcaption></div>
-<div id="top-freeway" hidden><video controls muted playsinline preload=none poster="images/freeway.jpg" width="1600" height="900" class="shot" aria-label="The car turns through two busy junctions and joins Tom Landry Freeway behind slow traffic"><source src="video/freeway.mp4" type="video/mp4"></video><figcaption>Between Arlington and Fort Worth. It takes two junctions, then joins Tom Landry Freeway behind slow traffic. First 3 minutes of the trip, shown at 3× speed.</figcaption></div>
+<div id="top-street"><video controls muted playsinline autoplay loop preload=auto poster="images/street.jpg" width="1280" height="720" class="shot" aria-label="Real street in Palo Alto with our system's path drawn in blue and the person's path in white"><source src="video/street.mp4" type="video/mp4"></video><figcaption>Palo Alto. An easy one: our system is about 6 cm away from the person's path on average. Real speed.</figcaption></div>
+<div id="top-turn" hidden><video controls muted playsinline preload=none poster="images/turn.jpg" width="1280" height="720" class="shot" aria-label="Real junction in Washington, D.C. with our system's path drawn in blue and the person's path in white"><source src="video/turn.mp4" type="video/mp4"></video><figcaption>Washington, D.C. A junction with a turn: 39 cm away from the person's path on average. Real speed.</figcaption></div>
+<div id="top-traffic" hidden><video controls muted playsinline preload=none poster="images/traffic.jpg" width="1280" height="720" class="shot" aria-label="Real traffic around a truck in Pittsburgh with our system's path drawn in blue and the person's path in white"><source src="video/traffic.mp4" type="video/mp4"></video><figcaption>Pittsburgh. A hard one: squeezed between trucks, it is about 1 meter away from the person's path on average. That isn't good enough yet. Real speed.</figcaption></div>
 </figure></div>
+<p class="note" style="margin-top:20px">A person is driving in these videos. Our system gets the same camera pictures and the route, and we draw what it would do. It isn't steering. Yellow boxes are cars it notices, and some of them are wrong.</p>
 </section>
 </div>
 <section class="wrap sec">
-<h2>How well does it drive?</h2>
-<p class="sub">We sent it on 360 trips it had never driven, with nobody to help. Half had clear roads. The other half had people, animals, broken-down cars, cones and debris in the way.</p>
-<div class="card-white" style="margin-top:32px"><div class="outcome"><p class="oh"><strong>Clear roads:</strong> 159 of 180 trips arrived</p><div class="whole" role="img" aria-label="Arrived 159, Ran out of time 18, Crashed 2, Left the route 1"><i tabindex="0" data-tip="Arrived: 159 of 180 trips" style="flex:159 0 0;background:#1F5BFF;">159</i><i tabindex="0" data-tip="Ran out of time: 18 of 180 trips" style="flex:18 0 0;background:#E8A33D;color:#0b0b0b">18</i><i tabindex="0" data-tip="Crashed: 2 of 180 trips" style="flex:2 0 0;background:#D64545;"></i><i tabindex="0" data-tip="Left the route: 1 of 180 trips" style="flex:1 0 0;background:#8A919C;"></i></div><div class="legend"><span><i style="background:#1F5BFF"></i>Arrived</span><span><i style="background:#E8A33D"></i>Ran out of time</span><span><i style="background:#D64545"></i>Crashed 2</span><span><i style="background:#8A919C"></i>Left the route 1</span></div></div><div class="outcome"><p class="oh"><strong>With obstacles:</strong> 120 of 180 trips arrived</p><div class="whole" role="img" aria-label="Arrived 120, Ran out of time 53, Crashed 5, Left the route 2"><i tabindex="0" data-tip="Arrived: 120 of 180 trips" style="flex:120 0 0;background:#1F5BFF;">120</i><i tabindex="0" data-tip="Ran out of time: 53 of 180 trips" style="flex:53 0 0;background:#E8A33D;color:#0b0b0b">53</i><i tabindex="0" data-tip="Crashed: 5 of 180 trips" style="flex:5 0 0;background:#D64545;"></i><i tabindex="0" data-tip="Left the route: 2 of 180 trips" style="flex:2 0 0;background:#8A919C;"></i></div><div class="legend"><span><i style="background:#1F5BFF"></i>Arrived</span><span><i style="background:#E8A33D"></i>Ran out of time</span><span><i style="background:#D64545"></i>Crashed 5</span><span><i style="background:#8A919C"></i>Left the route 2</span></div></div></div>
-<div class="grid three">
-<div class="fact"><strong>135 of 135</strong><span>stop signs obeyed</span></div>
-<div class="fact"><strong>303 of 303</strong><span>people on the road avoided</span></div>
-<div class="fact"><strong>390 miles</strong><span>driven in these tests</span></div>
-<div class="fact"><strong>14</strong><span>red lights run, still to fix</span></div>
+<h2>How close is it to a real driver?</h2>
+<p class="sub">Very close on highways. In the city it still needs work: 62 cm can be the difference between staying in the lane and leaving it.</p>
+<div class="grid two">
+<figure class="card-white chart"><h3>Distance from the person's path, 20 meters ahead</h3>
+<div class="legend"><span><i style="background:#8A919C"></i>Before real road video</span><span><i style="background:#1F5BFF"></i>Now</span></div>
+<div class="bars"><div class="group"><span class="bn">Highway</span><span class="stack"><span class="bt" tabindex="0" data-tip="Highway, before real road video: 63 cm"><i style="width:63.0%;background:#8A919C"></i><b>63 cm</b></span><span class="bt" tabindex="0" data-tip="Highway, now: 6 cm"><i style="width:6.1%;background:#1F5BFF"></i><b>6 cm</b></span></span></div><div class="group"><span class="bn">City</span><span class="stack"><span class="bt" tabindex="0" data-tip="City, before real road video: 101 cm"><i style="width:100.0%;background:#8A919C"></i><b>101 cm</b></span><span class="bt" tabindex="0" data-tip="City, now: 62 cm"><i style="width:62.0%;background:#1F5BFF"></i><b>62 cm</b></span></span></div></div>
+<figcaption>Average over drives that were kept out of its learning. Lower is better.</figcaption></figure>
+<div class="card"><h3>What this does and doesn't show</h3><p>It shows what our system would do on real streets. It doesn't show that it can drive a real car alone. It has never done that.</p><p>We also tell it the route, which makes the right path easier to find. A simple rule that only follows the route comes even closer, so there is still a lot to prove.</p></div>
 </div>
 <div class="row"><a href="results.html" class="btn">See all results</a></div>
 </section>
 
 <div class="band"><section class="wrap">
-<h2>The world it drives in</h2>
-<p class="sub">Streets, buildings, signals and signs stand where the map says they really are. These pictures come straight from the simulator.</p>
-<div class="gallery">
-<figure><img class="shot" loading="lazy" src="images/signals.jpg" width="1600" height="900" alt="Cars waiting at a red light with the Fort Worth skyline behind"><figcaption>Waiting at a red light near downtown Fort Worth</figcaption></figure>
-<figure><img class="shot" loading="lazy" src="images/person.jpg" width="1600" height="900" alt="A person on the road ahead of the car in a neighborhood"><figcaption>A person on the road ahead</figcaption></figure>
-<figure><img class="shot" loading="lazy" src="images/neighborhood.jpg" width="1600" height="900" alt="A van ahead at a curved junction between houses"><figcaption>A quiet neighborhood in Fort Worth</figcaption></figure>
-<figure><img class="shot" loading="lazy" src="images/merge.jpg" width="1600" height="900" alt="Traffic ahead on the way onto Tom Landry Freeway"><figcaption>Joining Tom Landry Freeway</figcaption></figure>
+<h2>Driving alone, in a computer simulation</h2>
+<p class="sub">Letting an unproven system drive alone on public roads would be dangerous. So we tested that part on a computer, on a copy of the Dallas–Fort Worth road map: 360 trips with nobody to help.</p>
+<div class="card-white" style="margin-top:32px"><div class="outcome"><p class="oh"><strong>Clear roads:</strong> 159 of 180 trips arrived</p><div class="whole" role="img" aria-label="Arrived 159, Ran out of time 18, Crashed 2, Left the route 1"><i tabindex="0" data-tip="Arrived: 159 of 180 trips" style="flex:159 0 0;background:#1F5BFF;">159</i><i tabindex="0" data-tip="Ran out of time: 18 of 180 trips" style="flex:18 0 0;background:#E8A33D;color:#0b0b0b">18</i><i tabindex="0" data-tip="Crashed: 2 of 180 trips" style="flex:2 0 0;background:#D64545;"></i><i tabindex="0" data-tip="Left the route: 1 of 180 trips" style="flex:1 0 0;background:#8A919C;"></i></div><div class="legend"><span><i style="background:#1F5BFF"></i>Arrived</span><span><i style="background:#E8A33D"></i>Ran out of time</span><span><i style="background:#D64545"></i>Crashed 2</span><span><i style="background:#8A919C"></i>Left the route 1</span></div></div><div class="outcome"><p class="oh"><strong>With obstacles:</strong> 120 of 180 trips arrived</p><div class="whole" role="img" aria-label="Arrived 120, Ran out of time 53, Crashed 5, Left the route 2"><i tabindex="0" data-tip="Arrived: 120 of 180 trips" style="flex:120 0 0;background:#1F5BFF;">120</i><i tabindex="0" data-tip="Ran out of time: 53 of 180 trips" style="flex:53 0 0;background:#E8A33D;color:#0b0b0b">53</i><i tabindex="0" data-tip="Crashed: 5 of 180 trips" style="flex:5 0 0;background:#D64545;"></i><i tabindex="0" data-tip="Left the route: 2 of 180 trips" style="flex:2 0 0;background:#8A919C;"></i></div><div class="legend"><span><i style="background:#1F5BFF"></i>Arrived</span><span><i style="background:#E8A33D"></i>Ran out of time</span><span><i style="background:#D64545"></i>Crashed 5</span><span><i style="background:#8A919C"></i>Left the route 2</span></div></div></div>
+<div class="grid three">
+<div class="card-white"><strong style="font-size:28px;font-weight:600">135 of 135</strong><br>stop signs obeyed</div>
+<div class="card-white"><strong style="font-size:28px;font-weight:600">0 of 303</strong><br>people on the road hit</div>
+<div class="card-white"><strong style="font-size:28px;font-weight:600">14</strong><br>red lights run, still to fix</div>
 </div>
 </section></div>
 
 <section class="wrap sec last">
 <h2>How it works, in three steps</h2>
-<div class="grid"><div class="card"><h3>1. It looks</h3><p>Eight cameras watch the road in every direction, ten times a second.</p></div><div class="card"><h3>2. It understands</h3><p>It works out where the lanes, cars, people, signals and signs are, and how they are moving.</p></div><div class="card"><h3>3. It drives</h3><p>It picks a safe path and speed, then steers, speeds up or brakes.</p></div></div>
+<div class="grid"><div class="card"><h3>1. It looks</h3><p>Cameras watch the road in every direction.</p></div><div class="card"><h3>2. It understands</h3><p>It works out where the lanes, cars, people, signals and signs are, and how they are moving.</p></div><div class="card"><h3>3. It decides</h3><p>It picks a path and a speed, and updates them several times a second.</p></div></div>
 <div class="row"><a href="how-it-works.html" class="btn">How it works and how it learned</a></div>
 </section>
 <footer>
 <div class="wrap">
 <div>
 <p style="color:#fff;font-weight:500">© 2026 Abinesh Haridoss</p>
-<p>A simulation and learning project. Not affiliated with any automaker or employer, and not for use in real vehicles.</p>
+<p>A research and learning project. It has never steered a real car, and it isn't for use in real vehicles. Not affiliated with any automaker or employer.</p>
 </div>
 <div>
-<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Skies and surfaces: <a href="https://polyhaven.com">Poly Haven</a> (CC0). Real road footage: <a href="https://www.argoverse.org/av2.html">Argoverse 2</a> © 2021 Argo AI, LLC (CC BY-NC-SA 4.0) and <a href="https://github.com/commaai/comma2k19">comma2k19</a> by comma.ai.</p>
+<p>Street videos and pictures: <a href="https://www.argoverse.org/av2.html">Argoverse 2</a> © 2021 Argo AI, LLC, cropped and brightened, with our drawings added, shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Highway footage used for learning: <a href="https://github.com/commaai/comma2k19">comma2k19</a> by comma.ai. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).</p>
 </div>
 </div>
 </footer>

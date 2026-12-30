@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How the self-driving car works — Abinesh Haridoss</title>
+<title>How the self-driving system works — Abinesh Haridoss</title>
 <meta name="description" content="How the car sees with eight cameras, decides where to go, and learned to drive, in plain words with charts.">
 <meta name="author" content="Abinesh Haridoss">
 <link rel="canonical" href="https://abinesha312.github.io/Supervised_self_driving/how-it-works.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="How the self-driving car works — Abinesh Haridoss">
+<meta property="og:title" content="How the self-driving system works — Abinesh Haridoss">
 <meta property="og:description" content="How the car sees with eight cameras, decides where to go, and learned to drive, in plain words with charts.">
 <meta property="og:url" content="https://abinesha312.github.io/Supervised_self_driving/how-it-works.html">
-<meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/city.jpg">
+<meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/street.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -33,9 +33,9 @@
 </section>
 </div>
 <section class="wrap sec">
-<h2>Eight cameras, one moment</h2>
-<p class="sub">Ahead, to both sides, behind and far down the road, all taken at the same moment.</p>
-<figure style="margin-top:28px"><img class="shot" src="images/eight-cameras.jpg" width="2560" height="640" alt="Eight pictures taken at the same moment by the simulated car's cameras"><figcaption>Top: left, front, right, far ahead. Bottom: back left, back, back right, wide. These are the realistic pictures made for people. The car itself still gets a simpler version of them.</figcaption></figure>
+<h2>Cameras all around</h2>
+<p class="sub">It looks ahead, to both sides and behind at the same moment.</p>
+<figure style="margin-top:28px"><img class="shot" src="images/cameras.jpg" width="2560" height="960" alt="Seven pictures of a real street taken at the same moment by cameras around a car"><figcaption>A real street in Palo Alto, seen by the seven cameras of the car that recorded it. Our system turns these into the eight views it was built for.</figcaption></figure>
 </section>
 
 <section class="wrap sec">
@@ -63,9 +63,9 @@
 </section></div>
 
 <section class="wrap sec">
-<h2>Six steps from empty streets to real video</h2>
+<h2>Six steps, from simulation to real video</h2>
 <ol class="stages">
-<li><div><h3>1. City streets</h3><p>It learned to stay in its lane, turn, and stop for cars and signals in Dallas.</p></div></li>
+<li><div><h3>1. City streets</h3><p>It learned to stay in its lane, turn, and stop for cars and signals on simulated Dallas streets.</p></div></li>
 <li><div><h3>2. The whole region</h3><p>Suburbs, freeways and highways across Dallas–Fort Worth.</p></div></li>
 <li><div><h3>3. Road signs</h3><p>Stop, all-way stop, yield and speed limit signs.</p></div></li>
 <li><div><h3>4. Things in the way</h3><p>People crossing, broken-down cars and closed lanes. On the same 106 trips, crashes fell from 10 to 2.</p></div></li>
@@ -98,10 +98,10 @@
 <div class="wrap">
 <div>
 <p style="color:#fff;font-weight:500">© 2026 Abinesh Haridoss</p>
-<p>A simulation and learning project. Not affiliated with any automaker or employer, and not for use in real vehicles.</p>
+<p>A research and learning project. It has never steered a real car, and it isn't for use in real vehicles. Not affiliated with any automaker or employer.</p>
 </div>
 <div>
-<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Skies and surfaces: <a href="https://polyhaven.com">Poly Haven</a> (CC0). Real road footage: <a href="https://www.argoverse.org/av2.html">Argoverse 2</a> © 2021 Argo AI, LLC (CC BY-NC-SA 4.0) and <a href="https://github.com/commaai/comma2k19">comma2k19</a> by comma.ai.</p>
+<p>Street videos and pictures: <a href="https://www.argoverse.org/av2.html">Argoverse 2</a> © 2021 Argo AI, LLC, cropped and brightened, with our drawings added, shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Highway footage used for learning: <a href="https://github.com/commaai/comma2k19">comma2k19</a> by comma.ai. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).</p>
 </div>
 </div>
 </footer>

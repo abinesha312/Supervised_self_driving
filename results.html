@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Test results of the self-driving car — Abinesh Haridoss</title>
-<meta name="description" content="The newest tests with videos and charts: 360 trips on clear roads and with obstacles, what it noticed, what it hit, and what it can't do yet.">
+<meta name="description" content="How our system compares with real drivers on real streets, and how it did on 360 simulated trips, with videos and charts.">
 <meta name="author" content="Abinesh Haridoss">
 <link rel="canonical" href="https://abinesha312.github.io/Supervised_self_driving/results.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Test results of the self-driving car — Abinesh Haridoss">
-<meta property="og:description" content="The newest tests with videos and charts: 360 trips on clear roads and with obstacles, what it noticed, what it hit, and what it can't do yet.">
+<meta property="og:description" content="How our system compares with real drivers on real streets, and how it did on 360 simulated trips, with videos and charts.">
 <meta property="og:url" content="https://abinesha312.github.io/Supervised_self_driving/results.html">
-<meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/city.jpg">
+<meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/street.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -29,19 +29,41 @@
 </header>
 <section class="wrap hero">
 <h1>Test results</h1>
-<p class="lead">The newest version, tested on December 30, 2026: 360 simulated trips, all on its own.</p>
-<div class="grid"><div class="kpi"><span class="kpi-lbl">Arrived, clear roads</span><span class="kpi-val">159 of 180</span><span class="kpi-sub">88% of trips, 209 miles</span></div><div class="kpi"><span class="kpi-lbl">Arrived, with obstacles</span><span class="kpi-val">120 of 180</span><span class="kpi-sub">67% of trips, 181 miles</span></div><div class="kpi"><span class="kpi-lbl">Crashed</span><span class="kpi-val">7 of 360</span><span class="kpi-sub">2 on clear roads, 5 with obstacles</span></div><div class="kpi"><span class="kpi-lbl">Red lights run</span><span class="kpi-val">14</span><span class="kpi-sub">8 on clear roads, 6 with obstacles</span></div></div>
+<p class="lead">Two kinds of tests of the newest version: real street video, compared with the person who drove, and 360 trips alone in a computer simulation.</p>
+<div class="grid"><div class="kpi"><span class="kpi-lbl">Real highways</span><span class="kpi-val">6 cm</span><span class="kpi-sub">from the person's path, 20 meters ahead</span></div><div class="kpi"><span class="kpi-lbl">Real city streets</span><span class="kpi-val">62 cm</span><span class="kpi-sub">from the person's path, 20 meters ahead</span></div><div class="kpi"><span class="kpi-lbl">Simulated trips</span><span class="kpi-val">279 of 360</span><span class="kpi-sub">arrived with nobody to help</span></div><div class="kpi"><span class="kpi-lbl">Simulated crashes</span><span class="kpi-val">7 of 360</span><span class="kpi-sub">and 14 red lights run</span></div></div>
 </section>
 </div>
 <section class="wrap sec">
-<h2>See it for yourself</h2>
-<p class="sub">These trips were recorded with the newest version of the car and the simulator. They play at three times real speed.</p>
-<div style="margin-top:28px"><div data-tabs class="picks"><button type="button" class="pick" data-show="res-city" aria-pressed="true">City</button><button type="button" class="pick" data-show="res-obstacles" aria-pressed="false">Obstacles</button><button type="button" class="pick" data-show="res-freeway" aria-pressed="false">Freeway</button></div>
+<h2>On real streets</h2>
+<p class="sub">Real video from three cities. Blue is where our system would drive, white is where the person really went. We picked an easy drive, a junction and a hard one.</p>
+<div style="margin-top:28px"><div data-tabs class="picks"><button type="button" class="pick" data-show="res-street" aria-pressed="true">Busy street</button><button type="button" class="pick" data-show="res-turn" aria-pressed="false">Junction</button><button type="button" class="pick" data-show="res-traffic" aria-pressed="false">Tight traffic</button></div>
 <figure>
-<div id="res-city"><video controls muted playsinline preload=none poster="images/city.jpg" width="1600" height="900" class="shot" aria-label="The car drives toward downtown Fort Worth, following traffic and stopping at signals"><source src="video/city.mp4" type="video/mp4"></video><figcaption>Fort Worth. It follows traffic toward downtown and stops at the signals. First 3 minutes of the trip, shown at 3× speed.</figcaption></div>
-<div id="res-obstacles" hidden><video controls muted playsinline preload=none poster="images/obstacles.jpg" width="1600" height="900" class="shot" aria-label="The car drives through a neighborhood in Allen with people and standing water on the road"><source src="video/obstacles.mp4" type="video/mp4"></video><figcaption>Allen. People step onto the road and there is standing water in one lane. First 3 minutes of the trip, shown at 3× speed.</figcaption></div>
-<div id="res-freeway" hidden><video controls muted playsinline preload=none poster="images/freeway.jpg" width="1600" height="900" class="shot" aria-label="The car turns through two busy junctions and joins Tom Landry Freeway behind slow traffic"><source src="video/freeway.mp4" type="video/mp4"></video><figcaption>Between Arlington and Fort Worth. It takes two junctions, then joins Tom Landry Freeway behind slow traffic. First 3 minutes of the trip, shown at 3× speed.</figcaption></div>
+<div id="res-street"><video controls muted playsinline preload=none poster="images/street.jpg" width="1280" height="720" class="shot" aria-label="Real street in Palo Alto with our system's path drawn in blue and the person's path in white"><source src="video/street.mp4" type="video/mp4"></video><figcaption>Palo Alto. An easy one: our system is about 6 cm away from the person's path on average. Real speed.</figcaption></div>
+<div id="res-turn" hidden><video controls muted playsinline preload=none poster="images/turn.jpg" width="1280" height="720" class="shot" aria-label="Real junction in Washington, D.C. with our system's path drawn in blue and the person's path in white"><source src="video/turn.mp4" type="video/mp4"></video><figcaption>Washington, D.C. A junction with a turn: 39 cm away from the person's path on average. Real speed.</figcaption></div>
+<div id="res-traffic" hidden><video controls muted playsinline preload=none poster="images/traffic.jpg" width="1280" height="720" class="shot" aria-label="Real traffic around a truck in Pittsburgh with our system's path drawn in blue and the person's path in white"><source src="video/traffic.mp4" type="video/mp4"></video><figcaption>Pittsburgh. A hard one: squeezed between trucks, it is about 1 meter away from the person's path on average. That isn't good enough yet. Real speed.</figcaption></div>
 </figure></div>
+<p class="note" style="margin-top:20px">A person is driving in these videos. Our system gets the same camera pictures and the route, and we draw what it would do. It isn't steering. Yellow boxes are cars it notices, and some of them are wrong.</p>
+</section>
+
+<div class="band"><section class="wrap">
+<h2>How close is it to a real driver?</h2>
+<p class="sub">It improved a lot after learning from 3.1 hours of real driving video. But a simple rule that just follows the route, without looking, came even closer. So this isn't proof that it can drive on real roads.</p>
+<div class="grid two">
+<figure class="card-white chart"><h3>Distance from the person's path, 20 meters ahead</h3>
+<div class="legend"><span><i style="background:#8A919C"></i>Before real video</span><span><i style="background:#1F5BFF"></i>Now</span><span><i style="background:#E8A33D"></i>Simple rule, no cameras</span></div>
+<div class="bars"><div class="group"><span class="bn">Highway</span><span class="stack"><span class="bt" tabindex="0" data-tip="Highway, before real video: 63 cm"><i style="width:63.0%;background:#8A919C"></i><b>63 cm</b></span><span class="bt" tabindex="0" data-tip="Highway, now: 6 cm"><i style="width:6.1%;background:#1F5BFF"></i><b>6 cm</b></span><span class="bt" tabindex="0" data-tip="Highway, simple rule, no cameras: 2 cm"><i style="width:2.0%;background:#E8A33D"></i><b>2 cm</b></span></span></div><div class="group"><span class="bn">City</span><span class="stack"><span class="bt" tabindex="0" data-tip="City, before real video: 101 cm"><i style="width:100.0%;background:#8A919C"></i><b>101 cm</b></span><span class="bt" tabindex="0" data-tip="City, now: 62 cm"><i style="width:62.0%;background:#1F5BFF"></i><b>62 cm</b></span><span class="bt" tabindex="0" data-tip="City, simple rule, no cameras: 23 cm"><i style="width:23.2%;background:#E8A33D"></i><b>23 cm</b></span></span></div></div>
+<figcaption>Lower is better. The route was cut from the real drive, which helps the simple rule.</figcaption></figure>
+<figure class="card-white chart"><h3>Speed difference after 2 seconds</h3>
+<div class="legend"><span><i style="background:#8A919C"></i>Before real video</span><span><i style="background:#1F5BFF"></i>Now</span><span><i style="background:#E8A33D"></i>Simple rule, no cameras</span></div>
+<div class="bars"><div class="group"><span class="bn">Highway</span><span class="stack"><span class="bt" tabindex="0" data-tip="Highway, before real video: 9.6 mph"><i style="width:100.0%;background:#8A919C"></i><b>9.6 mph</b></span><span class="bt" tabindex="0" data-tip="Highway, now: 0.9 mph"><i style="width:9.4%;background:#1F5BFF"></i><b>0.9 mph</b></span><span class="bt" tabindex="0" data-tip="Highway, simple rule, no cameras: 0.8 mph"><i style="width:8.3%;background:#E8A33D"></i><b>0.8 mph</b></span></span></div><div class="group"><span class="bn">City</span><span class="stack"><span class="bt" tabindex="0" data-tip="City, before real video: 4.9 mph"><i style="width:51.0%;background:#8A919C"></i><b>4.9 mph</b></span><span class="bt" tabindex="0" data-tip="City, now: 2.4 mph"><i style="width:25.0%;background:#1F5BFF"></i><b>2.4 mph</b></span><span class="bt" tabindex="0" data-tip="City, simple rule, no cameras: 2.5 mph"><i style="width:26.0%;background:#E8A33D"></i><b>2.5 mph</b></span></span></div></div>
+<figcaption>Lower is better.</figcaption></figure>
+</div>
+<p class="note">Highway: 3,000 moments. City: 2,587 moments. None of these drives were used for learning, but about a third of the city moments it learned from were filmed within 200 meters of a test drive.</p>
+</section></div>
+
+<section class="wrap" style="padding-top:96px">
+<h2>Driving alone, in a computer simulation</h2>
+<p class="sub">Everything below was measured on a computer, not on real roads. The road map is the real Dallas–Fort Worth. The car, the traffic and the obstacles are simulated.</p>
 </section>
 
 <section class="wrap sec">
@@ -99,30 +121,19 @@
 <p class="note">The newest version is the fourth. On the 360 trips, crashes went from 10 to 7 and red lights run from 19 to 14, but trips that arrived went from 284 to 279. Differences this small can be chance.</p>
 </section>
 
-<div class="band"><section class="wrap">
-<h2>Real roads: not proven yet</h2>
-<p class="sub">The newest version also learned from 3.1 hours of real driving video. We compared its path with the real driver's. It improved a lot, but a simple rule that just follows the route, without looking, came even closer. So this doesn't show yet that it can drive on real roads.</p>
-<div style="margin-top:32px;max-width:760px">
-<figure class="card-white chart"><h3>Distance from the real driver's path, 20 meters ahead</h3>
-<div class="legend"><span><i style="background:#8A919C"></i>Before real video</span><span><i style="background:#1F5BFF"></i>After real video</span><span><i style="background:#E8A33D"></i>Simple rule, no cameras</span></div>
-<div class="bars"><div class="group"><span class="bn">Highway</span><span class="stack"><span class="bt" tabindex="0" data-tip="Highway, before real video: 63 cm"><i style="width:63.0%;background:#8A919C"></i><b>63 cm</b></span><span class="bt" tabindex="0" data-tip="Highway, after real video: 6 cm"><i style="width:6.1%;background:#1F5BFF"></i><b>6 cm</b></span><span class="bt" tabindex="0" data-tip="Highway, simple rule, no cameras: 2 cm"><i style="width:2.0%;background:#E8A33D"></i><b>2 cm</b></span></span></div><div class="group"><span class="bn">City</span><span class="stack"><span class="bt" tabindex="0" data-tip="City, before real video: 101 cm"><i style="width:100.0%;background:#8A919C"></i><b>101 cm</b></span><span class="bt" tabindex="0" data-tip="City, after real video: 62 cm"><i style="width:62.0%;background:#1F5BFF"></i><b>62 cm</b></span><span class="bt" tabindex="0" data-tip="City, simple rule, no cameras: 23 cm"><i style="width:23.2%;background:#E8A33D"></i><b>23 cm</b></span></span></div></div>
-<figcaption>Lower is better. The route was cut from the real drive, which helps the simple rule.</figcaption></figure>
-</div>
-</section></div>
-
 <section class="wrap sec last">
 <h2>What it can't do yet</h2>
-<div class="grid"><div class="card"><h3>Read every red light</h3><p>It ran 14 red lights in 360 trips. This is one of the most important things to fix.</p></div><div class="card"><h3>Keep moving in heavy traffic</h3><p>With obstacles and heavy traffic, only 24 of 60 trips arrived in time.</p></div><div class="card"><h3>Handle fast freeways with obstacles</h3><p>In a separate test of 24 hard freeway trips, the version before arrived 16 times and crashed 5 times.</p></div><div class="card"><h3>Drive at night or in rain</h3><p>Every test so far was in dry daylight.</p></div></div>
+<div class="grid"><div class="card"><h3>Drive a real car</h3><p>It has only watched real drives. It has never steered a real car.</p></div><div class="card"><h3>Read every red light</h3><p>It ran 14 red lights in 360 simulated trips. This is one of the most important things to fix.</p></div><div class="card"><h3>Keep moving in heavy traffic</h3><p>With obstacles and heavy traffic, only 24 of 60 trips arrived in time.</p></div><div class="card"><h3>Drive at night or in rain</h3><p>Every test so far was in dry daylight.</p></div></div>
 <p class="note">The map helps the car in the simulator: it gives the route, the lanes and the places to stop.</p>
 </section>
 <footer>
 <div class="wrap">
 <div>
 <p style="color:#fff;font-weight:500">© 2026 Abinesh Haridoss</p>
-<p>A simulation and learning project. Not affiliated with any automaker or employer, and not for use in real vehicles.</p>
+<p>A research and learning project. It has never steered a real car, and it isn't for use in real vehicles. Not affiliated with any automaker or employer.</p>
 </div>
 <div>
-<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Skies and surfaces: <a href="https://polyhaven.com">Poly Haven</a> (CC0). Real road footage: <a href="https://www.argoverse.org/av2.html">Argoverse 2</a> © 2021 Argo AI, LLC (CC BY-NC-SA 4.0) and <a href="https://github.com/commaai/comma2k19">comma2k19</a> by comma.ai.</p>
+<p>Street videos and pictures: <a href="https://www.argoverse.org/av2.html">Argoverse 2</a> © 2021 Argo AI, LLC, cropped and brightened, with our drawings added, shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Highway footage used for learning: <a href="https://github.com/commaai/comma2k19">comma2k19</a> by comma.ai. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).</p>
 </div>
 </div>
 </footer>
