@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test results of the self-driving network — Abinesh Haridoss</title>
-<meta name="description" content="Every main test: 108 trips across Dallas–Fort Worth, 12 trips between cities, obstacles and eight cameras, with crashes, red lights and what still fails.">
+<title>Test results of the self-driving car — Abinesh Haridoss</title>
+<meta name="description" content="The newest tests with videos and charts: 360 trips on clear roads and with obstacles, what it noticed, what it hit, and what it can't do yet.">
 <meta name="author" content="Abinesh Haridoss">
 <link rel="canonical" href="https://abinesha312.github.io/Supervised_self_driving/results.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Test results of the self-driving network — Abinesh Haridoss">
-<meta property="og:description" content="Every main test: 108 trips across Dallas–Fort Worth, 12 trips between cities, obstacles and eight cameras, with crashes, red lights and what still fails.">
+<meta property="og:title" content="Test results of the self-driving car — Abinesh Haridoss">
+<meta property="og:description" content="The newest tests with videos and charts: 360 trips on clear roads and with obstacles, what it noticed, what it hit, and what it can't do yet.">
 <meta property="og:url" content="https://abinesha312.github.io/Supervised_self_driving/results.html">
 <meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/city.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,80 +22,98 @@
 <a href="./" class="name">Abinesh Haridoss</a>
 <nav aria-label="Pages">
 <a href="./">Home</a>
-<a href="training.html">Training</a>
+<a href="how-it-works.html">How it works</a>
 <a href="results.html" aria-current=page>Results</a>
 <a href="access.html">Code access</a>
 </nav>
 </header>
 <section class="wrap hero">
 <h1>Test results</h1>
-<p class="lead">In every test here, the network drove alone in the simulator, on trips that were never used for training. Nobody took over.</p>
-<div class="grid" style="margin-top:48px">
-<div class="kpi"><span class="kpi-lbl">Finished</span><span class="kpi-val">91 of 108</span><span class="kpi-sub">Main test, 116 miles</span></div>
-<div class="kpi"><span class="kpi-lbl">Crashed</span><span class="kpi-val">12</span><span class="kpi-sub">Half of them on new freeways</span></div>
-<div class="kpi"><span class="kpi-lbl">Red lights run</span><span class="kpi-val">10</span><span class="kpi-sub">In the same test</span></div>
-<div class="kpi"><span class="kpi-lbl">Stop signs run</span><span class="kpi-val">0</span><span class="kpi-sub">Out of 46</span></div>
-</div>
+<p class="lead">The newest version, tested on December 30, 2026: 360 simulated trips, all on its own.</p>
+<div class="grid"><div class="kpi"><span class="kpi-lbl">Arrived, clear roads</span><span class="kpi-val">159 of 180</span><span class="kpi-sub">88% of trips, 209 miles</span></div><div class="kpi"><span class="kpi-lbl">Arrived, with obstacles</span><span class="kpi-val">120 of 180</span><span class="kpi-sub">67% of trips, 181 miles</span></div><div class="kpi"><span class="kpi-lbl">Crashed</span><span class="kpi-val">7 of 360</span><span class="kpi-sub">2 on clear roads, 5 with obstacles</span></div><div class="kpi"><span class="kpi-lbl">Red lights run</span><span class="kpi-val">14</span><span class="kpi-sub">8 on clear roads, 6 with obstacles</span></div></div>
 </section>
 </div>
 <section class="wrap sec">
-<h2>Main test: 108 trips</h2>
-<p class="sub">The camera network after stage 3. “New” means that the place was kept out of training completely. Known streets were used in training, but these trips were not.</p>
-<div class="scroll"><table class="t"><thead><tr><th scope="col">Roads</th><th scope="col" class=n>Trips</th><th scope="col" class=n>Finished</th><th scope="col" class=n>Crashed</th><th scope="col" class=n>Too slow</th><th scope="col" class=n>Left the route</th><th scope="col" class=n>Red lights run</th></tr></thead><tbody>
-<tr><th scope="row">New streets</th><td class=n>48</td><td class=n>42 (88%)</td><td class=n>4</td><td class=n>2</td><td class=n>0</td><td class=n>6</td></tr>
-<tr><th scope="row">Known streets</th><td class=n>24</td><td class=n>19 (79%)</td><td class=n>2</td><td class=n>1</td><td class=n>2</td><td class=n>1</td></tr>
-<tr><th scope="row">New freeways</th><td class=n>24</td><td class=n>18 (75%)</td><td class=n>6</td><td class=n>0</td><td class=n>0</td><td class=n>2</td></tr>
-<tr><th scope="row">New highways</th><td class=n>12</td><td class=n>12 (100%)</td><td class=n>0</td><td class=n>0</td><td class=n>0</td><td class=n>1</td></tr>
-<tr class=sum><th scope="row">All</th><td class=n>108</td><td class=n>91 (84%)</td><td class=n>12</td><td class=n>3</td><td class=n>2</td><td class=n>10</td></tr>
-</tbody></table></div>
-<p class="note">A trip was too slow if it took more than 10 simulated minutes.</p>
-<figure class="card-white" style="margin-top:24px;max-width:640px"><h3>Busy traffic is harder</h3>
-<svg viewBox="0 0 560 110" role="img" aria-label="Trips finished by traffic: light 34 of 36, normal 32 of 36, heavy 25 of 36" style="display:block;width:100%;height:auto;margin-top:16px"><text x="150" y="23" text-anchor="end" font-size="13" fill="#16181B">Light traffic</text><rect x="160" y="9" width="283.3" height="20" rx="3" fill="#1F5BFF"/><text x="451.3" y="23" font-size="13" fill="#4A4F57">34 of 36</text><text x="150" y="57" text-anchor="end" font-size="13" fill="#16181B">Normal traffic</text><rect x="160" y="43" width="266.7" height="20" rx="3" fill="#1F5BFF"/><text x="434.7" y="57" font-size="13" fill="#4A4F57">32 of 36</text><text x="150" y="91" text-anchor="end" font-size="13" fill="#16181B">Heavy traffic</text><rect x="160" y="77" width="208.3" height="20" rx="3" fill="#1F5BFF"/><text x="376.3" y="91" font-size="13" fill="#4A4F57">25 of 36</text></svg>
-<figcaption>Trips finished, from the same 108.</figcaption></figure>
+<h2>See it for yourself</h2>
+<p class="sub">These trips were recorded with the newest version of the car and the simulator. They play at three times real speed.</p>
+<div style="margin-top:28px"><div data-tabs class="picks"><button type="button" class="pick" data-show="res-city" aria-pressed="true">City</button><button type="button" class="pick" data-show="res-obstacles" aria-pressed="false">Obstacles</button><button type="button" class="pick" data-show="res-freeway" aria-pressed="false">Freeway</button></div>
+<figure>
+<div id="res-city"><video controls muted playsinline preload=none poster="images/city.jpg" width="1600" height="900" class="shot" aria-label="The car drives toward downtown Fort Worth, following traffic and stopping at signals"><source src="video/city.mp4" type="video/mp4"></video><figcaption>Fort Worth. It follows traffic toward downtown and stops at the signals. First 3 minutes of the trip, shown at 3× speed.</figcaption></div>
+<div id="res-obstacles" hidden><video controls muted playsinline preload=none poster="images/obstacles.jpg" width="1600" height="900" class="shot" aria-label="The car drives through a neighborhood in Allen with people and standing water on the road"><source src="video/obstacles.mp4" type="video/mp4"></video><figcaption>Allen. People step onto the road and there is standing water in one lane. First 3 minutes of the trip, shown at 3× speed.</figcaption></div>
+<div id="res-freeway" hidden><video controls muted playsinline preload=none poster="images/freeway.jpg" width="1600" height="900" class="shot" aria-label="The car turns through two busy junctions and joins Tom Landry Freeway behind slow traffic"><source src="video/freeway.mp4" type="video/mp4"></video><figcaption>Between Arlington and Fort Worth. It takes two junctions, then joins Tom Landry Freeway behind slow traffic. First 3 minutes of the trip, shown at 3× speed.</figcaption></div>
+</figure></div>
 </section>
 
 <section class="wrap sec">
-<h2>Between cities: 8 of 12</h2>
-<p class="sub">Long trips over freeways with the stage 2 network. The rule-based teacher finished all 12 without running a red light.</p>
-<div class="scroll"><table class="t"><thead><tr><th scope="col">Trip</th><th scope="col" class=n>Miles</th><th scope="col">Result</th></tr></thead><tbody>
-<tr><th scope="row">The Colony to Irving</th><td class=n>25.3</td><td>Finished</td></tr>
-<tr><th scope="row">Irving to Richardson</th><td class=n>20.8</td><td>Finished</td></tr>
-<tr><th scope="row">Dallas to Plano</th><td class=n>18.8</td><td>Finished</td></tr>
-<tr><th scope="row">Garland to Dallas</th><td class=n>18.5</td><td>Finished</td></tr>
-<tr><th scope="row">Dallas to Irving</th><td class=n>13.8</td><td>Finished</td></tr>
-<tr><th scope="row">Irving to Dallas</th><td class=n>13.5</td><td>Finished, ran 1 red light</td></tr>
-<tr><th scope="row">NorthPark to Richardson</th><td class=n>7.5</td><td>Finished, ran 1 red light</td></tr>
-<tr><th scope="row">Grand Prairie to Arlington</th><td class=n>6.7</td><td>Finished</td></tr>
-<tr><th scope="row">Richardson to Carrollton</th><td class=n>17.4</td><td>Crashed after 62%</td></tr>
-<tr><th scope="row">Richardson to Dallas</th><td class=n>13.9</td><td>Crashed after 94%, ran 1 red light</td></tr>
-<tr><th scope="row">Carrollton to The Colony</th><td class=n>13.2</td><td>Crashed after 51%</td></tr>
-<tr><th scope="row">Addison to Farmers Branch</th><td class=n>8.4</td><td>Left the route after 35%</td></tr>
-</tbody></table></div>
+<h2>How the trips ended</h2>
+<p class="sub">Most trips that failed weren't crashes. The car was too careful and ran out of its 10 minutes.</p>
+<div class="card-white" style="margin-top:32px"><div class="outcome"><p class="oh"><strong>Clear roads:</strong> 159 of 180 trips arrived</p><div class="whole" role="img" aria-label="Arrived 159, Ran out of time 18, Crashed 2, Left the route 1"><i tabindex="0" data-tip="Arrived: 159 of 180 trips" style="flex:159 0 0;background:#1F5BFF;">159</i><i tabindex="0" data-tip="Ran out of time: 18 of 180 trips" style="flex:18 0 0;background:#E8A33D;color:#0b0b0b">18</i><i tabindex="0" data-tip="Crashed: 2 of 180 trips" style="flex:2 0 0;background:#D64545;"></i><i tabindex="0" data-tip="Left the route: 1 of 180 trips" style="flex:1 0 0;background:#8A919C;"></i></div><div class="legend"><span><i style="background:#1F5BFF"></i>Arrived</span><span><i style="background:#E8A33D"></i>Ran out of time</span><span><i style="background:#D64545"></i>Crashed 2</span><span><i style="background:#8A919C"></i>Left the route 1</span></div></div><div class="outcome"><p class="oh"><strong>With obstacles:</strong> 120 of 180 trips arrived</p><div class="whole" role="img" aria-label="Arrived 120, Ran out of time 53, Crashed 5, Left the route 2"><i tabindex="0" data-tip="Arrived: 120 of 180 trips" style="flex:120 0 0;background:#1F5BFF;">120</i><i tabindex="0" data-tip="Ran out of time: 53 of 180 trips" style="flex:53 0 0;background:#E8A33D;color:#0b0b0b">53</i><i tabindex="0" data-tip="Crashed: 5 of 180 trips" style="flex:5 0 0;background:#D64545;"></i><i tabindex="0" data-tip="Left the route: 2 of 180 trips" style="flex:2 0 0;background:#8A919C;"></i></div><div class="legend"><span><i style="background:#1F5BFF"></i>Arrived</span><span><i style="background:#E8A33D"></i>Ran out of time</span><span><i style="background:#D64545"></i>Crashed 5</span><span><i style="background:#8A919C"></i>Left the route 2</span></div></div></div>
+<div class="grid two">
+<figure class="card-white chart"><h3>Busy roads are harder</h3>
+<div class="legend"><span><i style="background:#1F5BFF"></i>Clear roads</span><span><i style="background:#E8A33D"></i>With obstacles</span></div>
+<div class="bars"><div class="group"><span class="bn">Light traffic</span><span class="stack"><span class="bt" tabindex="0" data-tip="Light traffic, clear roads: 56 of 60 trips"><i style="width:93.3%;background:#1F5BFF"></i><b>93%</b></span><span class="bt" tabindex="0" data-tip="Light traffic, with obstacles: 50 of 60 trips"><i style="width:83.3%;background:#E8A33D"></i><b>83%</b></span></span></div><div class="group"><span class="bn">Normal traffic</span><span class="stack"><span class="bt" tabindex="0" data-tip="Normal traffic, clear roads: 57 of 60 trips"><i style="width:95.0%;background:#1F5BFF"></i><b>95%</b></span><span class="bt" tabindex="0" data-tip="Normal traffic, with obstacles: 46 of 60 trips"><i style="width:76.7%;background:#E8A33D"></i><b>77%</b></span></span></div><div class="group"><span class="bn">Heavy traffic</span><span class="stack"><span class="bt" tabindex="0" data-tip="Heavy traffic, clear roads: 46 of 60 trips"><i style="width:76.7%;background:#1F5BFF"></i><b>77%</b></span><span class="bt" tabindex="0" data-tip="Heavy traffic, with obstacles: 24 of 60 trips"><i style="width:40.0%;background:#E8A33D"></i><b>40%</b></span></span></div></div>
+<figcaption>Trips that arrived. In heavy traffic with obstacles, more than half ran out of time.</figcaption></figure>
+<figure class="card-white chart"><h3>Where it drives best</h3>
+<div class="legend"><span><i style="background:#1F5BFF"></i>Clear roads</span><span><i style="background:#E8A33D"></i>With obstacles</span></div>
+<div class="bars"><div class="group"><span class="bn">New streets</span><span class="stack"><span class="bt" tabindex="0" data-tip="New streets, clear roads: 72 of 80 trips"><i style="width:90.0%;background:#1F5BFF"></i><b>90%</b></span><span class="bt" tabindex="0" data-tip="New streets, with obstacles: 56 of 80 trips"><i style="width:70.0%;background:#E8A33D"></i><b>70%</b></span></span></div><div class="group"><span class="bn">Known streets</span><span class="stack"><span class="bt" tabindex="0" data-tip="Known streets, clear roads: 35 of 40 trips"><i style="width:87.5%;background:#1F5BFF"></i><b>88%</b></span><span class="bt" tabindex="0" data-tip="Known streets, with obstacles: 26 of 40 trips"><i style="width:65.0%;background:#E8A33D"></i><b>65%</b></span></span></div><div class="group"><span class="bn">New freeways</span><span class="stack"><span class="bt" tabindex="0" data-tip="New freeways, clear roads: 32 of 40 trips"><i style="width:80.0%;background:#1F5BFF"></i><b>80%</b></span><span class="bt" tabindex="0" data-tip="New freeways, with obstacles: 25 of 40 trips"><i style="width:62.5%;background:#E8A33D"></i><b>62%</b></span></span></div><div class="group"><span class="bn">New highways</span><span class="stack"><span class="bt" tabindex="0" data-tip="New highways, clear roads: 20 of 20 trips"><i style="width:100.0%;background:#1F5BFF"></i><b>100%</b></span><span class="bt" tabindex="0" data-tip="New highways, with obstacles: 13 of 20 trips"><i style="width:65.0%;background:#E8A33D"></i><b>65%</b></span></span></div></div>
+<figcaption>Trips that arrived. “New” roads were kept out of its practice, apart from about half of one freeway.</figcaption></figure>
+</div>
+<details class="numbers"><summary>Show the numbers</summary><div class="scroll"><table class="t"><thead><tr><th scope="col">Roads</th><th scope="col" class=n>Trips</th><th scope="col" class=n>Arrived, clear</th><th scope="col" class=n>Arrived, obstacles</th></tr></thead><tbody><tr><th scope="row">New streets</th><td class=n>80</td><td class=n>72</td><td class=n>56</td></tr><tr><th scope="row">Known streets</th><td class=n>40</td><td class=n>35</td><td class=n>26</td></tr><tr><th scope="row">New freeways</th><td class=n>40</td><td class=n>32</td><td class=n>25</td></tr><tr><th scope="row">New highways</th><td class=n>20</td><td class=n>20</td><td class=n>13</td></tr></tbody></table></div></details>
 </section>
 
 <div class="band"><section class="wrap">
-<h2>Obstacles and eight cameras</h2>
-<p class="sub">These newer networks are still being tested and haven't replaced the main one.</p>
-<div class="scroll"><table class="t"><thead><tr><th scope="col">Test</th><th scope="col" class=n>Trips</th><th scope="col" class=n>Finished</th><th scope="col" class=n>Crashed</th><th scope="col">What happened</th></tr></thead><tbody>
-<tr><th scope="row">Stage 3 network, no obstacles</th><td class=n>106</td><td class=n>—</td><td class=n>10</td><td>The comparison for the next row</td></tr>
-<tr><th scope="row">Obstacle network, same trips</th><td class=n>106</td><td class=n>96 (91%)</td><td class=n>2</td><td>Clearly fewer crashes, but just as many trips with a red light run (7)</td></tr>
-<tr><th scope="row">Obstacle network, with obstacles</th><td class=n>100</td><td class=n>43 (43%)</td><td class=n>6</td><td>50 trips ran out of time, mostly waiting</td></tr>
-<tr><th scope="row">Eight cameras, before training</th><td class=n>54</td><td class=n>13 (24%)</td><td class=n>24</td><td>Hard trips with many obstacles</td></tr>
-<tr><th scope="row">Eight cameras, round 2</th><td class=n>54</td><td class=n>18 (33%)</td><td class=n>4</td><td>29 trips ran out of time</td></tr>
-<tr><th scope="row">Eight cameras, round 3</th><td class=n>54</td><td class=n>36 (67%)</td><td class=n>1</td><td>Also used improved driving code</td></tr>
-<tr><th scope="row">Eight cameras, final hard test</th><td class=n>180</td><td class=n>122 (68%)</td><td class=n>10</td><td>46 ran out of time. Half the crashes hit debris</td></tr>
-</tbody></table></div>
+<h2>What got in its way</h2>
+<p class="sub">It met 832 people, animals and objects on 180 trips. It hit four of them: two pieces of debris, a pothole and a cone. The fifth crash was with something else.</p>
+<div class="grid two">
+<figure class="card-white chart" style="--name:150px"><h3>What it met</h3>
+<div class="bars"><div class="bar" tabindex="0" data-tip="People: met 303, hit 0"><span class="bn">People</span><span class="bt"><i style="width:100.0%"></i><b>303</b></span></div><div class="bar" tabindex="0" data-tip="Animals: met 289, hit 0"><span class="bn">Animals</span><span class="bt"><i style="width:95.4%"></i><b>289</b></span></div><div class="bar" tabindex="0" data-tip="Road debris: met 53, hit 2"><span class="bn">Road debris</span><span class="bt"><i style="width:17.5%"></i><b>53</b></span></div><div class="bar" tabindex="0" data-tip="Broken-down cars: met 51, hit 0"><span class="bn">Broken-down cars</span><span class="bt"><i style="width:16.8%"></i><b>51</b></span></div><div class="bar" tabindex="0" data-tip="Potholes: met 51, hit 1"><span class="bn">Potholes</span><span class="bt"><i style="width:16.8%"></i><b>51</b></span></div><div class="bar" tabindex="0" data-tip="Standing water: met 49, hit 0"><span class="bn">Standing water</span><span class="bt"><i style="width:16.2%"></i><b>49</b></span></div><div class="bar" tabindex="0" data-tip="Groups of cones: met 36, hit 1"><span class="bn">Groups of cones</span><span class="bt"><i style="width:11.9%"></i><b>36</b></span></div></div>
+<figcaption>Number met in the test with obstacles.</figcaption></figure>
+<figure class="card-white chart" style="--name:150px"><h3>What it notices</h3>
+<div class="bars"><div class="bar" tabindex="0" data-tip="Cones: 98.3%"><span class="bn">Cones</span><span class="bt"><i style="width:98.3%"></i><b>98.3%</b></span></div><div class="bar" tabindex="0" data-tip="People: 97.6%"><span class="bn">People</span><span class="bt"><i style="width:97.6%"></i><b>97.6%</b></span></div><div class="bar" tabindex="0" data-tip="Red lights: 96.9%"><span class="bn">Red lights</span><span class="bt"><i style="width:96.9%"></i><b>96.9%</b></span></div><div class="bar" tabindex="0" data-tip="Animals: 94.3%"><span class="bn">Animals</span><span class="bt"><i style="width:94.3%"></i><b>94.3%</b></span></div><div class="bar" tabindex="0" data-tip="Debris: 91.7%"><span class="bn">Debris</span><span class="bt"><i style="width:91.7%"></i><b>91.7%</b></span></div><div class="bar" tabindex="0" data-tip="Other cars: 84.8%"><span class="bn">Other cars</span><span class="bt"><i style="width:84.8%"></i><b>84.8%</b></span></div><div class="bar" tabindex="0" data-tip="Road signs: 70.6%"><span class="bn">Road signs</span><span class="bt"><i style="width:70.6%"></i><b>70.6%</b></span></div></div>
+<figcaption>How often it noticed each thing while it was in view, in the test with obstacles.</figcaption></figure>
+</div>
+<details class="numbers"><summary>Show the numbers</summary><div class="scroll"><table class="t"><thead><tr><th scope="col">In the way</th><th scope="col" class=n>Met</th><th scope="col" class=n>Hit</th></tr></thead><tbody><tr><th scope="row">People</th><td class=n>303</td><td class=n>0</td></tr><tr><th scope="row">Animals</th><td class=n>289</td><td class=n>0</td></tr><tr><th scope="row">Road debris</th><td class=n>53</td><td class=n>2</td></tr><tr><th scope="row">Broken-down cars</th><td class=n>51</td><td class=n>0</td></tr><tr><th scope="row">Potholes</th><td class=n>51</td><td class=n>1</td></tr><tr><th scope="row">Standing water</th><td class=n>49</td><td class=n>0</td></tr><tr><th scope="row">Groups of cones</th><td class=n>36</td><td class=n>1</td></tr></tbody></table></div></details>
+</section></div>
+
+<section class="wrap sec">
+<h2>What slows it down</h2>
+<div class="grid two">
+<figure class="card-white chart" style="--name:190px"><h3>Where it spends its waiting time</h3>
+<div class="bars"><div class="bar" tabindex="0" data-tip="Behind other cars: 234 minutes"><span class="bn">Behind other cars</span><span class="bt"><i style="width:100.2%"></i><b>234 min</b></span></div><div class="bar" tabindex="0" data-tip="At red lights: 91 minutes"><span class="bn">At red lights</span><span class="bt"><i style="width:39.0%"></i><b>91 min</b></span></div><div class="bar" tabindex="0" data-tip="For something that isn't there: 79 minutes"><span class="bn">For something that isn't there</span><span class="bt"><i style="width:33.8%"></i><b>79 min</b></span></div><div class="bar" tabindex="0" data-tip="At cones: 12 minutes"><span class="bn">At cones</span><span class="bt"><i style="width:5.1%"></i><b>12 min</b></span></div><div class="bar" tabindex="0" data-tip="Other reasons: 13 minutes"><span class="bn">Other reasons</span><span class="bt"><i style="width:5.6%"></i><b>13 min</b></span></div><div class="bar" tabindex="0" data-tip="At debris: 6 minutes"><span class="bn">At debris</span><span class="bt"><i style="width:2.6%"></i><b>6 min</b></span></div></div>
+<figcaption>All 180 trips with obstacles together. Waiting for something that isn't there is a mistake we want to fix.</figcaption></figure>
+<div class="card"><h3>Careful, sometimes too careful</h3><p>Most waiting is normal: other cars and red lights. But it also stood for 79 minutes with nothing in the way, about 18% of all its waiting. The version before did this about half as long.</p><p>About one in four times it reported a red light, there wasn't one for its lane. That makes it stop too often, and it still ran 14 red lights.</p></div>
+</div>
+</section>
+
+<section class="wrap sec">
+<h2>Is it getting better?</h2>
+<p class="sub">Yes, since the first eight-camera version. The newest step is too small to tell.</p>
+<div class="grid two">
+<figure class="card-white chart" style="--name:130px"><h3>Trips that arrived, of the same 54 hard trips</h3>
+<div class="bars"><div class="bar" tabindex="0" data-tip="First version: 13"><span class="bn">First version</span><span class="bt"><i style="width:24.1%"></i><b>13</b></span></div><div class="bar" tabindex="0" data-tip="Second version: 18"><span class="bn">Second version</span><span class="bt"><i style="width:33.3%"></i><b>18</b></span></div><div class="bar" tabindex="0" data-tip="Third version: 36"><span class="bn">Third version</span><span class="bt"><i style="width:66.7%"></i><b>36</b></span></div></div>
+<figcaption>The car's driving rules and the simulator also improved before the third version.</figcaption></figure>
+<figure class="card-white chart" style="--name:130px"><h3>Crashes on those 54 trips</h3>
+<div class="bars"><div class="bar" tabindex="0" data-tip="First version: 24"><span class="bn">First version</span><span class="bt"><i style="width:44.4%"></i><b>24</b></span></div><div class="bar" tabindex="0" data-tip="Second version: 4"><span class="bn">Second version</span><span class="bt"><i style="width:7.4%"></i><b>4</b></span></div><div class="bar" tabindex="0" data-tip="Third version: 1"><span class="bn">Third version</span><span class="bt"><i style="width:1.9%"></i><b>1</b></span></div></div>
+<figcaption>Same trips, lower is better.</figcaption></figure>
+</div>
+<p class="note">The newest version is the fourth. On the 360 trips, crashes went from 10 to 7 and red lights run from 19 to 14, but trips that arrived went from 284 to 279. Differences this small can be chance.</p>
+</section>
+
+<div class="band"><section class="wrap">
+<h2>Real roads: not proven yet</h2>
+<p class="sub">The newest version also learned from 3.1 hours of real driving video. We compared its path with the real driver's. It improved a lot, but a simple rule that just follows the route, without looking, came even closer. So this doesn't show yet that it can drive on real roads.</p>
+<div style="margin-top:32px;max-width:760px">
+<figure class="card-white chart"><h3>Distance from the real driver's path, 20 meters ahead</h3>
+<div class="legend"><span><i style="background:#8A919C"></i>Before real video</span><span><i style="background:#1F5BFF"></i>After real video</span><span><i style="background:#E8A33D"></i>Simple rule, no cameras</span></div>
+<div class="bars"><div class="group"><span class="bn">Highway</span><span class="stack"><span class="bt" tabindex="0" data-tip="Highway, before real video: 63 cm"><i style="width:63.0%;background:#8A919C"></i><b>63 cm</b></span><span class="bt" tabindex="0" data-tip="Highway, after real video: 6 cm"><i style="width:6.1%;background:#1F5BFF"></i><b>6 cm</b></span><span class="bt" tabindex="0" data-tip="Highway, simple rule, no cameras: 2 cm"><i style="width:2.0%;background:#E8A33D"></i><b>2 cm</b></span></span></div><div class="group"><span class="bn">City</span><span class="stack"><span class="bt" tabindex="0" data-tip="City, before real video: 101 cm"><i style="width:100.0%;background:#8A919C"></i><b>101 cm</b></span><span class="bt" tabindex="0" data-tip="City, after real video: 62 cm"><i style="width:62.0%;background:#1F5BFF"></i><b>62 cm</b></span><span class="bt" tabindex="0" data-tip="City, simple rule, no cameras: 23 cm"><i style="width:23.2%;background:#E8A33D"></i><b>23 cm</b></span></span></div></div>
+<figcaption>Lower is better. The route was cut from the real drive, which helps the simple rule.</figcaption></figure>
+</div>
 </section></div>
 
 <section class="wrap sec last">
 <h2>What it can't do yet</h2>
-<div class="grid">
-<div class="card"><h3>Read every red light</h3><p>It sometimes sees a red light as green. This is one of the most important things left to fix.</p></div>
-<div class="card"><h3>Join busy freeways safely</h3><p>It doesn't always give way to faster cars coming from behind.</p></div>
-<div class="card"><h3>Get past every obstacle</h3><p>It often waits too long, and it can still hit debris, animals or potholes.</p></div>
-<div class="card"><h3>Handle real roads</h3><p>It hasn't trained on real video yet, or on night, rain or glare.</p></div>
-</div>
-<p class="note">The simulator also helps: the map gives the network its route, lanes and stop lines.</p>
+<div class="grid"><div class="card"><h3>Read every red light</h3><p>It ran 14 red lights in 360 trips. This is one of the most important things to fix.</p></div><div class="card"><h3>Keep moving in heavy traffic</h3><p>With obstacles and heavy traffic, only 24 of 60 trips arrived in time.</p></div><div class="card"><h3>Handle fast freeways with obstacles</h3><p>In a separate test of 24 hard freeway trips, the version before arrived 16 times and crashed 5 times.</p></div><div class="card"><h3>Drive at night or in rain</h3><p>Every test so far was in dry daylight.</p></div></div>
+<p class="note">The map helps the car in the simulator: it gives the route, the lanes and the places to stop.</p>
 </section>
 <footer>
 <div class="wrap">
@@ -104,9 +122,10 @@
 <p>A simulation and learning project. Not affiliated with any automaker or employer, and not for use in real vehicles.</p>
 </div>
 <div>
-<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Real street footage: <a href="https://www.argoverse.org/av2.html">Argoverse 2</a> © 2021 Argo AI, LLC (CC BY-NC-SA 4.0).</p>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Skies and surfaces: <a href="https://polyhaven.com">Poly Haven</a> (CC0). Real road footage: <a href="https://www.argoverse.org/av2.html">Argoverse 2</a> © 2021 Argo AI, LLC (CC BY-NC-SA 4.0) and <a href="https://github.com/commaai/comma2k19">comma2k19</a> by comma.ai.</p>
 </div>
 </div>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>

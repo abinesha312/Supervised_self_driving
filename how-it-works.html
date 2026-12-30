@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the self-driving car works — Abinesh Haridoss</title>
+<meta name="description" content="How the car sees with eight cameras, decides where to go, and learned to drive, in plain words with charts.">
+<meta name="author" content="Abinesh Haridoss">
+<link rel="canonical" href="https://abinesha312.github.io/Supervised_self_driving/how-it-works.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How the self-driving car works — Abinesh Haridoss">
+<meta property="og:description" content="How the car sees with eight cameras, decides where to go, and learned to drive, in plain words with charts.">
+<meta property="og:url" content="https://abinesha312.github.io/Supervised_self_driving/how-it-works.html">
+<meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/city.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="dark">
+<header class="wrap top">
+<a href="./" class="name">Abinesh Haridoss</a>
+<nav aria-label="Pages">
+<a href="./">Home</a>
+<a href="how-it-works.html" aria-current=page>How it works</a>
+<a href="results.html">Results</a>
+<a href="access.html">Code access</a>
+</nav>
+</header>
+<section class="wrap hero">
+<h1>How it works</h1>
+<p class="lead">The car looks through its cameras, understands what is around it, and decides where to go. Nobody wrote a rule for every street. It learned by watching good driving, trying it alone and fixing its mistakes.</p>
+</section>
+</div>
+<section class="wrap sec">
+<h2>Eight cameras, one moment</h2>
+<p class="sub">Ahead, to both sides, behind and far down the road, all taken at the same moment.</p>
+<figure style="margin-top:28px"><img class="shot" src="images/eight-cameras.jpg" width="2560" height="640" alt="Eight pictures taken at the same moment by the simulated car's cameras"><figcaption>Top: left, front, right, far ahead. Bottom: back left, back, back right, wide. These are the realistic pictures made for people. The car itself still gets a simpler version of them.</figcaption></figure>
+</section>
+
+<section class="wrap sec">
+<h2>From pictures to driving</h2>
+<ol class="flow">
+<li><h3>Eight pictures</h3><p>Plus its speed and the next turn of the route.</p></li>
+<li><h3>One network</h3><p>Finds lanes, cars, people, signals and signs, and how they move.</p></li>
+<li><h3>A plan</h3><p>The path to follow and the speed for the next 3 seconds.</p></li>
+<li><h3>A safety check</h3><p>Slows down or goes around when something is in the way.</p></li>
+<li><h3>Steering and pedals</h3><p>Ten small corrections every second.</p></li>
+</ol>
+</section>
+
+<div class="band"><section class="wrap">
+<h2>How it learned to drive</h2>
+<p class="sub">Watching wasn't enough. After its first lessons it stayed within 17 cm of the right path, yet it finished <strong>none</strong> of 32 trips alone, because small mistakes added up. So it drove itself, a careful computer driver stepped in before things went wrong, and every rescue became a new lesson.</p>
+<div class="grid two">
+<figure class="card-white chart" style="--name:90px"><h3>How far it drove before it needed help</h3>
+<div class="bars"><div class="bar" tabindex="0" data-tip="Round 1: 0.13 km"><span class="bn">Round 1</span><span class="bt"><i style="width:9.3%"></i><b>0.13 km</b></span></div><div class="bar" tabindex="0" data-tip="Round 2: 1.1 km"><span class="bn">Round 2</span><span class="bt"><i style="width:78.6%"></i><b>1.1 km</b></span></div><div class="bar" tabindex="0" data-tip="Round 3: 1.4 km"><span class="bn">Round 3</span><span class="bt"><i style="width:100.0%"></i><b>1.4 km</b></span></div></div>
+<figcaption>On the same ten maps.</figcaption></figure>
+<figure class="card-white chart" style="--name:170px"><h3>How far off the right path</h3>
+<div class="bars"><div class="bar" tabindex="0" data-tip="First lessons: 17.3 cm"><span class="bn">First lessons</span><span class="bt"><i style="width:100.0%"></i><b>17.3 cm</b></span></div><div class="bar" tabindex="0" data-tip="After city streets: 14.9 cm"><span class="bn">After city streets</span><span class="bt"><i style="width:86.1%"></i><b>14.9 cm</b></span></div><div class="bar" tabindex="0" data-tip="After the whole region: 12 cm"><span class="bn">After the whole region</span><span class="bt"><i style="width:69.4%"></i><b>12 cm</b></span></div><div class="bar" tabindex="0" data-tip="After road signs: 9 cm"><span class="bn">After road signs</span><span class="bt"><i style="width:52.0%"></i><b>9 cm</b></span></div></div>
+<figcaption>10 meters ahead, lower is better. The last bar uses newer recordings.</figcaption></figure>
+</div>
+</section></div>
+
+<section class="wrap sec">
+<h2>Six steps from empty streets to real video</h2>
+<ol class="stages">
+<li><div><h3>1. City streets</h3><p>It learned to stay in its lane, turn, and stop for cars and signals in Dallas.</p></div></li>
+<li><div><h3>2. The whole region</h3><p>Suburbs, freeways and highways across Dallas–Fort Worth.</p></div></li>
+<li><div><h3>3. Road signs</h3><p>Stop, all-way stop, yield and speed limit signs.</p></div></li>
+<li><div><h3>4. Things in the way</h3><p>People crossing, broken-down cars and closed lanes. On the same 106 trips, crashes fell from 10 to 2.</p></div></li>
+<li><div><h3>5. Eyes all around</h3><p>Eight cameras instead of four, plus animals, debris, potholes and water.</p></div></li>
+<li><div><h3>6. Real road video <span class="badge b-wait">Not proven yet</span></h3><p>3.1 hours of real highway and city driving. <a href="results.html">What the tests show</a></p></div></li>
+</ol>
+<div style="margin-top:44px;max-width:760px">
+<figure class="card-white chart" style="--name:170px"><h3>Moments of driving it learned from</h3>
+<div class="bars"><div class="bar" tabindex="0" data-tip="After city streets: 243,482 moments"><span class="bn">After city streets</span><span class="bt"><i style="width:13.0%"></i><b>0.24 million</b></span></div><div class="bar" tabindex="0" data-tip="After the whole region: 863,448 moments"><span class="bn">After the whole region</span><span class="bt"><i style="width:46.5%"></i><b>0.86 million</b></span></div><div class="bar" tabindex="0" data-tip="After road signs: 1,245,633 moments"><span class="bn">After road signs</span><span class="bt"><i style="width:67.6%"></i><b>1.25 million</b></span></div><div class="bar" tabindex="0" data-tip="After eight cameras: about 1.85 million moments"><span class="bn">After eight cameras</span><span class="bt"><i style="width:100.0%"></i><b>1.85 million</b></span></div></div>
+<figcaption>Each moment is a set of camera pictures and the right answer: where to steer and how fast to go.</figcaption></figure>
+</div>
+</section>
+
+<section class="wrap sec">
+<h2>A second driver that learned by trial and error</h2>
+<p class="sub">We also built a much smaller driver with reinforcement learning. It earned points for good driving and lost them for crashes, over 36 million steps. It has no cameras: the simulator tells it where everything is.</p>
+<div style="margin-top:32px;max-width:760px">
+<figure class="card-white chart" style="--name:200px"><h3>Crashes on 4,000 made-up streets</h3>
+<div class="bars"><div class="bar" tabindex="0" data-tip="After copying a good driver: 6.6%"><span class="bn">After copying a good driver</span><span class="bt"><i style="width:100.0%"></i><b>6.6%</b></span></div><div class="bar" tabindex="0" data-tip="After trial and error: 3.5%"><span class="bn">After trial and error</span><span class="bt"><i style="width:53.0%"></i><b>3.5%</b></span></div><div class="bar" tabindex="0" data-tip="With a safety check on top: 0.1%"><span class="bn">With a safety check on top</span><span class="bt"><i style="width:1.5%"></i><b>0.1%</b></span></div></div>
+<figcaption>Lower is better. Real Dallas streets were much harder: with the safety check, it finished 3 of 8 trips there.</figcaption></figure>
+</div>
+</section>
+
+<section class="wrap sec last">
+<h2>Built with</h2>
+<div class="grid"><div class="card"><h3>The world</h3><p>MetaDrive and Panda3D, with streets, signals and signs from OpenStreetMap.</p></div><div class="card"><h3>The network</h3><p>Python and PyTorch on one NVIDIA L4 graphics card in Google Colab.</p></div><div class="card"><h3>Fast traffic</h3><p>A small simulator in C++ that runs 1,024 streets at once.</p></div><div class="card"><h3>On a Mac</h3><p>The finished car drives on a normal Mac.</p></div></div>
+<div class="row"><a href="results.html" class="btn">See the results</a></div>
+</section>
+<footer>
+<div class="wrap">
+<div>
+<p style="color:#fff;font-weight:500">© 2026 Abinesh Haridoss</p>
+<p>A simulation and learning project. Not affiliated with any automaker or employer, and not for use in real vehicles.</p>
+</div>
+<div>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Skies and surfaces: <a href="https://polyhaven.com">Poly Haven</a> (CC0). Real road footage: <a href="https://www.argoverse.org/av2.html">Argoverse 2</a> © 2021 Argo AI, LLC (CC BY-NC-SA 4.0) and <a href="https://github.com/commaai/comma2k19">comma2k19</a> by comma.ai.</p>
+</div>
+</div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
