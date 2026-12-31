@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Self-driving, tested on real street video — Abinesh Haridoss</title>
-<meta name="description" content="Real street videos that show where our self-driving system would go, next to where the person really drove.">
+<title>End-to-end self-driving — Abinesh Haridoss</title>
+<meta name="description" content="An end-to-end self-driving model by Abinesh Haridoss: eight camera views in, path and speed out. Built with supervised, self-supervised and reinforcement learning.">
 <meta name="author" content="Abinesh Haridoss">
 <link rel="canonical" href="https://abinesha312.github.io/Supervised_self_driving/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Self-driving, tested on real street video — Abinesh Haridoss">
-<meta property="og:description" content="Real street videos that show where our self-driving system would go, next to where the person really drove.">
+<meta property="og:title" content="End-to-end self-driving — Abinesh Haridoss">
+<meta property="og:description" content="An end-to-end self-driving model by Abinesh Haridoss: eight camera views in, path and speed out. Built with supervised, self-supervised and reinforcement learning.">
 <meta property="og:url" content="https://abinesha312.github.io/Supervised_self_driving/">
 <meta property="og:image" content="https://abinesha312.github.io/Supervised_self_driving/images/top.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -35,8 +35,8 @@ if (new URLSearchParams(location.search).get('token') || ['#codebase', '#access'
 </header>
 <section class="wrap front">
 <div class="say">
-<h1>A self-driving system that learns from real roads</h1>
-<p class="lead">I'm Abinesh Haridoss. This is my project: software that looks through eight cameras, understands the street and decides where to drive.</p>
+<h1>End-to-end <span style="white-space:nowrap">self-driving</span>, from camera pixels to driving path</h1>
+<p class="lead">I'm Abinesh Haridoss. I built a machine learning model that turns eight camera views into a path and a speed. The project combines supervised, self-supervised and reinforcement learning.</p>
 <ul class="keys"><li><i style="background:#2F6BFF"></i>Where our system would drive</li><li><i style="background:#fff"></i>Where the person really drove</li></ul>
 <div class="row"><a href="#cameras" class="btn">See what it sees</a><a href="results.html" class="btn btn-ghost">Test results</a></div>
 <p class="fine">Real street video. A person is driving, and our system shows what it would do.</p>
@@ -44,6 +44,12 @@ if (new URLSearchParams(location.search).get('token') || ['#codebase', '#access'
 <figure class="map"><figcaption><span id="where">Miami</span><span id="pace"></span></figcaption><canvas id="map" role="img" aria-label="Street map that follows the car in the video"></canvas><button type="button" id="hold" class="hold">Pause</button></figure>
 </section>
 </div>
+<section class="wrap sec">
+<h2>What I built</h2>
+<p class="sub">Three ways of learning, one model that drives from cameras, and tests that show where it fails.</p>
+<div class="grid"><div class="card"><h3>Supervised learning</h3><p>One neural network learned from about 1.85 million driving moments where the right path and speed were known. It then drove alone in simulation, and its mistakes became new lessons.</p></div><div class="card"><h3>Self-supervised learning</h3><p>On 3.1 hours of real road video, the driver's own next movements were the answer for path and speed, with no hand-written path labels. Average distance from the driver's path in the city fell from 101 to 62 cm.</p></div><div class="card"><h3>Reinforcement learning</h3><p>A second, smaller driver without cameras learned by trial and error over 36 million steps. Its crashes on made-up test streets fell from 6.6% to 3.5%, and to 0.1% with a safety check.</p></div><div class="card"><h3>Small and open about its limits</h3><p>The camera model has about 18 million parameters and runs on a normal Mac. Crashes, missed red lights and weak spots are published here too.</p></div></div>
+</section>
+
 <section class="wrap sec" id="cameras">
 <h2>Eight views of the same moment</h2>
 <p class="sub">Ahead, both sides, behind and far down the road. This is what our system works with on a real street.</p>
