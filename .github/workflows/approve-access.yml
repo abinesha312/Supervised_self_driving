@@ -1,5 +1,6 @@
-name: Approve or Revoke View-Only Codebase Access
+name: Revoke view-only code access
 
+# Approvals are made on the owner's computer, so a link is never posted in a public issue.
 on:
   issues:
     types: [labeled]
@@ -9,103 +10,37 @@ permissions:
   issues: write
 
 jobs:
-  access:
-    if: github.event.issue.user.login != '' && (github.event.label.name == 'approved' || github.event.label.name == 'revoked') && github.actor == github.repository_owner
+  revoke:
+    if: github.event.label.name == 'revoked' && github.actor == github.repository_owner
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Process approval or revocation
+      - name: Remove access and delete the encrypted copy
         env:
-          CODEBASE_MASTER_KEY: ${{ secrets.CODEBASE_MASTER_KEY }}
           ISSUE_NUM: ${{ github.event.issue.number }}
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_BODY: ${{ github.event.issue.body }}
-          LABEL_NAME: ${{ github.event.label.name }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - <<'PY'
-          import base64, hashlib, hmac, json, os, re, secrets, subprocess, time
+          import json, os
           from pathlib import Path
 
-          master_hex = os.environ["CODEBASE_MASTER_KEY"].strip()
-          if not master_hex:
-              raise SystemExit("CODEBASE_MASTER_KEY secret is not configured.")
-          master = bytes.fromhex(master_hex)
-          approvals_path = Path("approvals.json")
-          data = json.loads(approvals_path.read_text()) if approvals_path.exists() else {"tokens": {}}
-          issue_num = os.environ["ISSUE_NUM"]
-          body = os.environ.get("ISSUE_BODY") or ""
-          label = os.environ["LABEL_NAME"]
-
-          if label == "revoked":
-              removed = [k for k, v in list(data.get("tokens", {}).items()) if str(v.get("issue")) == str(issue_num)]
-              for k in removed:
-                  del data["tokens"][k]
-              approvals_path.write_text(json.dumps(data, indent=2) + "\n")
-              msg = f"View-only codebase access associated with request #{issue_num} has been revoked."
-              Path("/tmp/comment.txt").write_text(msg)
-          else:
-              m_name = re.search(r"\*\*Name:\*\*\s*(.+)", body)
-              m_org = re.search(r"\*\*Organization / Role:\*\*\s*(.+)", body)
-              who = (m_name.group(1).strip() if m_name else f"Approved Viewer #{issue_num}")
-              if m_org and m_org.group(1).strip():
-                  who += f" ({m_org.group(1).strip()})"
-              token_id = "req_" + secrets.token_hex(5)
-              passcode = secrets.token_urlsafe(18)
-              salt = secrets.token_bytes(16)
-              iv = b"\x00" * 4 + secrets.token_bytes(8) + b"\x00" * 4
-              iters = 150_000
-              dk = hashlib.pbkdf2_hmac("sha256", passcode.encode("utf-8"), salt, iters, dklen=64)
-              k_enc, k_mac = dk[:32], dk[32:]
-              expires_ts = int(time.time() + 14 * 86400)
-              expires_str = time.strftime("%Y-%m-%d", time.gmtime(expires_ts))
-              inner = json.dumps({"m": master.hex(), "who": who, "exp": expires_str}, separators=(",", ":")).encode("utf-8")
-              ct = subprocess.run(["openssl", "enc", "-aes-256-ctr", "-K", k_enc.hex(), "-iv", iv.hex()], input=inner, capture_output=True, check=True).stdout
-              tag = hmac.new(k_mac, iv + ct, hashlib.sha256).digest()
-              b64e = lambda b: base64.b64encode(b).decode("ascii")
-              data.setdefault("tokens", {})[token_id] = {
-                  "active": True,
-                  "issue": int(issue_num),
-                  "expires": expires_ts,
-                  "expires_date": expires_str,
-                  "iters": iters,
-                  "salt": b64e(salt),
-                  "iv": b64e(iv),
-                  "tag": b64e(tag),
-                  "wrapped": b64e(ct),
-              }
-              approvals_path.write_text(json.dumps(data, indent=2) + "\n")
-              full_token = f"{token_id}.{passcode}"
-              link = f"https://abinesha312.github.io/Supervised_self_driving/?token={full_token}#codebase"
-              msg = (
-                  f"### View-Only Codebase Access Approved\n\n"
-                  f"- **Viewer:** {who}\n"
-                  f"- **Permissions:** Read-only in-browser inspection (cloning, downloading, and copying disabled)\n"
-                  f"- **Valid until:** {expires_str} UTC\n\n"
-                  f"**[Open Protected View-Only Codebase]({link})**\n\n"
-                  f"*(Allow ~45 seconds for GitHub Pages to finish deploying the updated approval manifest before clicking.)*"
-              )
-              Path("/tmp/comment.txt").write_text(msg)
+          path = Path("approvals.json")
+          data = json.loads(path.read_text())
+          for tid in [k for k, v in data["tokens"].items() if str(v.get("issue")) == os.environ["ISSUE_NUM"]]:
+              del data["tokens"][tid]
+              (Path("viewers") / f"{tid}.enc").unlink(missing_ok=True)
+          path.write_text(json.dumps(data, indent=2) + "\n")
           PY
-
-      - name: Commit updated approvals.json
-        run: |
           git config user.name "Abinesh"
           git config user.email "65081670+abinesha312@users.noreply.github.com"
-          git add approvals.json
+          git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Update view-only access approvals"
+            git commit -m "Update view-only access"
             git push origin main
           fi
 
-      - name: Reply to requester on issue
+      - name: Confirm on the request
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUM: ${{ github.event.issue.number }}
-          LABEL_NAME: ${{ github.event.label.name }}
-        run: |
-          gh issue comment "$ISSUE_NUM" --body-file /tmp/comment.txt
-          if [ "$LABEL_NAME" = "approved" ]; then
-            gh issue close "$ISSUE_NUM"
-          fi
+        run: gh issue comment "$ISSUE_NUM" --body "View-only code access for this request has been removed."

@@ -63,7 +63,7 @@
 <button type="submit" class="btn">Submit request for approval</button>
 <button type="button" id="copy-req" class="btn btn-ghost">Copy request details</button>
 </div>
-<p id="req-msg" style="font-size:13.5px;color:#9AA0AA">Submitting opens a pre-filled approval ticket notifying Abinesh Haridoss. Once labeled <code>approved</code>, an expiring view-only link is issued automatically.</p>
+<p id="req-msg" style="font-size:13.5px;color:#9AA0AA">Submitting opens a pre-filled public request on GitHub. Your name, company and reason will be visible there. Your email is encrypted first, so only Abinesh can read it. If approved, you get a private link by email.</p>
 </form>
 
 <!-- Unlock Approved View-Only Codebase -->
@@ -119,7 +119,15 @@
 // 2. Access Request Form -> GitHub Approval Issue + Copy Fallback
 const reqForm = document.getElementById('req-form');
 const reqMsg = document.getElementById('req-msg');
-function buildRequestText() {
+// Only the owner's Mac holds the private half of this key, so the email stays unreadable on GitHub
+const EMAIL_KEY = 'MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAzpL951jhJCHDebUPqkuME6piVCSn/Z+eXx4p3dlmTGTcr3FkFIE/uRpmhXOmO7bTYAwUV21f1qaEtVGO9G1LLHLVh7DayZvQ4tS7lJYurwjq1N5fMzdd4yusshXL8FB54NKtm+GNeXVdmHHjWvw80fJxUK9uuJQ1Q4aTK6U/RccT2noAk3evvJQJ2mLEWoD2H1/B3MUsw5mQt8EJrnLMy7D8KeAHElsxrRgqPfw4oBKODqafFQqDO9OBQ6F2EQzIu6B52/SmuxujNSTlENxuZtuQvEO16IPiTXFrgMNQ8G7r7WQE96HCXyGlEJL+RYbOp1Rm8x6nLdJddUrpU5spWxIDnf1ZsnCLbWzDi0XKF2g7ORFyTGblrDG2Q6BhmewjdSui4Lk3SSY/NQt63+gSznUbAy2A6855kQzpT83EVhsA7Zg79zYtINTSMb+/+klnfHhL4C2KNJ9Nh3Fh+Dx38tZpfdGppupeTMkDzSvKtD2nz/83utqrvl+hy+g25/9vAgMBAAE=';
+async function sealEmail(email) {
+  const der = Uint8Array.from(atob(EMAIL_KEY), (c) => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey('spki', der, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']);
+  const out = new Uint8Array(await crypto.subtle.encrypt({ name: 'RSA-OAEP' }, key, new TextEncoder().encode(email)));
+  return btoa(String.fromCharCode(...out));
+}
+async function buildRequestText() {
   const name = document.getElementById('r-name').value.trim();
   const email = document.getElementById('r-email').value.trim();
   const org = document.getElementById('r-org').value.trim();
@@ -129,28 +137,30 @@ function buildRequestText() {
   const body = [
     '### View-Only Repository Access Request',
     `- **Name:** ${name}`,
-    `- **Email:** ${email}`,
+    `- **Email (encrypted):** \`${await sealEmail(email)}\``,
     `- **Organization / Role:** ${org}`,
     `- **GitHub / LinkedIn:** ${gh}`,
     `- **Purpose:** ${why}`,
     '',
     '---',
-    '*Owner action: apply the `approved` label to automatically issue a 14-day view-only encrypted browser token (no download / no clone).*'
+    '*If approved, the link is sent privately by email. It is never posted here.*'
   ].join('\n');
   return { title, body };
 }
-reqForm.addEventListener('submit', (e) => {
+reqForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!reqForm.reportValidity()) return;
-  const { title, body } = buildRequestText();
+  const tab = window.open('', '_blank'); // opened before the wait, or browsers block it as a pop-up
+  if (tab) tab.opener = null;
+  const { title, body } = await buildRequestText();
   const url = `https://github.com/abinesha312/Supervised_self_driving/issues/new?labels=access-request&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-  window.open(url, '_blank', 'noopener');
+  if (tab) tab.location.href = url; else window.location.href = url;
   reqMsg.style.color = '#6EE7B7';
   reqMsg.textContent = 'Approval ticket opened in a new tab. Click "Submit new issue" on GitHub to notify Abinesh Haridoss.';
 });
 document.getElementById('copy-req').addEventListener('click', async () => {
   if (!reqForm.reportValidity()) return;
-  const { title, body } = buildRequestText();
+  const { title, body } = await buildRequestText();
   await navigator.clipboard.writeText(`${title}\n\n${body}`);
   reqMsg.style.color = '#6EE7B7';
   reqMsg.textContent = 'Request details copied to clipboard.';
@@ -246,15 +256,15 @@ async function unlockWithToken(rawToken) {
   statusEl.style.color = '#93C5FD';
   statusEl.textContent = 'Verifying approval manifest and decrypting view-only snapshot...';
   try {
-    const [appRes, encRes] = await Promise.all([
-      fetch(`approvals.json?t=${Date.now()}`, { cache: 'no-store' }),
-      fetch('codebase.enc', { cache: 'no-store' })
-    ]);
-    if (!appRes.ok || !encRes.ok) throw new Error('Could not load encrypted repository manifest.');
+    const appRes = await fetch(`approvals.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!appRes.ok) throw new Error('Could not load encrypted repository manifest.');
     const approvals = await appRes.json();
     const rec = approvals.tokens && approvals.tokens[tid];
     if (!rec || !rec.active) throw new Error('This access token is not active or has been revoked by the repository owner.');
     if (Date.now() / 1000 > rec.expires) throw new Error(`This access token expired on ${rec.expires_date}. Please submit a renewal request.`);
+
+    const encRes = await fetch(rec.own_copy ? `viewers/${encodeURIComponent(tid)}.enc` : 'codebase.enc', { cache: 'no-store' });
+    if (!encRes.ok) throw new Error('This copy of the code is no longer available.');
 
     const enc = new TextEncoder();
     const baseKey = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
